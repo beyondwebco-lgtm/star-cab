@@ -42,7 +42,7 @@ export function FleetCatalogueSection({
           <SectionHeading
             eyebrow="Our Fleet"
             title="Curated Vehicles for"
-            accentWord="Every Miles."
+            accentWord="Every Mile."
             description={activeCategoryMeta?.description}
           />
           {showCategoryLinks && (
@@ -56,9 +56,9 @@ export function FleetCatalogueSection({
           )}
         </div>
 
-        {/* Interactive Category Filters */}
+        {/* Interactive Category Filters (Swipeable on mobile, wrapped on tablet/desktop) */}
         <div
-          className="mt-10 flex flex-wrap gap-2.5"
+          className="mt-8 sm:mt-10 flex items-center gap-2.5 overflow-x-auto no-scrollbar -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap"
           role="tablist"
           aria-label="Filter vehicles by category"
         >
@@ -71,7 +71,7 @@ export function FleetCatalogueSection({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`relative rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`relative shrink-0 whitespace-nowrap rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 ${
                   active
                     ? "bg-[#0B0D10] text-white shadow-md"
                     : "border border-[#E5E7EB] bg-white text-[#434852] hover:border-[#0B0D10] hover:text-[#0B0D10]"

@@ -269,7 +269,7 @@ function BookingEnquiryFormInner() {
   };
 
   const inputBase =
-    "w-full rounded-xl border bg-[#FAFAFA] px-4 py-3 text-sm text-[#0B0D10] placeholder:text-[#737780] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A86A]";
+    "w-full min-w-0 max-w-full rounded-xl border bg-[#FAFAFA] px-3.5 sm:px-4 py-3 text-sm text-[#0B0D10] placeholder:text-[#737780] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A86A]";
 
   const getFieldClass = (field: keyof FormValues) =>
     `${inputBase} ${
@@ -280,7 +280,7 @@ function BookingEnquiryFormInner() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-8 lg:p-10 shadow-sm"
+      className="rounded-2xl border border-[#E5E7EB] bg-white p-5 sm:p-8 lg:p-10 shadow-sm"
       aria-label="Star Cab's Booking Enquiry Form"
     >
       <div className="mb-6 pb-5 border-b border-[#E5E7EB]">
@@ -552,7 +552,7 @@ function BookingEnquiryFormInner() {
         </div>
 
         {/* Pickup Date */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="booking-pickupDate"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
@@ -579,7 +579,7 @@ function BookingEnquiryFormInner() {
         </div>
 
         {/* Pickup Time */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="booking-pickupTime"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
@@ -606,7 +606,7 @@ function BookingEnquiryFormInner() {
         </div>
 
         {/* Return Date */}
-        <div className="sm:col-span-2">
+        <div className="sm:col-span-2 min-w-0">
           <label
             htmlFor="booking-returnDate"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"

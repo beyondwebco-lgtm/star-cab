@@ -124,7 +124,7 @@ export function ContactSection() {
                 height="280"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full border-0"
+                className="w-full h-[240px] sm:h-[280px] lg:h-[320px] border-0"
               />
             </div>
           </div>

@@ -39,14 +39,14 @@ export function SectionHeading({
       {eyebrow && (
         <div className="mb-4 flex items-center gap-3">
           <span className="h-[1px] w-7 bg-[#C9A86A]" aria-hidden="true" />
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C9A86A]">
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.24em] text-[#C9A86A]">
             {eyebrow}
           </span>
         </div>
       )}
 
       <h2
-        className={`font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl leading-[1.12] ${titleColor}`}
+        className={`font-heading text-2xl min-[380px]:text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl leading-[1.12] ${titleColor}`}
       >
         {title}{" "}
         {accentWord && (

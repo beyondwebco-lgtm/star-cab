@@ -154,7 +154,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0D10]/95 p-4 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0D10]/95 p-3 sm:p-4 pb-20 sm:pb-4 backdrop-blur-xl"
             role="dialog"
             aria-modal="true"
             aria-label={lightboxItem.title}
@@ -183,7 +183,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
                 </button>
               </div>
 
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#171A20]">
+              <div className="relative aspect-[16/10] max-h-[65svh] sm:max-h-[75svh] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#171A20]">
                 <Image
                   src={lightboxItem.src}
                   alt={lightboxItem.alt}

@@ -12,7 +12,7 @@ export function MobileBottomBar() {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#0B0D10]/95 backdrop-blur-lg md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#0B0D10]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)] md:hidden"
       role="region"
       aria-label="Quick Mobile Booking Actions"
     >

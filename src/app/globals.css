@@ -19,8 +19,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     background-color: #FAFAFA;
     color: #0B0D10;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -43,7 +45,7 @@
     font-family: var(--font-sans);
     background-color: #FAFAFA;
     color: #0B0D10;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -91,4 +93,13 @@
 /* Subtle 3D perspective card container */
 .perspective-card {
   perspective: 1200px;
+}
+
+/* Hide horizontal scrollbar on swipeable mobile filter tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

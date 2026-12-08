@@ -103,7 +103,7 @@ export function Navbar() {
           {/* Desktop Single-Line Navigation */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex items-center gap-7"
+            className="hidden lg:flex items-center lg:gap-4 xl:gap-7"
           >
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
@@ -111,7 +111,7 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative py-2 text-sm font-medium tracking-wide transition-colors duration-200 whitespace-nowrap ${
+                  className={`relative py-2 text-[13px] xl:text-sm font-medium tracking-wide transition-colors duration-200 whitespace-nowrap ${
                     active
                       ? "text-[#C9A86A]"
                       : "text-white/85 hover:text-white"
@@ -131,20 +131,21 @@ export function Navbar() {
           </nav>
 
           {/* Desktop Actions: Click-to-call + Book Now */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-4">
             <a
               href={BUSINESS.phoneHref}
-              className="flex items-center gap-2 text-sm font-medium text-white/90 transition-colors hover:text-[#C9A86A] whitespace-nowrap"
+              className="flex items-center gap-2 rounded-full border border-white/15 xl:border-0 px-3 py-2 xl:p-0 text-sm font-medium text-white/90 transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A] whitespace-nowrap"
               aria-label={`Call Star Cab's at ${BUSINESS.phoneDisplay}`}
+              title={`Call ${BUSINESS.phoneDisplay}`}
             >
               <Phone className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
-              <span>{BUSINESS.phoneDisplay}</span>
+              <span className="hidden xl:inline">{BUSINESS.phoneDisplay}</span>
             </a>
 
             <MagneticButton>
               <Link
                 href="/contact#booking"
-                className="inline-flex items-center justify-center rounded-full bg-[#C9A86A] px-5 py-2.5 text-sm font-semibold text-[#0B0D10] transition-all duration-300 hover:bg-[#DEC28B] hover:shadow-[0_6px_24px_rgba(201,168,106,0.3)] whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-full bg-[#C9A86A] px-4 xl:px-5 py-2.5 text-[13px] xl:text-sm font-semibold text-[#0B0D10] transition-all duration-300 hover:bg-[#DEC28B] hover:shadow-[0_6px_24px_rgba(201,168,106,0.3)] whitespace-nowrap"
               >
                 Book Now
               </Link>
@@ -220,7 +221,7 @@ export function Navbar() {
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A86A] mb-3">
                   Fleet Categories
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
                   {FLEET_SUBLINKS.map((sub) => (
                     <Link
                       key={sub.href}

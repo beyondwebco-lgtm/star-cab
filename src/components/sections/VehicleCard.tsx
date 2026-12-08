@@ -115,10 +115,10 @@ export function VehicleCard({
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-start justify-between gap-2">
           <h3
-            className={`font-heading text-xl font-semibold tracking-tight ${
+            className={`font-heading text-lg sm:text-xl font-semibold tracking-tight ${
               darkSurface ? "text-white" : "text-[#0B0D10]"
             }`}
           >
@@ -146,7 +146,7 @@ export function VehicleCard({
         </div>
 
         {/* Actions */}
-        <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
           <Link
             href={enquiryHref}
             className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all duration-200 ${

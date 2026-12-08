@@ -76,7 +76,7 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[92vh] lg:min-h-screen w-full overflow-hidden bg-[#0B0D10] text-white flex flex-col justify-end pt-28 pb-12 sm:pb-16"
+      className="relative min-h-[92svh] lg:min-h-screen w-full overflow-hidden bg-[#0B0D10] text-white flex flex-col justify-end pt-24 sm:pt-28 pb-10 sm:pb-16"
     >
       {/* Background Cinematic Vehicle Slider with GSAP Parallax */}
       <div
@@ -132,7 +132,7 @@ export function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="font-heading text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.05]"
+            className="font-heading text-3xl min-[380px]:text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.06]"
           >
             Every Journey.{" "}
             <span className="block font-serif font-normal italic text-[#C9A86A] mt-1">
@@ -155,12 +155,12 @@ export function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.48 }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
           >
-            <MagneticButton>
+            <MagneticButton className="w-full sm:w-auto">
               <Link
                 href="/fleet"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#C9A86A] px-7 py-3.5 text-sm font-semibold text-[#0B0D10] transition-all duration-300 hover:bg-[#DEC28B] hover:shadow-[0_10px_30px_rgba(201,168,106,0.3)]"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#C9A86A] px-7 py-3.5 text-sm font-semibold text-[#0B0D10] transition-all duration-300 hover:bg-[#DEC28B] hover:shadow-[0_10px_30px_rgba(201,168,106,0.3)]"
               >
                 <span>Explore Our Fleet</span>
                 <ArrowRight
@@ -170,10 +170,10 @@ export function HeroSection() {
               </Link>
             </MagneticButton>
 
-            <MagneticButton>
+            <MagneticButton className="w-full sm:w-auto">
               <Link
                 href="/#booking"
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#171A20]/70 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-[#C9A86A] hover:text-[#C9A86A]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-white/25 bg-[#171A20]/70 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-[#C9A86A] hover:text-[#C9A86A]"
               >
                 <CalendarCheck className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
                 <span>Book Your Ride</span>
@@ -189,7 +189,7 @@ export function HeroSection() {
           transition={{ duration: 0.7, delay: 0.6 }}
           className="mt-12 lg:mt-16 pt-8 border-t border-white/15 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"
         >
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-8">
+          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-8">
             {TRUST_INDICATORS.map((item) => {
               const Icon = item.icon;
               return (
@@ -206,7 +206,7 @@ export function HeroSection() {
           </div>
 
           {/* Slide Indicators */}
-          <div className="flex items-center gap-3 self-start lg:self-auto">
+          <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
             <span className="text-xs uppercase tracking-widest text-white/60">
               {HERO_SLIDES[activeSlide].caption}
             </span>
