@@ -17,6 +17,7 @@ export interface Vehicle {
   imageAlt: string;
   imageFit?: "cover" | "contain";
   imageBgClass?: string;
+  imagePositionClass?: string;
   summary: string;
   isLuxury?: boolean;
   highlightTag?: string;
@@ -131,9 +132,10 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "suvs",
     categoryLabel: "SUVs & MPVs",
     seatingCapacity: "7+1",
-    image: "/images/fleet-innova-crysta.jpg",
+    image: "/images/fleet-innova.jpg",
     imageAlt:
-      "Representative image of a Toyota Innova 7+1 seater MPV for family and outstation travel",
+      "Representative image of a white Toyota Innova 7+1 seater MPV for family and outstation travel",
+    imagePositionClass: "object-[center_78%]",
     summary:
       "Trusted 7+1 seater family MPV built for comfortable long-distance tours and airport transfers.",
     highlightTag: "7+1 Seater",

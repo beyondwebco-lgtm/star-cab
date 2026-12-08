@@ -93,7 +93,7 @@ export function VehicleCard({
           className={`${
             vehicle.imageFit === "contain"
               ? "object-contain p-4"
-              : "object-cover object-center"
+              : `object-cover ${vehicle.imagePositionClass || "object-center"}`
           } transition-transform duration-700 ease-out group-hover:scale-105`}
         />
         {vehicle.imageFit !== "contain" && (
