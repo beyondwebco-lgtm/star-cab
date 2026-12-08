@@ -34,7 +34,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-bentley",
     src: "/images/luxury-bentley.jpg",
-    alt: "Representative Bentley ultra-luxury exterior outside heritage venue",
+    alt: "Representative black Bentley ultra-luxury grand tourer exterior",
     title: "Grand Heritage Arrival — Bentley",
     category: "Luxury Exteriors",
     aspect: "landscape",

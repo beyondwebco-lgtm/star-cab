@@ -242,7 +242,9 @@ export const VEHICLES: Vehicle[] = [
     categoryLabel: "Luxury Car",
     image: "/images/luxury-bentley.jpg",
     imageAlt:
-      "Representative image of a Bentley ultra-luxury grand tourer for wedding and VIP bookings in Hyderabad",
+      "Representative image of a black Bentley ultra-luxury grand tourer for wedding and VIP bookings in Hyderabad",
+    imageFit: "contain",
+    imageBgClass: "bg-[#0B0D10]",
     summary:
       "Bespoke ultra-luxury grand touring presence reserved for extraordinary celebrations and red-carpet arrivals.",
     isLuxury: true,
