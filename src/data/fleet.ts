@@ -212,9 +212,11 @@ export const VEHICLES: Vehicle[] = [
     name: "Jaguar XJL",
     categoryId: "luxury",
     categoryLabel: "Luxury Car",
-    image: "/images/wedding-luxury.jpg",
+    image: "/images/luxury-jaguar-xjl.jpg",
     imageAlt:
       "Representative image of an obsidian black Jaguar XJL long-wheelbase saloon for weddings and VIPs",
+    imageFit: "contain",
+    imageBgClass: "bg-[#0B0D10]",
     summary:
       "Long-wheelbase flagship limousine offering expansive rear legroom for grand wedding entries.",
     isLuxury: true,

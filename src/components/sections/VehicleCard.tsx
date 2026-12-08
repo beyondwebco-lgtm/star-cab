@@ -92,7 +92,7 @@ export function VehicleCard({
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className={`${
             vehicle.imageFit === "contain"
-              ? "object-contain p-4"
+              ? `object-contain ${vehicle.imageBgClass === "bg-[#0B0D10]" ? "" : "p-4"}`
               : `object-cover ${vehicle.imagePositionClass || "object-center"}`
           } transition-transform duration-700 ease-out group-hover:scale-105`}
         />
