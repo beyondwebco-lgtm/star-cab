@@ -1,0 +1,725 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { AlertCircle, ExternalLink, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
+import { VEHICLE_CATEGORY_OPTIONS, VEHICLES } from "@/data/fleet";
+
+const TRAVEL_TYPES = [
+  "Local Trip",
+  "Outstation Trip",
+  "Airport Transfer",
+  "Self-Drive",
+  "Wedding or Event",
+  "Group Travel",
+  "Other",
+] as const;
+
+interface FormValues {
+  fullName: string;
+  mobileNumber: string;
+  vehicleCategory: string;
+  preferredVehicle: string;
+  travelType: string;
+  pickupLocation: string;
+  dropLocation: string;
+  pickupDate: string;
+  pickupTime: string;
+  returnDate: string;
+  passengers: string;
+  additionalRequirements: string;
+}
+
+type FormErrors = Partial<Record<keyof FormValues, string>>;
+
+function sanitizeInput(value: string): string {
+  return value
+    .replace(/[<>]/g, "")
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .trim();
+}
+
+function normalizeIndianMobile(input: string): string | null {
+  const digits = input.replace(/[^\d]/g, "");
+  if (digits.length === 10 && /^[6-9]\d{9}$/.test(digits)) {
+    return digits;
+  }
+  if (digits.length === 11 && digits.startsWith("0") && /^[6-9]\d{9}$/.test(digits.slice(1))) {
+    return digits.slice(1);
+  }
+  if (digits.length === 12 && digits.startsWith("91") && /^[6-9]\d{9}$/.test(digits.slice(2))) {
+    return digits.slice(2);
+  }
+  return null;
+}
+
+function getTodayIsoDate(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+export function BookingEnquiryForm() {
+  const searchParams = useSearchParams();
+  const paramsKey = searchParams.toString();
+
+  return <BookingEnquiryFormInner key={paramsKey} />;
+}
+
+function BookingEnquiryFormInner() {
+  const searchParams = useSearchParams();
+
+  const [values, setValues] = useState<FormValues>(() => {
+    const paramVehicle = searchParams.get("vehicle") || "";
+    const paramCategory = searchParams.get("category") || "";
+    const paramTravelType = searchParams.get("travelType") || "";
+    const paramService = searchParams.get("service") || "";
+
+    return {
+      fullName: "",
+      mobileNumber: "",
+      vehicleCategory: VEHICLE_CATEGORY_OPTIONS.includes(
+        paramCategory as (typeof VEHICLE_CATEGORY_OPTIONS)[number]
+      )
+        ? paramCategory
+        : "",
+      preferredVehicle: paramVehicle,
+      travelType: TRAVEL_TYPES.includes(
+        paramTravelType as (typeof TRAVEL_TYPES)[number]
+      )
+        ? paramTravelType
+        : "",
+      pickupLocation: "",
+      dropLocation: "",
+      pickupDate: "",
+      pickupTime: "",
+      returnDate: "",
+      passengers: "",
+      additionalRequirements: paramService
+        ? `Service Enquiry: ${paramService}`
+        : "",
+    };
+  });
+
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [lastSubmittedSignature, setLastSubmittedSignature] = useState<string | null>(null);
+  const [generatedWhatsAppUrl, setGeneratedWhatsAppUrl] = useState<string | null>(null);
+  const [duplicateNotice, setDuplicateNotice] = useState<string | null>(null);
+
+  const vehicleSuggestions = useMemo(() => {
+    if (!values.vehicleCategory) return VEHICLES.map((v) =>
+      v.seatingCapacity ? `${v.name} (${v.seatingCapacity})` : v.name
+    );
+    const mapCategory: Record<string, string> = {
+      "Sedan Cars": "sedans",
+      "SUVs & MPVs": "suvs",
+      "Luxury Cars": "luxury",
+      "Tempo Travellers": "tempo",
+      "Luxury Buses": "buses",
+    };
+    const catId = mapCategory[values.vehicleCategory];
+    if (!catId) return [];
+    return VEHICLES.filter((v) => v.categoryId === catId).map((v) =>
+      v.seatingCapacity ? `${v.name} (${v.seatingCapacity})` : v.name
+    );
+  }, [values.vehicleCategory]);
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
+  ) => {
+    const { name, value } = e.target;
+    setValues((prev) => ({ ...prev, [name]: value }));
+    setDuplicateNotice(null);
+    if (errors[name as keyof FormValues]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const validate = (): FormErrors => {
+    const nextErrors: FormErrors = {};
+    const nameClean = sanitizeInput(values.fullName);
+    if (!nameClean || nameClean.length < 2) {
+      nextErrors.fullName = "Please enter your full name (at least 2 characters).";
+    }
+
+    const validMobile = normalizeIndianMobile(values.mobileNumber);
+    if (!validMobile) {
+      nextErrors.mobileNumber =
+        "Enter a valid 10-digit Indian mobile number (e.g. 98665 96584).";
+    }
+
+    if (!values.vehicleCategory) {
+      nextErrors.vehicleCategory = "Please select a vehicle category.";
+    }
+
+    const prefClean = sanitizeInput(values.preferredVehicle);
+    if (!prefClean) {
+      nextErrors.preferredVehicle = "Please specify your preferred vehicle or type.";
+    }
+
+    if (!values.travelType) {
+      nextErrors.travelType = "Please select your travel type.";
+    }
+
+    if (sanitizeInput(values.pickupLocation).length < 2) {
+      nextErrors.pickupLocation = "Please enter your pickup location.";
+    }
+
+    if (sanitizeInput(values.dropLocation).length < 2) {
+      nextErrors.dropLocation = "Please enter your drop location.";
+    }
+
+    const currentToday = getTodayIsoDate();
+    if (!values.pickupDate) {
+      nextErrors.pickupDate = "Please select a pickup date.";
+    } else if (values.pickupDate < currentToday) {
+      nextErrors.pickupDate = "Pickup date cannot be in the past.";
+    }
+
+    if (!values.pickupTime) {
+      nextErrors.pickupTime = "Please select a pickup time.";
+    }
+
+    if (!values.returnDate) {
+      nextErrors.returnDate = "Please select a return date.";
+    } else if (values.pickupDate && values.returnDate < values.pickupDate) {
+      nextErrors.returnDate = "Return date must be on or after the pickup date.";
+    }
+
+    const passengerCount = Number(values.passengers);
+    if (!values.passengers || Number.isNaN(passengerCount) || passengerCount < 1 || passengerCount > 50) {
+      nextErrors.passengers = "Enter passenger count between 1 and 50.";
+    }
+
+    return nextErrors;
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      const firstErrorField = Object.keys(validationErrors)[0];
+      const element = document.getElementById(`booking-${firstErrorField}`);
+      element?.focus();
+      return;
+    }
+
+    const normalizedMobile = normalizeIndianMobile(values.mobileNumber)!;
+    const sanitizedPayload = {
+      fullName: sanitizeInput(values.fullName),
+      mobileNumber: `+91 ${normalizedMobile}`,
+      vehicleCategory: sanitizeInput(values.vehicleCategory),
+      preferredVehicle: sanitizeInput(values.preferredVehicle),
+      travelType: sanitizeInput(values.travelType),
+      pickupLocation: sanitizeInput(values.pickupLocation),
+      dropLocation: sanitizeInput(values.dropLocation),
+      pickupDate: values.pickupDate,
+      pickupTime: values.pickupTime,
+      returnDate: values.returnDate,
+      passengers: String(Math.floor(Number(values.passengers))),
+      additionalRequirements: sanitizeInput(values.additionalRequirements) || "None",
+    };
+
+    const signature = JSON.stringify(sanitizedPayload);
+    if (lastSubmittedSignature === signature) {
+      setDuplicateNotice(
+        "This enquiry has already been prepared for WhatsApp. Use the button below if WhatsApp did not open, or modify your trip details to send a new enquiry."
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    const structuredMessage = [
+      "Hello Star Cab's, I would like to submit a Booking Enquiry:",
+      "",
+      `• Full Name: ${sanitizedPayload.fullName}`,
+      `• Mobile Number: ${sanitizedPayload.mobileNumber}`,
+      `• Vehicle Category: ${sanitizedPayload.vehicleCategory}`,
+      `• Preferred Vehicle: ${sanitizedPayload.preferredVehicle}`,
+      `• Travel Type: ${sanitizedPayload.travelType}`,
+      `• Pickup Location: ${sanitizedPayload.pickupLocation}`,
+      `• Drop Location: ${sanitizedPayload.dropLocation}`,
+      `• Pickup Date & Time: ${sanitizedPayload.pickupDate} at ${sanitizedPayload.pickupTime}`,
+      `• Return Date: ${sanitizedPayload.returnDate}`,
+      `• Number of Passengers: ${sanitizedPayload.passengers}`,
+      `• Additional Requirements: ${sanitizedPayload.additionalRequirements}`,
+      "",
+      "Please share availability and pricing details. (Subject to availability & confirmation by Star Cab's.)",
+    ].join("\n");
+
+    const url = buildWhatsAppUrl(structuredMessage);
+    setGeneratedWhatsAppUrl(url);
+    setLastSubmittedSignature(signature);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    setTimeout(() => {
+      setIsSubmitting(false);
+    }, 1500);
+  };
+
+  const inputBase =
+    "w-full rounded-xl border bg-[#FAFAFA] px-4 py-3 text-sm text-[#0B0D10] placeholder:text-[#737780] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A86A]";
+
+  const getFieldClass = (field: keyof FormValues) =>
+    `${inputBase} ${
+      errors[field] ? "border-red-500 focus:ring-red-400" : "border-[#E5E7EB]"
+    }`;
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-8 lg:p-10 shadow-sm"
+      aria-label="Star Cab's Booking Enquiry Form"
+    >
+      <div className="mb-6 pb-5 border-b border-[#E5E7EB]">
+        <h3 className="font-heading text-2xl font-semibold text-[#0B0D10]">
+          Booking Enquiry Form
+        </h3>
+        <p className="mt-1.5 text-sm text-[#737780]">
+          Complete your journey details to generate a structured WhatsApp enquiry
+          directly to {BUSINESS.name}.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {/* Full Name */}
+        <div>
+          <label
+            htmlFor="booking-fullName"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Full Name <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="booking-fullName"
+            name="fullName"
+            type="text"
+            autoComplete="name"
+            required
+            maxLength={80}
+            value={values.fullName}
+            onChange={handleChange}
+            placeholder="Enter your full name"
+            aria-invalid={Boolean(errors.fullName)}
+            aria-describedby={errors.fullName ? "error-fullName" : undefined}
+            className={getFieldClass("fullName")}
+          />
+          {errors.fullName && (
+            <p id="error-fullName" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.fullName}
+            </p>
+          )}
+        </div>
+
+        {/* Mobile Number */}
+        <div>
+          <label
+            htmlFor="booking-mobileNumber"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Mobile Number <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="booking-mobileNumber"
+            name="mobileNumber"
+            type="tel"
+            autoComplete="tel"
+            required
+            maxLength={16}
+            value={values.mobileNumber}
+            onChange={handleChange}
+            placeholder="+91 98XXX XXXXX"
+            aria-invalid={Boolean(errors.mobileNumber)}
+            aria-describedby={errors.mobileNumber ? "error-mobileNumber" : undefined}
+            className={getFieldClass("mobileNumber")}
+          />
+          {errors.mobileNumber && (
+            <p id="error-mobileNumber" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.mobileNumber}
+            </p>
+          )}
+        </div>
+
+        {/* Vehicle Category */}
+        <div>
+          <label
+            htmlFor="booking-vehicleCategory"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Vehicle Category <span className="text-red-600">*</span>
+          </label>
+          <select
+            id="booking-vehicleCategory"
+            name="vehicleCategory"
+            required
+            value={values.vehicleCategory}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.vehicleCategory)}
+            aria-describedby={
+              errors.vehicleCategory ? "error-vehicleCategory" : undefined
+            }
+            className={getFieldClass("vehicleCategory")}
+          >
+            <option value="">Select category</option>
+            {VEHICLE_CATEGORY_OPTIONS.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+          {errors.vehicleCategory && (
+            <p id="error-vehicleCategory" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.vehicleCategory}
+            </p>
+          )}
+        </div>
+
+        {/* Preferred Vehicle */}
+        <div>
+          <label
+            htmlFor="booking-preferredVehicle"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Preferred Vehicle <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="booking-preferredVehicle"
+            name="preferredVehicle"
+            type="text"
+            list="vehicle-suggestions"
+            required
+            maxLength={80}
+            value={values.preferredVehicle}
+            onChange={handleChange}
+            placeholder="e.g. Toyota Innova Crysta (7+1), BMW, 40 Seater"
+            aria-invalid={Boolean(errors.preferredVehicle)}
+            aria-describedby={
+              errors.preferredVehicle ? "error-preferredVehicle" : undefined
+            }
+            className={getFieldClass("preferredVehicle")}
+          />
+          <datalist id="vehicle-suggestions">
+            {vehicleSuggestions.map((s) => (
+              <option key={s} value={s} />
+            ))}
+          </datalist>
+          {errors.preferredVehicle && (
+            <p id="error-preferredVehicle" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.preferredVehicle}
+            </p>
+          )}
+        </div>
+
+        {/* Travel Type */}
+        <div>
+          <label
+            htmlFor="booking-travelType"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Travel Type <span className="text-red-600">*</span>
+          </label>
+          <select
+            id="booking-travelType"
+            name="travelType"
+            required
+            value={values.travelType}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.travelType)}
+            aria-describedby={errors.travelType ? "error-travelType" : undefined}
+            className={getFieldClass("travelType")}
+          >
+            <option value="">Select travel type</option>
+            {TRAVEL_TYPES.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+          {errors.travelType && (
+            <p id="error-travelType" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.travelType}
+            </p>
+          )}
+        </div>
+
+        {/* Number of Passengers */}
+        <div>
+          <label
+            htmlFor="booking-passengers"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Number of Passengers <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="booking-passengers"
+            name="passengers"
+            type="number"
+            min={1}
+            max={50}
+            required
+            value={values.passengers}
+            onChange={handleChange}
+            placeholder="e.g. 4"
+            aria-invalid={Boolean(errors.passengers)}
+            aria-describedby={errors.passengers ? "error-passengers" : undefined}
+            className={getFieldClass("passengers")}
+          />
+          {errors.passengers && (
+            <p id="error-passengers" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.passengers}
+            </p>
+          )}
+        </div>
+
+        {/* Pickup Location */}
+        <div>
+          <label
+            htmlFor="booking-pickupLocation"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Pickup Location <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="booking-pickupLocation"
+            name="pickupLocation"
+            type="text"
+            required
+            maxLength={120}
+            value={values.pickupLocation}
+            onChange={handleChange}
+            placeholder="e.g. Alwal, Secunderabad"
+            aria-invalid={Boolean(errors.pickupLocation)}
+            aria-describedby={
+              errors.pickupLocation ? "error-pickupLocation" : undefined
+            }
+            className={getFieldClass("pickupLocation")}
+          />
+          {errors.pickupLocation && (
+            <p id="error-pickupLocation" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.pickupLocation}
+            </p>
+          )}
+        </div>
+
+        {/* Drop Location */}
+        <div>
+          <label
+            htmlFor="booking-dropLocation"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Drop Location <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="booking-dropLocation"
+            name="dropLocation"
+            type="text"
+            required
+            maxLength={120}
+            value={values.dropLocation}
+            onChange={handleChange}
+            placeholder="e.g. RGIA Airport / Warangal"
+            aria-invalid={Boolean(errors.dropLocation)}
+            aria-describedby={
+              errors.dropLocation ? "error-dropLocation" : undefined
+            }
+            className={getFieldClass("dropLocation")}
+          />
+          {errors.dropLocation && (
+            <p id="error-dropLocation" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.dropLocation}
+            </p>
+          )}
+        </div>
+
+        {/* Pickup Date */}
+        <div>
+          <label
+            htmlFor="booking-pickupDate"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Pickup Date <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="booking-pickupDate"
+            name="pickupDate"
+            type="date"
+            required
+            value={values.pickupDate}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.pickupDate)}
+            aria-describedby={errors.pickupDate ? "error-pickupDate" : undefined}
+            className={getFieldClass("pickupDate")}
+          />
+          {errors.pickupDate && (
+            <p id="error-pickupDate" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.pickupDate}
+            </p>
+          )}
+        </div>
+
+        {/* Pickup Time */}
+        <div>
+          <label
+            htmlFor="booking-pickupTime"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Pickup Time <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="booking-pickupTime"
+            name="pickupTime"
+            type="time"
+            required
+            value={values.pickupTime}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.pickupTime)}
+            aria-describedby={errors.pickupTime ? "error-pickupTime" : undefined}
+            className={getFieldClass("pickupTime")}
+          />
+          {errors.pickupTime && (
+            <p id="error-pickupTime" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.pickupTime}
+            </p>
+          )}
+        </div>
+
+        {/* Return Date */}
+        <div className="sm:col-span-2">
+          <label
+            htmlFor="booking-returnDate"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Return Date <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="booking-returnDate"
+            name="returnDate"
+            type="date"
+            min={values.pickupDate || undefined}
+            required
+            value={values.returnDate}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.returnDate)}
+            aria-describedby={errors.returnDate ? "error-returnDate" : undefined}
+            className={getFieldClass("returnDate")}
+          />
+          {errors.returnDate && (
+            <p id="error-returnDate" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.returnDate}
+            </p>
+          )}
+        </div>
+
+        {/* Additional Requirements */}
+        <div className="sm:col-span-2">
+          <label
+            htmlFor="booking-additionalRequirements"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Additional Requirements
+          </label>
+          <textarea
+            id="booking-additionalRequirements"
+            name="additionalRequirements"
+            rows={3}
+            maxLength={400}
+            value={values.additionalRequirements}
+            onChange={handleChange}
+            placeholder="Itinerary notes, event timing, multiple stops, or special requests..."
+            className={getFieldClass("additionalRequirements")}
+          />
+        </div>
+      </div>
+
+      {/* Availability Disclaimer */}
+      <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#C9A86A]/40 bg-[#C9A86A]/10 p-4">
+        <ShieldCheck
+          className="h-5 w-5 text-[#A68649] shrink-0 mt-0.5"
+          aria-hidden="true"
+        />
+        <p className="text-xs leading-relaxed text-[#434852]">
+          All bookings are subject to vehicle availability and direct
+          confirmation by {BUSINESS.name}. Submitting this form opens a
+          pre-filled WhatsApp enquiry to {BUSINESS.phoneDisplay} and does not
+          constitute an automated booking confirmation.
+        </p>
+      </div>
+
+      {duplicateNotice && (
+        <div
+          role="status"
+          className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900"
+        >
+          {duplicateNotice}
+        </div>
+      )}
+
+      {generatedWhatsAppUrl && (
+        <div
+          role="status"
+          className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950"
+        >
+          <span>
+            Your structured WhatsApp enquiry is ready. If WhatsApp did not launch
+            automatically, open it below:
+          </span>
+          <a
+            href={generatedWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 shrink-0"
+          >
+            <span>Open WhatsApp Enquiry</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+      )}
+
+      <div className="mt-6 flex flex-col sm:flex-row gap-3">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0B0D10] px-7 py-4 text-sm font-semibold text-white transition-all hover:bg-[#171A20] disabled:opacity-60"
+        >
+          <MessageCircle className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
+          <span>
+            {isSubmitting
+              ? "Preparing WhatsApp Enquiry..."
+              : "Send Enquiry via WhatsApp"}
+          </span>
+        </button>
+
+        <a
+          href={BUSINESS.phoneHref}
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-[#FAFAFA] px-6 py-4 text-sm font-semibold text-[#0B0D10] hover:border-[#0B0D10] transition-colors"
+        >
+          <Phone className="h-4 w-4 text-[#A68649]" aria-hidden="true" />
+          <span>Call {BUSINESS.phoneDisplay}</span>
+        </a>
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,51 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { Phone, MessageCircle, CalendarCheck } from "lucide-react";
+import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
+
+export function MobileBottomBar() {
+  const whatsappUrl = buildWhatsAppUrl(
+    "Hello Star Cab's, I would like to enquire about booking a vehicle."
+  );
+
+  return (
+    <div
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#0B0D10]/95 backdrop-blur-lg md:hidden"
+      role="region"
+      aria-label="Quick Mobile Booking Actions"
+    >
+      <div className="grid grid-cols-3 divide-x divide-white/10">
+        <a
+          href={BUSINESS.phoneHref}
+          className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium text-white transition-colors active:bg-white/10"
+          aria-label="Call Now"
+        >
+          <Phone className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
+          <span>Call Now</span>
+        </a>
+
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium text-white transition-colors active:bg-white/10"
+          aria-label="WhatsApp Enquiry"
+        >
+          <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
+
+        <Link
+          href="/contact#booking"
+          className="flex min-h-[56px] flex-col items-center justify-center gap-1 bg-[#C9A86A] py-2 text-xs font-semibold text-[#0B0D10] transition-colors active:bg-[#DEC28B]"
+          aria-label="Book Now"
+        >
+          <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+          <span>Book Now</span>
+        </Link>
+      </div>
+    </div>
+  );
+}
