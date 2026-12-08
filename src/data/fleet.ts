@@ -199,7 +199,7 @@ export const VEHICLES: Vehicle[] = [
     name: "Jaguar XF",
     categoryId: "luxury",
     categoryLabel: "Luxury Car",
-    image: "/images/luxury-bmw.jpg",
+    image: "/images/luxury-jaguar-xf.jpg",
     imageAlt:
       "Representative image of a Jaguar XF luxury sports saloon for Hyderabad rentals",
     summary:
