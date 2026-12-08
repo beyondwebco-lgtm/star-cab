@@ -78,7 +78,11 @@ export function VehicleCard({
       {/* Image Container with Smooth Hover Zoom */}
       <div
         className={`relative aspect-[4/3] w-full overflow-hidden ${
-          vehicle.imageFit === "contain" ? "bg-white" : "bg-[#171A20]"
+          vehicle.imageBgClass
+            ? vehicle.imageBgClass
+            : vehicle.imageFit === "contain"
+            ? "bg-white"
+            : "bg-[#171A20]"
         }`}
       >
         <Image

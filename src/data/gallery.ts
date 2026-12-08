@@ -42,7 +42,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-fortuner",
     src: "/images/fleet-fortuner.jpg",
-    alt: "Representative black Toyota Fortuner SUV exterior",
+    alt: "Representative white Toyota Fortuner SUV exterior",
     title: "Toyota Fortuner — Executive SUV",
     category: "SUVs & Sedans",
     aspect: "landscape",

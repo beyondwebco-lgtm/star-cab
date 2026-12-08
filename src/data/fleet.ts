@@ -16,6 +16,7 @@ export interface Vehicle {
   image: string;
   imageAlt: string;
   imageFit?: "cover" | "contain";
+  imageBgClass?: string;
   summary: string;
   isLuxury?: boolean;
   highlightTag?: string;
@@ -117,7 +118,9 @@ export const VEHICLES: Vehicle[] = [
     seatingCapacity: "SUV",
     image: "/images/fleet-fortuner.jpg",
     imageAlt:
-      "Representative image of a black Toyota Fortuner SUV for corporate and wedding travel in Hyderabad",
+      "Representative image of a white Toyota Fortuner SUV for corporate and wedding travel in Hyderabad",
+    imageFit: "contain",
+    imageBgClass: "bg-[#E6E6E6]",
     summary:
       "Commanding full-size SUV offering road presence and comfort for VIP travel, events, and highways.",
     highlightTag: "Executive SUV",
