@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -82,19 +83,24 @@ export function Navbar() {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A] rounded-sm"
+            className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A] rounded-xl shrink-0"
             aria-label="Star Cab's Home"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C9A86A]/60 bg-[#0B0D10]/80 text-[#C9A86A] transition-transform duration-300 group-hover:scale-105">
-              <span className="font-serif text-lg font-semibold tracking-tight">
-                SC
-              </span>
+            <div className="flex items-center justify-center rounded-xl border border-[#C9A86A]/45 bg-white px-2.5 py-1 shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
+              <Image
+                src="/images/logo.png"
+                alt="Star Cab's — Anywhere... Anytime..."
+                width={108}
+                height={54}
+                priority
+                className="h-9 sm:h-10 w-auto object-contain"
+              />
             </div>
-            <div className="flex flex-col">
-              <span className="font-heading text-lg font-semibold tracking-tight text-white">
+            <div className="hidden min-[420px]:flex lg:hidden xl:flex flex-col">
+              <span className="font-heading text-base xl:text-lg font-semibold tracking-tight text-white leading-tight">
                 Star Cab&apos;s
               </span>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#C9A86A]">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#C9A86A]">
                 Est. 2016 · Hyderabad
               </span>
             </div>

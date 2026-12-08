@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Phone, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
 import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
@@ -15,9 +16,15 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Business Information */}
           <div>
-            <div className="flex items-center gap-3 mb-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C9A86A]/60 text-[#C9A86A]">
-                <span className="font-serif text-lg font-semibold">SC</span>
+            <div className="flex flex-wrap items-center gap-3.5 mb-5">
+              <div className="inline-flex items-center justify-center rounded-xl border border-[#C9A86A]/45 bg-white px-3 py-1.5 shadow-sm">
+                <Image
+                  src="/images/logo.png"
+                  alt="Star Cab's — Anywhere... Anytime..."
+                  width={128}
+                  height={64}
+                  className="h-11 w-auto object-contain"
+                />
               </div>
               <div>
                 <p className="font-heading text-lg font-semibold text-white">
