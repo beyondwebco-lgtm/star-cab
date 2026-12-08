@@ -186,7 +186,7 @@ export const VEHICLES: Vehicle[] = [
     name: "Audi",
     categoryId: "luxury",
     categoryLabel: "Luxury Car",
-    image: "/images/hero-1.jpg",
+    image: "/images/luxury-audi.jpg",
     imageAlt:
       "Representative image of an Audi luxury car for rent in Hyderabad through Star Cab's",
     summary:
