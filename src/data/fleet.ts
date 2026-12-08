@@ -288,9 +288,11 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "buses",
     categoryLabel: "Luxury Bus",
     seatingCapacity: "21+1",
-    image: "/images/fleet-luxury-bus.jpg",
+    image: "/images/fleet-sml-bus.jpg",
     imageAlt:
       "Representative image of a 21+1 seater SML Ultra Luxury Bus for group travel in Hyderabad",
+    imageFit: "contain",
+    imageBgClass: "bg-[#0B0D10]",
     summary:
       "Compact 21+1 ultra-luxury coach crafted for wedding guest shuttles and corporate delegations.",
     highlightTag: "21+1 Seater",
@@ -301,9 +303,11 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "buses",
     categoryLabel: "Luxury Bus",
     seatingCapacity: "27+1",
-    image: "/images/fleet-luxury-bus.jpg",
+    image: "/images/fleet-sml-bus.jpg",
     imageAlt:
       "Representative image of a 27+1 seater SML Ultra Luxury Bus in Secunderabad",
+    imageFit: "contain",
+    imageBgClass: "bg-[#0B0D10]",
     summary:
       "Comfortable 27+1 executive coach suited for mid-sized group tours, events, and institutional trips.",
     highlightTag: "27+1 Seater",
