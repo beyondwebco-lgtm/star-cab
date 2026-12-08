@@ -15,6 +15,7 @@ export interface Vehicle {
   seatingCapacity?: string;
   image: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
   summary: string;
   isLuxury?: boolean;
   highlightTag?: string;
@@ -98,9 +99,10 @@ export const VEHICLES: Vehicle[] = [
     name: "Toyota Etios",
     categoryId: "sedans",
     categoryLabel: "Sedan",
-    image: "/images/self-drive.jpg",
+    image: "/images/fleet-etios.webp",
     imageAlt:
       "Representative image of a Toyota Etios sedan available through Star Cab's Hyderabad",
+    imageFit: "contain",
     summary:
       "Spacious cabin and reliable highway composure for outstation trips and executive city travel.",
     highlightTag: "Reliable Comfort",

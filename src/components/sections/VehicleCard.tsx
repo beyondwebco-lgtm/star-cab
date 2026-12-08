@@ -76,15 +76,25 @@ export function VehicleCard({
       }`}
     >
       {/* Image Container with Smooth Hover Zoom */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#171A20]">
+      <div
+        className={`relative aspect-[4/3] w-full overflow-hidden ${
+          vehicle.imageFit === "contain" ? "bg-white" : "bg-[#171A20]"
+        }`}
+      >
         <Image
           src={vehicle.image}
           alt={vehicle.imageAlt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          className={`${
+            vehicle.imageFit === "contain"
+              ? "object-contain p-4"
+              : "object-cover object-center"
+          } transition-transform duration-700 ease-out group-hover:scale-105`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/70 via-transparent to-transparent opacity-65" />
+        {vehicle.imageFit !== "contain" && (
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/70 via-transparent to-transparent opacity-65" />
+        )}
 
         {/* Category & Seating Badges */}
         <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
