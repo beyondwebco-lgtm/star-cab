@@ -215,8 +215,6 @@ export const VEHICLES: Vehicle[] = [
     image: "/images/luxury-jaguar-xjl.jpg",
     imageAlt:
       "Representative image of an obsidian black Jaguar XJL long-wheelbase saloon for weddings and VIPs",
-    imageFit: "contain",
-    imageBgClass: "bg-[#0B0D10]",
     summary:
       "Long-wheelbase flagship limousine offering expansive rear legroom for grand wedding entries.",
     isLuxury: true,
@@ -243,8 +241,6 @@ export const VEHICLES: Vehicle[] = [
     image: "/images/luxury-bentley.jpg",
     imageAlt:
       "Representative image of a black Bentley ultra-luxury grand tourer for wedding and VIP bookings in Hyderabad",
-    imageFit: "contain",
-    imageBgClass: "bg-[#0B0D10]",
     summary:
       "Bespoke ultra-luxury grand touring presence reserved for extraordinary celebrations and red-carpet arrivals.",
     isLuxury: true,
