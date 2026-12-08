@@ -261,6 +261,7 @@ export const VEHICLES: Vehicle[] = [
     image: "/images/fleet-tempo.jpg",
     imageAlt:
       "Representative image of a 12+1 seater Tempo Traveller for group tours in Secunderabad and Hyderabad",
+    imagePositionClass: "object-[center_58%]",
     summary:
       "Well-proportioned 12+1 seater ideal for close-knit family tours, weekend trips, and corporate teams.",
     highlightTag: "12+1 Seater",
@@ -274,6 +275,7 @@ export const VEHICLES: Vehicle[] = [
     image: "/images/fleet-tempo.jpg",
     imageAlt:
       "Representative image of a 16+1 seater Tempo Traveller available in Hyderabad",
+    imagePositionClass: "object-[center_58%]",
     summary:
       "Extended 16+1 group traveller with generous aisle space for pilgrimages and outstation tours.",
     highlightTag: "16+1 Seater",
@@ -286,7 +288,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "buses",
     categoryLabel: "Luxury Bus",
     seatingCapacity: "21+1",
-    image: "/images/fleet-tempo.jpg",
+    image: "/images/fleet-luxury-bus.jpg",
     imageAlt:
       "Representative image of a 21+1 seater SML Ultra Luxury Bus for group travel in Hyderabad",
     summary:
@@ -299,7 +301,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "buses",
     categoryLabel: "Luxury Bus",
     seatingCapacity: "27+1",
-    image: "/images/fleet-tempo.jpg",
+    image: "/images/fleet-luxury-bus.jpg",
     imageAlt:
       "Representative image of a 27+1 seater SML Ultra Luxury Bus in Secunderabad",
     summary:

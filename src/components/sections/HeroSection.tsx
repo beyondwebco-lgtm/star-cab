@@ -29,7 +29,7 @@ const HERO_SLIDES: HeroSlide[] = [
     caption: "BMW, Audi, Mercedes-Benz & Jaguar",
   },
   {
-    src: "/images/fleet-tempo.jpg",
+    src: "/images/fleet-luxury-bus.jpg",
     alt: "Group travel Tempo Traveller and luxury coach fleet in Secunderabad and Hyderabad",
     caption: "5-Seater Cars to 50-Seater Luxury Buses",
   },

@@ -87,7 +87,7 @@ export function GroupTravelSection() {
                     alt="Representative Tempo Traveller for 12+1 and 16+1 group trips"
                     fill
                     sizes="(max-width: 1024px) 50vw, 22vw"
-                    className="object-cover"
+                    className="object-cover object-[center_58%]"
                   />
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E5E7EB]">
