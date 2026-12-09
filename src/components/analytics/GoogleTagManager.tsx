@@ -8,9 +8,10 @@ import { trackEvent } from "@/lib/analytics";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 
 const GTM_ID_PATTERN = /^GTM-[A-Z0-9]+$/i;
+const DEFAULT_GTM_ID = "GTM-PF4Q5MHT";
 
 function getValidatedGtmId(): string | null {
-  const raw = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+  const raw = process.env.NEXT_PUBLIC_GTM_ID?.trim() || DEFAULT_GTM_ID;
   if (!raw || !GTM_ID_PATTERN.test(raw)) return null;
   return raw.toUpperCase();
 }
@@ -68,6 +69,7 @@ export function GoogleTagManagerHead() {
         ad_personalization: adPers,
         wait_for_update: 500
       });
+      window.gtag('js', new Date());
     })();
   `;
 
