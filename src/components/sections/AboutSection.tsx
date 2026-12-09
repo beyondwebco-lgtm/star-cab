@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, Calendar, MapPin, User } from "lucide-react";
+import { ArrowRight, Award, Calendar, MapPin } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/RevealText";
@@ -95,7 +96,7 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
             )}
           </div>
 
-          {/* Right Elegant Founder Portrait Placeholder Card */}
+          {/* Right Founder Portrait Card */}
           <div className="lg:col-span-5">
             <Reveal delay={0.15}>
               <div className="relative overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#0B0D10] p-8 sm:p-10 text-white shadow-xl">
@@ -104,20 +105,23 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
                   aria-hidden="true"
                 />
 
-                {/* Authentic Portrait Placeholder Frame */}
-                <div className="relative aspect-[4/4.3] w-full rounded-xl border border-[#C9A86A]/35 bg-gradient-to-b from-[#171A20] to-[#0B0D10] flex flex-col items-center justify-center p-6 text-center">
-                  <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full border border-[#C9A86A]/50 bg-[#0B0D10] text-[#C9A86A]">
-                    <User className="h-10 w-10 stroke-[1.5]" aria-hidden="true" />
+                {/* Founder Portrait Frame */}
+                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-xl border border-[#C9A86A]/35 bg-[#171A20]">
+                  <Image
+                    src="/images/founder.jpg"
+                    alt={`${BUSINESS.founder}, Founder of ${BUSINESS.name}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0D10]/95 via-[#0B0D10]/55 to-transparent p-5 pt-14 text-center">
+                    <p className="font-serif text-xl italic text-[#C9A86A]">
+                      {BUSINESS.founder}
+                    </p>
+                    <p className="mt-0.5 text-xs uppercase tracking-[0.22em] text-white/80">
+                      Founder · {BUSINESS.name}
+                    </p>
                   </div>
-                  <p className="font-serif text-xl italic text-[#C9A86A]">
-                    {BUSINESS.founder}
-                  </p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.22em] text-white/75">
-                    Founder · {BUSINESS.name}
-                  </p>
-                  <span className="mt-5 inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] text-[#A3A8B2]">
-                    Official Founder Photograph Placeholder
-                  </span>
                 </div>
 
                 <div className="mt-6 pt-6 border-t border-white/10">
