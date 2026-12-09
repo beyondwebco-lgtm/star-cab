@@ -9,13 +9,13 @@ export const FAQS: FaqItem[] = [
     id: "how-to-book",
     question: "How can I book a vehicle?",
     answer:
-      "You can submit your trip details through our Booking Enquiry Form to generate a structured WhatsApp message directly to Star Cab's, or call us directly at +91 98665 96584. All bookings are subject to vehicle availability and direct confirmation by Star Cab's.",
+      "You can submit your trip details through our Booking Enquiry Form to generate a structured WhatsApp message directly to Star Cab's, or call us directly at +91 70139 62181. All bookings are subject to vehicle availability and direct confirmation by Star Cab's.",
   },
   {
     id: "self-drive",
     question: "Do you provide self-drive cars?",
     answer:
-      "Yes, Star Cab's offers self-drive car rental services. Because not every vehicle in the fleet is allocated for self-drive, please contact us directly on +91 98665 96584 or via WhatsApp to confirm vehicle eligibility, required identification documents, deposit requirements, and rental terms.",
+      "Yes, Star Cab's offers self-drive car rental services. Because not every vehicle in the fleet is allocated for self-drive, please contact us directly on +91 70139 62181 or via WhatsApp to confirm vehicle eligibility, required identification documents, deposit requirements, and rental terms.",
   },
   {
     id: "luxury-cars",
@@ -45,7 +45,7 @@ export const FAQS: FaqItem[] = [
     id: "rental-prices",
     question: "How can I check rental prices?",
     answer:
-      "Pricing varies based on vehicle selection, travel dates, trip type, duration, and distance. Please call +91 98665 96584 or send a WhatsApp enquiry with your journey details for accurate pricing and availability.",
+      "Pricing varies based on vehicle selection, travel dates, trip type, duration, and distance. Please call +91 70139 62181 or send a WhatsApp enquiry with your journey details for accurate pricing and availability.",
   },
   {
     id: "location",

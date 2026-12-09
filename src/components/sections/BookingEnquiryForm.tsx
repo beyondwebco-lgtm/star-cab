@@ -663,7 +663,7 @@ function BookingEnquiryFormInner() {
         <p className="text-xs leading-relaxed text-[#434852]">
           All bookings are subject to vehicle availability and direct
           confirmation by {BUSINESS.name}. Submitting this form opens a
-          pre-filled WhatsApp enquiry to {BUSINESS.phoneDisplay} and does not
+          pre-filled WhatsApp enquiry to {BUSINESS.whatsappDisplay} and does not
           constitute an automated booking confirmation.
         </p>
       </div>

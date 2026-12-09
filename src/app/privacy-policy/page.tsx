@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
               number, vehicle preference, pickup/drop locations, travel dates,
               and passenger count) are formatted directly in your browser into a
               structured WhatsApp message addressed to our official WhatsApp
-              number ({BUSINESS.phoneDisplay}).
+              number ({BUSINESS.whatsappDisplay}).
             </p>
           </div>
 

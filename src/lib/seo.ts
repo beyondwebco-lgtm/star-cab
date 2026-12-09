@@ -79,7 +79,7 @@ export function getLocalBusinessJsonLd() {
       "@type": "Person",
       name: BUSINESS.founder,
     },
-    telephone: "+91-98665-96584",
+    telephone: "+91-70139-62181",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Plot No. 25, Banjara Village Colony, Risalabazar",
@@ -106,7 +106,7 @@ export function getServicesJsonLd() {
     provider: {
       "@type": "LocalBusiness",
       name: BUSINESS.name,
-      telephone: "+91-98665-96584",
+      telephone: "+91-70139-62181",
     },
     areaServed: {
       "@type": "State",

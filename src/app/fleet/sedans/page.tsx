@@ -19,7 +19,7 @@ export default function SedansPage() {
       description="Comfortable, well-maintained sedans tailored for city travel in Alwal and Hyderabad, punctual airport transfers, and smooth outstation drives."
       breadcrumbLabel="Sedan Cars"
       path="/fleet/sedans"
-      footnote="* Vehicle photographs are representative. Contact Star Cab's at +91 98665 96584 for pricing, availability, and chauffeur or self-drive eligibility."
+      footnote="* Vehicle photographs are representative. Contact Star Cab's at +91 70139 62181 for pricing, availability, and chauffeur or self-drive eligibility."
     />
   );
 }

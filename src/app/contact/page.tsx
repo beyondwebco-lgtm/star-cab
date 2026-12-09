@@ -8,7 +8,7 @@ import { buildMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Contact & Booking Enquiry | Star Cab's Alwal, Secunderabad, Hyderabad",
   description:
-    "Contact Star Cab's at +91 98665 96584 or visit Plot No. 25, Banjara Village Colony, Risalabazar, Secunderabad – 500010, Telangana. Submit a WhatsApp booking enquiry today.",
+    "Contact Star Cab's at +91 70139 62181 or visit Plot No. 25, Banjara Village Colony, Risalabazar, Secunderabad – 500010, Telangana. Submit a WhatsApp booking enquiry today.",
   path: "/contact",
 });
 

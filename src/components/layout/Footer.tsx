@@ -180,7 +180,22 @@ export function Footer() {
                   href={BUSINESS.phoneHref}
                   className="font-medium text-white hover:text-[#C9A86A] transition-colors"
                 >
-                  {BUSINESS.phoneDisplay}
+                  Call: {BUSINESS.phoneDisplay}
+                </a>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <MessageCircle
+                  className="h-4 w-4 text-emerald-400 shrink-0"
+                  aria-hidden="true"
+                />
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-white/85 hover:text-[#C9A86A] transition-colors"
+                >
+                  WhatsApp: {BUSINESS.whatsappDisplay}
                 </a>
               </div>
 

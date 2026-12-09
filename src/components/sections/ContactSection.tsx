@@ -71,13 +71,33 @@ export function ContactSection() {
                   />
                   <div>
                     <span className="block text-xs uppercase tracking-wider text-white/60">
-                      Phone &amp; WhatsApp
+                      Call Us
                     </span>
                     <a
                       href={BUSINESS.phoneHref}
                       className="text-base font-semibold text-[#C9A86A] hover:text-[#DEC28B]"
                     >
                       {BUSINESS.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MessageCircle
+                    className="h-4 w-4 text-emerald-400 shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <span className="block text-xs uppercase tracking-wider text-white/60">
+                      WhatsApp Enquiries
+                    </span>
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-base font-semibold text-white/90 hover:text-[#C9A86A]"
+                    >
+                      {BUSINESS.whatsappDisplay}
                     </a>
                   </div>
                 </div>
