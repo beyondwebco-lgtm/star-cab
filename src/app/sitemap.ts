@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { BUSINESS } from "@/data/business";
+import { LANDING_PAGE_SLUGS } from "@/data/landing-pages";
 
-const ROUTES = [
+const CORE_ROUTES = [
   "",
   "/about",
   "/fleet",
@@ -19,13 +20,30 @@ const ROUTES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = BUSINESS.siteUrl || "https://example.com";
+  const baseUrl = BUSINESS.siteUrl;
   const now = new Date();
 
-  return ROUTES.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: now,
-    changeFrequency: route === "" || route.startsWith("/fleet") ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : route.startsWith("/fleet") ? 0.9 : 0.8,
-  }));
+  const landingRoutes = LANDING_PAGE_SLUGS.map((slug) => `/${slug}`);
+  const allRoutes = [...CORE_ROUTES, ...landingRoutes];
+
+  return allRoutes.map((route) => {
+    const isHome = route === "";
+    const isFleet = route.startsWith("/fleet");
+    const isLanding = landingRoutes.includes(route);
+    const isLegal =
+      route === "/privacy-policy" || route === "/terms-and-conditions";
+
+    return {
+      url: `${baseUrl}${route}`,
+      lastModified: now,
+      changeFrequency: isHome || isFleet || isLanding ? "weekly" : "monthly",
+      priority: isHome
+        ? 1.0
+        : isFleet || isLanding
+        ? 0.9
+        : isLegal
+        ? 0.4
+        : 0.8,
+    };
+  });
 }

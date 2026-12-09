@@ -97,16 +97,38 @@ export default function TermsPage() {
 
           <div>
             <h2 className="font-heading text-xl font-semibold text-[#0B0D10] mb-3">
-              6. Contact &amp; Office Details
+              6. Cancellations &amp; Schedule Changes
+            </h2>
+            <p>
+              Because bookings are confirmed directly with {BUSINESS.name} via
+              phone or WhatsApp rather than automated online checkout, any
+              cancellation, rescheduling, or itinerary modification must be
+              communicated directly to our dispatch team at{" "}
+              {BUSINESS.primaryPhoneDisplay} or {BUSINESS.secondaryPhoneDisplay}{" "}
+              as early as possible. Applicable cancellation or waiting terms are
+              confirmed at the time of booking.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-heading text-xl font-semibold text-[#0B0D10] mb-3">
+              7. Contact &amp; Office Details
             </h2>
             <p>
               {BUSINESS.name} · Founder: {BUSINESS.founder} · {BUSINESS.address} ·
               Phone:{" "}
               <a
-                href={BUSINESS.phoneHref}
+                href={BUSINESS.primaryPhoneHref}
                 className="font-semibold text-[#0B0D10] underline decoration-[#C9A86A]"
               >
-                {BUSINESS.phoneDisplay}
+                {BUSINESS.primaryPhoneDisplay}
+              </a>{" "}
+              /{" "}
+              <a
+                href={BUSINESS.secondaryPhoneHref}
+                className="font-semibold text-[#0B0D10] underline decoration-[#C9A86A]"
+              >
+                {BUSINESS.secondaryPhoneDisplay}
               </a>
             </p>
           </div>

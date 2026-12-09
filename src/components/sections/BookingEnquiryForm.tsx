@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AlertCircle, ExternalLink, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
 import { VEHICLE_CATEGORY_OPTIONS, VEHICLES } from "@/data/fleet";
+import { generateEventId, trackEvent } from "@/lib/analytics";
 
 const TRAVEL_TYPES = [
   "Local Trip",
@@ -19,6 +20,7 @@ const TRAVEL_TYPES = [
 interface FormValues {
   fullName: string;
   mobileNumber: string;
+  email: string;
   vehicleCategory: string;
   preferredVehicle: string;
   travelType: string;
@@ -29,6 +31,14 @@ interface FormValues {
   returnDate: string;
   passengers: string;
   additionalRequirements: string;
+  honeypot: string;
+}
+
+export interface BookingEnquiryFormProps {
+  defaultCategory?: string;
+  defaultVehicle?: string;
+  defaultTravelType?: string;
+  formLocation?: string;
 }
 
 type FormErrors = Partial<Record<keyof FormValues, string>>;
@@ -62,25 +72,31 @@ function getTodayIsoDate(): string {
   return `${y}-${m}-${d}`;
 }
 
-export function BookingEnquiryForm() {
+export function BookingEnquiryForm(props: BookingEnquiryFormProps) {
   const searchParams = useSearchParams();
   const paramsKey = searchParams.toString();
 
-  return <BookingEnquiryFormInner key={paramsKey} />;
+  return <BookingEnquiryFormInner key={paramsKey} {...props} />;
 }
 
-function BookingEnquiryFormInner() {
+function BookingEnquiryFormInner({
+  defaultCategory = "",
+  defaultVehicle = "",
+  defaultTravelType = "",
+  formLocation = "booking_form",
+}: BookingEnquiryFormProps) {
   const searchParams = useSearchParams();
 
   const [values, setValues] = useState<FormValues>(() => {
-    const paramVehicle = searchParams.get("vehicle") || "";
-    const paramCategory = searchParams.get("category") || "";
-    const paramTravelType = searchParams.get("travelType") || "";
+    const paramVehicle = searchParams.get("vehicle") || defaultVehicle;
+    const paramCategory = searchParams.get("category") || defaultCategory;
+    const paramTravelType = searchParams.get("travelType") || defaultTravelType;
     const paramService = searchParams.get("service") || "";
 
     return {
       fullName: "",
       mobileNumber: "",
+      email: "",
       vehicleCategory: VEHICLE_CATEGORY_OPTIONS.includes(
         paramCategory as (typeof VEHICLE_CATEGORY_OPTIONS)[number]
       )
@@ -101,6 +117,7 @@ function BookingEnquiryFormInner() {
       additionalRequirements: paramService
         ? `Service Enquiry: ${paramService}`
         : "",
+      honeypot: "",
     };
   });
 
@@ -109,6 +126,19 @@ function BookingEnquiryFormInner() {
   const [lastSubmittedSignature, setLastSubmittedSignature] = useState<string | null>(null);
   const [generatedWhatsAppUrl, setGeneratedWhatsAppUrl] = useState<string | null>(null);
   const [duplicateNotice, setDuplicateNotice] = useState<string | null>(null);
+  const hasTrackedStartRef = useRef(false);
+  const lastSubmitTimestampRef = useRef<number>(0);
+
+  const trackBookingStartOnce = () => {
+    if (hasTrackedStartRef.current) return;
+    hasTrackedStartRef.current = true;
+    trackEvent("booking_start", {
+      button_location: formLocation,
+      vehicle_type: values.vehicleCategory || undefined,
+      vehicle_name: values.preferredVehicle || undefined,
+      service_type: values.travelType || undefined,
+    });
+  };
 
   const vehicleSuggestions = useMemo(() => {
     if (!values.vehicleCategory) return VEHICLES.map((v) =>
@@ -134,6 +164,7 @@ function BookingEnquiryFormInner() {
     >
   ) => {
     const { name, value } = e.target;
+    trackBookingStartOnce();
     setValues((prev) => ({ ...prev, [name]: value }));
     setDuplicateNotice(null);
     if (errors[name as keyof FormValues]) {
@@ -152,6 +183,11 @@ function BookingEnquiryFormInner() {
     if (!validMobile) {
       nextErrors.mobileNumber =
         "Enter a valid 10-digit Indian mobile number (e.g. 98665 96584).";
+    }
+
+    const emailClean = sanitizeInput(values.email);
+    if (emailClean && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(emailClean)) {
+      nextErrors.email = "Enter a valid email address or leave this field blank.";
     }
 
     if (!values.vehicleCategory) {
@@ -204,19 +240,38 @@ function BookingEnquiryFormInner() {
     e.preventDefault();
     if (isSubmitting) return;
 
+    // Honeypot spam trap: silently ignore automated bot submissions
+    if (values.honeypot.trim().length > 0) {
+      return;
+    }
+
+    // Cooldown guard against rapid repeated submits
+    const now = Date.now();
+    if (now - lastSubmitTimestampRef.current < 2000) {
+      return;
+    }
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      const firstErrorField = Object.keys(validationErrors)[0];
+      const errorFieldKeys = Object.keys(validationErrors);
+      trackEvent("form_error", {
+        button_location: formLocation,
+        error_count: errorFieldKeys.length,
+        error_fields: errorFieldKeys.join(","),
+      });
+      const firstErrorField = errorFieldKeys[0];
       const element = document.getElementById(`booking-${firstErrorField}`);
       element?.focus();
       return;
     }
 
     const normalizedMobile = normalizeIndianMobile(values.mobileNumber)!;
+    const emailClean = sanitizeInput(values.email);
     const sanitizedPayload = {
       fullName: sanitizeInput(values.fullName),
       mobileNumber: `+91 ${normalizedMobile}`,
+      email: emailClean || "",
       vehicleCategory: sanitizeInput(values.vehicleCategory),
       preferredVehicle: sanitizeInput(values.preferredVehicle),
       travelType: sanitizeInput(values.travelType),
@@ -237,6 +292,7 @@ function BookingEnquiryFormInner() {
       return;
     }
 
+    lastSubmitTimestampRef.current = now;
     setIsSubmitting(true);
 
     const structuredMessage = [
@@ -244,6 +300,7 @@ function BookingEnquiryFormInner() {
       "",
       `• Full Name: ${sanitizedPayload.fullName}`,
       `• Mobile Number: ${sanitizedPayload.mobileNumber}`,
+      ...(sanitizedPayload.email ? [`• Email: ${sanitizedPayload.email}`] : []),
       `• Vehicle Category: ${sanitizedPayload.vehicleCategory}`,
       `• Preferred Vehicle: ${sanitizedPayload.preferredVehicle}`,
       `• Travel Type: ${sanitizedPayload.travelType}`,
@@ -260,6 +317,22 @@ function BookingEnquiryFormInner() {
     const url = buildWhatsAppUrl(structuredMessage);
     setGeneratedWhatsAppUrl(url);
     setLastSubmittedSignature(signature);
+
+    // Fire non-PII lead initiation event (deduped per unique enquiry signature)
+    const leadEventId = generateEventId("lead");
+    trackEvent(
+      "generate_lead",
+      {
+        event_id: leadEventId,
+        button_location: formLocation,
+        contact_method: "whatsapp",
+        lead_type: "whatsapp_enquiry_initiated",
+        vehicle_type: sanitizedPayload.vehicleCategory,
+        vehicle_name: sanitizedPayload.preferredVehicle,
+        service_type: sanitizedPayload.travelType,
+      },
+      { dedupeKey: `generate_lead:${signature}`, dedupeWindowMs: 60000 }
+    );
 
     window.open(url, "_blank", "noopener,noreferrer");
 
@@ -352,6 +425,49 @@ function BookingEnquiryFormInner() {
               {errors.mobileNumber}
             </p>
           )}
+        </div>
+
+        {/* Optional Email */}
+        <div className="sm:col-span-2">
+          <label
+            htmlFor="booking-email"
+            className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0B0D10] mb-2"
+          >
+            Email Address <span className="text-[#737780] font-normal">(Optional)</span>
+          </label>
+          <input
+            id="booking-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            maxLength={120}
+            value={values.email}
+            onChange={handleChange}
+            placeholder="you@example.com"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "error-email" : undefined}
+            className={getFieldClass("email")}
+          />
+          {errors.email && (
+            <p id="error-email" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {errors.email}
+            </p>
+          )}
+        </div>
+
+        {/* Honeypot anti-spam field */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="booking-honeypot">Leave this field blank</label>
+          <input
+            id="booking-honeypot"
+            name="honeypot"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={values.honeypot}
+            onChange={handleChange}
+          />
         </div>
 
         {/* Vehicle Category */}
@@ -690,6 +806,16 @@ function BookingEnquiryFormInner() {
             href={generatedWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent("click_whatsapp", {
+                button_location: `${formLocation}_fallback`,
+                contact_method: "whatsapp",
+                lead_type: "whatsapp_enquiry_initiated",
+                vehicle_type: values.vehicleCategory || undefined,
+                vehicle_name: values.preferredVehicle || undefined,
+                service_type: values.travelType || undefined,
+              })
+            }
             className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 shrink-0"
           >
             <span>Open WhatsApp Enquiry</span>
@@ -714,6 +840,13 @@ function BookingEnquiryFormInner() {
 
         <a
           href={BUSINESS.phoneHref}
+          onClick={() =>
+            trackEvent("click_call", {
+              button_location: formLocation,
+              contact_method: "phone",
+              lead_type: "phone_call_initiated",
+            })
+          }
           className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-[#FAFAFA] px-6 py-4 text-sm font-semibold text-[#0B0D10] hover:border-[#0B0D10] transition-colors"
         >
           <Phone className="h-4 w-4 text-[#A68649]" aria-hidden="true" />

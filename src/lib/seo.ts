@@ -27,15 +27,20 @@ export function buildMetadata({
     "Wedding car rentals Hyderabad",
     "50-seater bus rentals Hyderabad",
     "Star Cab's Alwal",
+    "Star Cabs Secunderabad",
   ];
 
-  const baseMetadata: Metadata = {
+  const canonical = new URL(path, BUSINESS.siteUrl).toString();
+
+  return {
     title,
     description,
     keywords: Array.from(new Set([...defaultKeywords, ...keywords])),
+    alternates: { canonical },
     openGraph: {
       title,
       description,
+      url: canonical,
       type: "website",
       locale: "en_IN",
       siteName: BUSINESS.name,
@@ -55,31 +60,38 @@ export function buildMetadata({
       images: [ogImage],
     },
   };
-
-  if (BUSINESS.siteUrl) {
-    const canonical = new URL(path, BUSINESS.siteUrl).toString();
-    baseMetadata.alternates = { canonical };
-    if (baseMetadata.openGraph) {
-      baseMetadata.openGraph.url = canonical;
-    }
-  }
-
-  return baseMetadata;
 }
 
 export function getLocalBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "AutoRental"],
     name: BUSINESS.name,
+    alternateName: BUSINESS.alternateName,
     description:
-      "Premium car rentals, luxury chauffeur-driven vehicles, self-drive cars, tempo travellers, and 21+1 to 50-seater luxury buses in Alwal, Secunderabad, and Hyderabad.",
+      "Premium car rentals, luxury chauffeur-driven vehicles, self-drive cars, tempo travellers, and 21+1 to 50-seater luxury buses in Alwal, Bolarum, Secunderabad, and Hyderabad.",
     foundingDate: "2016-08-06",
     founder: {
       "@type": "Person",
       name: BUSINESS.founder,
     },
-    telephone: "+91-70139-62181",
+    telephone: "+91-98665-96584",
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: "+91-98665-96584",
+        contactType: "reservations",
+        areaServed: "IN",
+        availableLanguage: ["English", "Telugu", "Hindi"],
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: "+91-70139-62181",
+        contactType: "customer service",
+        areaServed: "IN",
+        availableLanguage: ["English", "Telugu", "Hindi"],
+      },
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Plot No. 25, Banjara Village Colony, Risalabazar",
@@ -88,13 +100,16 @@ export function getLocalBusinessJsonLd() {
       postalCode: "500010",
       addressCountry: "IN",
     },
+    hasMap: BUSINESS.mapsQueryUrl,
+    sameAs: [BUSINESS.mapsQueryUrl],
     areaServed: [
       { "@type": "City", name: "Alwal" },
+      { "@type": "City", name: "Bolarum" },
       { "@type": "City", name: "Secunderabad" },
       { "@type": "City", name: "Hyderabad" },
       { "@type": "State", name: "Telangana" },
     ],
-    ...(BUSINESS.siteUrl ? { url: BUSINESS.siteUrl } : {}),
+    url: BUSINESS.siteUrl,
   };
 }
 
@@ -106,7 +121,7 @@ export function getServicesJsonLd() {
     provider: {
       "@type": "LocalBusiness",
       name: BUSINESS.name,
-      telephone: "+91-70139-62181",
+      telephone: "+91-98665-96584",
     },
     areaServed: {
       "@type": "State",
@@ -127,6 +142,47 @@ export function getServicesJsonLd() {
   };
 }
 
+export function getTaxiServiceJsonLd(options: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+  areaServed?: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TaxiService",
+    name: options.name,
+    description: options.description,
+    serviceType: options.serviceType,
+    url: new URL(options.path, BUSINESS.siteUrl).toString(),
+    provider: {
+      "@type": "LocalBusiness",
+      name: BUSINESS.name,
+      telephone: "+91-98665-96584",
+      url: BUSINESS.siteUrl,
+    },
+    areaServed: (options.areaServed || ["Hyderabad", "Secunderabad", "Alwal", "Telangana"]).map(
+      (city) => ({ "@type": "City", name: city })
+    ),
+  };
+}
+
+export function getFaqJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
 export interface BreadcrumbItem {
   name: string;
   path: string;
@@ -140,9 +196,7 @@ export function getBreadcrumbJsonLd(items: BreadcrumbItem[]) {
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      ...(BUSINESS.siteUrl
-        ? { item: new URL(item.path, BUSINESS.siteUrl).toString() }
-        : {}),
+      item: new URL(item.path, BUSINESS.siteUrl).toString(),
     })),
   };
 }

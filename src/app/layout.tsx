@@ -7,6 +7,11 @@ import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getLocalBusinessJsonLd, getServicesJsonLd } from "@/lib/seo";
 import { BUSINESS } from "@/data/business";
+import {
+  GoogleTagManagerHead,
+  GoogleTagManagerNoScript,
+} from "@/components/analytics/GoogleTagManager";
+import { ConsentBanner } from "@/components/analytics/ConsentBanner";
 
 const inter = localFont({
   src: "../fonts/inter-latin-wght-normal.woff2",
@@ -85,6 +90,13 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim()
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GSC_VERIFICATION.trim(),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -98,6 +110,8 @@ export default function RootLayout({
       className={`${inter.variable} ${manrope.variable} ${playfair.variable}`}
     >
       <body className="min-h-screen bg-[#FAFAFA] text-[#0B0D10] antialiased flex flex-col">
+        <GoogleTagManagerNoScript />
+        <GoogleTagManagerHead />
         <JsonLd data={[getLocalBusinessJsonLd(), getServicesJsonLd()]} />
         <a
           href="#main-content"
@@ -111,6 +125,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <MobileBottomBar />
+        <ConsentBanner />
       </body>
     </html>
   );

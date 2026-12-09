@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Phone, X, ChevronRight } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { trackEvent } from "@/lib/analytics";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -33,15 +34,7 @@ export function Navbar() {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const mobileOpen = openForPath === pathname;
 
-  const hasDarkHero =
-    pathname === "/" ||
-    pathname === "/fleet/luxury-cars" ||
-    pathname === "/about" ||
-    pathname === "/services" ||
-    pathname === "/self-drive" ||
-    pathname === "/gallery" ||
-    pathname === "/contact" ||
-    pathname.startsWith("/fleet");
+  const hasDarkHero = true;
 
   useEffect(() => {
     const onScroll = () => {
@@ -140,6 +133,13 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-3 xl:gap-4">
             <a
               href={BUSINESS.phoneHref}
+              onClick={() =>
+                trackEvent("click_call", {
+                  button_location: "navbar_desktop",
+                  contact_method: "phone",
+                  lead_type: "phone_call_initiated",
+                })
+              }
               className="flex items-center gap-2 rounded-full border border-white/15 xl:border-0 px-3 py-2 xl:p-0 text-sm font-medium text-white/90 transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A] whitespace-nowrap"
               aria-label={`Call Star Cab's at ${BUSINESS.phoneDisplay}`}
               title={`Call ${BUSINESS.phoneDisplay}`}
@@ -162,6 +162,13 @@ export function Navbar() {
           <div className="flex lg:hidden items-center gap-2">
             <a
               href={BUSINESS.phoneHref}
+              onClick={() =>
+                trackEvent("click_call", {
+                  button_location: "navbar_mobile",
+                  contact_method: "phone",
+                  lead_type: "phone_call_initiated",
+                })
+              }
               className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#C9A86A] transition-colors hover:bg-white/10"
               aria-label={`Call ${BUSINESS.phoneDisplay}`}
             >

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Phone, MessageCircle, CalendarCheck } from "lucide-react";
 import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
+import { trackEvent } from "@/lib/analytics";
 
 export function MobileBottomBar() {
   const whatsappUrl = buildWhatsAppUrl(
@@ -19,6 +20,13 @@ export function MobileBottomBar() {
       <div className="grid grid-cols-3 divide-x divide-white/10">
         <a
           href={BUSINESS.phoneHref}
+          onClick={() =>
+            trackEvent("click_call", {
+              button_location: "mobile_bottom_bar",
+              contact_method: "phone",
+              lead_type: "phone_call_initiated",
+            })
+          }
           className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium text-white transition-colors active:bg-white/10"
           aria-label="Call Now"
         >
@@ -30,6 +38,13 @@ export function MobileBottomBar() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent("click_whatsapp", {
+              button_location: "mobile_bottom_bar",
+              contact_method: "whatsapp",
+              lead_type: "whatsapp_enquiry_initiated",
+            })
+          }
           className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium text-white transition-colors active:bg-white/10"
           aria-label="WhatsApp Enquiry"
         >

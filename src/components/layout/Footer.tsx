@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
 import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
+import {
+  TrackedAnchor,
+  ConsentPreferencesButton,
+} from "@/components/analytics/TrackedLink";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -171,17 +175,37 @@ export function Footer() {
                 <p className="leading-relaxed">{BUSINESS.address}</p>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-start gap-3">
                 <Phone
-                  className="h-4 w-4 text-[#C9A86A] shrink-0"
+                  className="h-4 w-4 text-[#C9A86A] shrink-0 mt-1"
                   aria-hidden="true"
                 />
-                <a
-                  href={BUSINESS.phoneHref}
-                  className="font-medium text-white hover:text-[#C9A86A] transition-colors"
-                >
-                  Call: {BUSINESS.phoneDisplay}
-                </a>
+                <div className="space-y-1">
+                  <TrackedAnchor
+                    href={BUSINESS.primaryPhoneHref}
+                    eventName="click_call"
+                    eventParams={{
+                      button_location: "footer_primary",
+                      contact_method: "phone",
+                      lead_type: "phone_call_initiated",
+                    }}
+                    className="block font-medium text-white hover:text-[#C9A86A] transition-colors"
+                  >
+                    Call: {BUSINESS.primaryPhoneDisplay}
+                  </TrackedAnchor>
+                  <TrackedAnchor
+                    href={BUSINESS.secondaryPhoneHref}
+                    eventName="click_call"
+                    eventParams={{
+                      button_location: "footer_secondary",
+                      contact_method: "phone",
+                      lead_type: "phone_call_initiated",
+                    }}
+                    className="block text-xs text-white/75 hover:text-[#C9A86A] transition-colors"
+                  >
+                    Alt: {BUSINESS.secondaryPhoneDisplay}
+                  </TrackedAnchor>
+                </div>
               </div>
 
               <div className="flex items-center gap-3">
@@ -189,35 +213,52 @@ export function Footer() {
                   className="h-4 w-4 text-emerald-400 shrink-0"
                   aria-hidden="true"
                 />
-                <a
+                <TrackedAnchor
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  eventName="click_whatsapp"
+                  eventParams={{
+                    button_location: "footer_link",
+                    contact_method: "whatsapp",
+                    lead_type: "whatsapp_enquiry_initiated",
+                  }}
                   className="font-medium text-white/85 hover:text-[#C9A86A] transition-colors"
                 >
                   WhatsApp: {BUSINESS.whatsappDisplay}
-                </a>
+                </TrackedAnchor>
               </div>
 
               <div className="pt-2 flex flex-wrap gap-3">
-                <a
+                <TrackedAnchor
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  eventName="click_whatsapp"
+                  eventParams={{
+                    button_location: "footer_button",
+                    contact_method: "whatsapp",
+                    lead_type: "whatsapp_enquiry_initiated",
+                  }}
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white hover:border-[#C9A86A] hover:text-[#C9A86A] transition-colors"
                 >
                   <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                   WhatsApp Enquiry
-                </a>
-                <a
+                </TrackedAnchor>
+                <TrackedAnchor
                   href={BUSINESS.mapsQueryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  eventName="click_directions"
+                  eventParams={{
+                    button_location: "footer",
+                    contact_method: "directions",
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white hover:border-[#C9A86A] hover:text-[#C9A86A] transition-colors"
                 >
                   Directions
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                </TrackedAnchor>
               </div>
             </div>
           </div>
@@ -254,6 +295,7 @@ export function Footer() {
             >
               Rental &amp; Booking Information
             </Link>
+            <ConsentPreferencesButton className="hover:text-white transition-colors cursor-pointer" />
           </div>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { MessageCircle, ArrowUpRight, Users } from "lucide-react";
 import type { Vehicle } from "@/data/fleet";
 import { buildWhatsAppUrl } from "@/data/business";
+import { trackEvent } from "@/lib/analytics";
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -149,6 +150,18 @@ export function VehicleCard({
         <div className="mt-4 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
           <Link
             href={enquiryHref}
+            onClick={() => {
+              trackEvent("view_vehicle", {
+                vehicle_type: vehicle.categoryLabel,
+                vehicle_name: vehicle.name,
+                button_location: "vehicle_card",
+              });
+              trackEvent("select_vehicle", {
+                vehicle_type: vehicle.categoryLabel,
+                vehicle_name: vehicle.name,
+                button_location: "vehicle_card",
+              });
+            }}
             className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all duration-200 ${
               darkSurface
                 ? "bg-[#C9A86A] text-[#0B0D10] hover:bg-[#DEC28B]"
@@ -163,6 +176,20 @@ export function VehicleCard({
             href={buildWhatsAppUrl(whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => {
+              trackEvent("select_vehicle", {
+                vehicle_type: vehicle.categoryLabel,
+                vehicle_name: vehicle.name,
+                button_location: "vehicle_card_whatsapp",
+              });
+              trackEvent("click_whatsapp", {
+                vehicle_type: vehicle.categoryLabel,
+                vehicle_name: vehicle.name,
+                button_location: "vehicle_card",
+                contact_method: "whatsapp",
+                lead_type: "whatsapp_enquiry_initiated",
+              });
+            }}
             className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all duration-200 ${
               darkSurface
                 ? "border-white/15 bg-white/5 text-white hover:border-[#C9A86A] hover:text-[#C9A86A]"

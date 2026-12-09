@@ -74,7 +74,23 @@ export default function PrivacyPolicyPage() {
 
           <div>
             <h2 className="font-heading text-xl font-semibold text-[#0B0D10] mb-3">
-              4. Third-Party Services
+              4. Analytics, Advertising Attribution &amp; Consent Controls
+            </h2>
+            <p>
+              With your consent via our Privacy &amp; Analytics banner (or
+              &ldquo;Privacy Choices&rdquo; in the footer), we use Google Tag
+              Manager and Google Analytics 4 to measure website traffic, service
+              page engagement, and advertising campaign attribution (such as
+              Google Ads click identifiers and UTM parameters). We strictly
+              prohibit sending personal enquiry details—including your name,
+              mobile number, email address, or exact pickup/drop addresses—to
+              analytics or advertising pixels.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-heading text-xl font-semibold text-[#0B0D10] mb-3">
+              5. Third-Party Services
             </h2>
             <p>
               Our Contact page embeds Google Maps to display our verified office
@@ -86,16 +102,23 @@ export default function PrivacyPolicyPage() {
 
           <div>
             <h2 className="font-heading text-xl font-semibold text-[#0B0D10] mb-3">
-              5. Contact Us
+              6. Contact Us
             </h2>
             <p>
               For questions regarding this Privacy Policy or your enquiry
               details, please call {BUSINESS.name} at{" "}
               <a
-                href={BUSINESS.phoneHref}
+                href={BUSINESS.primaryPhoneHref}
                 className="font-semibold text-[#0B0D10] underline decoration-[#C9A86A]"
               >
-                {BUSINESS.phoneDisplay}
+                {BUSINESS.primaryPhoneDisplay}
+              </a>{" "}
+              or{" "}
+              <a
+                href={BUSINESS.secondaryPhoneHref}
+                className="font-semibold text-[#0B0D10] underline decoration-[#C9A86A]"
+              >
+                {BUSINESS.secondaryPhoneDisplay}
               </a>
               .
             </p>
