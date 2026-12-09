@@ -2,7 +2,7 @@
 
 ## 1. Website Implementation
 - **Container Loader:** `src/components/analytics/GoogleTagManager.tsx`
-- **Environment Variable:** `NEXT_PUBLIC_GTM_ID` (e.g., `GTM-PF4Q5MHT` if using the container provided in project setup)
+- **Environment Variable:** `NEXT_PUBLIC_GTM_ID` (defaults to `GTM-MJQ4ZB39`)
 - **Consent Mode v2:** Initialized via `starcabs-consent-init` BEFORE GTM loads (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` default to `denied` until user consent is granted via `ConsentBanner`).
 - **No Duplicate Tags:** GA4 and Google Ads tags must be managed **exclusively inside GTM** when `NEXT_PUBLIC_GTM_ID` is set. Do not add separate `gtag.js` scripts for GA4 or Ads.
 

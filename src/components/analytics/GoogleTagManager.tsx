@@ -8,7 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 
 const GTM_ID_PATTERN = /^GTM-[A-Z0-9]+$/i;
-const DEFAULT_GTM_ID = "GTM-PF4Q5MHT";
+const DEFAULT_GTM_ID = "GTM-MJQ4ZB39";
 
 function getValidatedGtmId(): string | null {
   const raw = process.env.NEXT_PUBLIC_GTM_ID?.trim() || DEFAULT_GTM_ID;
