@@ -86,14 +86,14 @@ export function Navbar() {
             className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A] rounded-xl shrink-0"
             aria-label="Star Cab's Home"
           >
-            <div className="flex items-center justify-center rounded-xl border border-[#C9A86A]/45 bg-white px-2.5 py-1 shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
+            <div className="relative h-11 w-[74px] sm:h-12 sm:w-[82px] overflow-hidden rounded-xl border border-[#C9A86A]/45 bg-black shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
               <Image
-                src="/images/logo.png"
+                src="/images/logo.jpg"
                 alt="Star Cab's — Anywhere... Anytime..."
-                width={108}
-                height={54}
+                fill
                 priority
-                className="h-9 sm:h-10 w-auto object-contain"
+                sizes="96px"
+                className="object-cover object-[50%_47%]"
               />
             </div>
             <div className="hidden min-[420px]:flex lg:hidden xl:flex flex-col">

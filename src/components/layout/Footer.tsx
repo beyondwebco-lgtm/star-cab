@@ -17,13 +17,13 @@ export function Footer() {
           {/* Column 1: Business Information */}
           <div>
             <div className="flex flex-wrap items-center gap-3.5 mb-5">
-              <div className="inline-flex items-center justify-center rounded-xl border border-[#C9A86A]/45 bg-white px-3 py-1.5 shadow-sm">
+              <div className="relative h-14 w-[92px] overflow-hidden rounded-xl border border-[#C9A86A]/45 bg-black shadow-sm">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/logo.jpg"
                   alt="Star Cab's — Anywhere... Anytime..."
-                  width={128}
-                  height={64}
-                  className="h-11 w-auto object-contain"
+                  fill
+                  sizes="112px"
+                  className="object-cover object-[50%_47%]"
                 />
               </div>
               <div>
