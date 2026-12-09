@@ -5,6 +5,7 @@ export type AnalyticsEventName =
   | "view_vehicle"
   | "select_vehicle"
   | "booking_start"
+  | "whatsapp_enquiry_initiated"
   | "generate_lead"
   | "click_call"
   | "click_whatsapp"

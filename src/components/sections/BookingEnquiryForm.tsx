@@ -318,12 +318,13 @@ function BookingEnquiryFormInner({
     setGeneratedWhatsAppUrl(url);
     setLastSubmittedSignature(signature);
 
-    // Fire non-PII lead initiation event (deduped per unique enquiry signature)
-    const leadEventId = generateEventId("lead");
+    // Fire non-PII WhatsApp enquiry initiation event (deduped per unique enquiry signature)
+    // Note: generate_lead and booking_confirmed are reserved for actual backend/confirmed leads.
+    const enquiryEventId = generateEventId("wa_enq");
     trackEvent(
-      "generate_lead",
+      "whatsapp_enquiry_initiated",
       {
-        event_id: leadEventId,
+        event_id: enquiryEventId,
         button_location: formLocation,
         contact_method: "whatsapp",
         lead_type: "whatsapp_enquiry_initiated",
@@ -331,7 +332,7 @@ function BookingEnquiryFormInner({
         vehicle_name: sanitizedPayload.preferredVehicle,
         service_type: sanitizedPayload.travelType,
       },
-      { dedupeKey: `generate_lead:${signature}`, dedupeWindowMs: 60000 }
+      { dedupeKey: `whatsapp_enquiry_initiated:${signature}`, dedupeWindowMs: 60000 }
     );
 
     window.open(url, "_blank", "noopener,noreferrer");

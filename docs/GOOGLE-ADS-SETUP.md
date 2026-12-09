@@ -24,7 +24,7 @@
    - `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`
 3. **Attribution Limitations (Important):**
    - **Telephone Calls (`click_call`):** Clicking a `tel:` link initiates a call on the user's device, but the website cannot verify whether the call connected or converted into a trip. Use Google Ads Call Extensions / Call Assets and Google Forwarding Numbers (where supported in India) for call-duration measurement.
-   - **WhatsApp Conversations (`click_whatsapp` / `generate_lead`):** Because the website is static and redirects to `wa.me/919866596584`, the website tracks **WhatsApp enquiry initiation**, not confirmed bookings.
+   - **WhatsApp Conversations (`click_whatsapp` / `whatsapp_enquiry_initiated`):** Because the website is static and redirects to `wa.me/919866596584`, the website tracks **WhatsApp enquiry initiation**, not confirmed leads (`generate_lead`) or confirmed bookings (`booking_confirmed`).
    - **Offline Conversion Import Readiness:** Attribution parameters (`gclid`, `gbraid`, `wbraid`) are stored in `sessionStorage` and consent-aware `localStorage` (`src/lib/attribution.ts`) for future CRM/booking-backend offline conversion imports.
 
 ## 3. Manual Google Ads Actions Required

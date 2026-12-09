@@ -35,7 +35,8 @@
 | `CE - view_vehicle` | Custom Event | `view_vehicle` |
 | `CE - select_vehicle` | Custom Event | `select_vehicle` |
 | `CE - booking_start` | Custom Event | `booking_start` |
-| `CE - generate_lead` | Custom Event | `generate_lead` |
+| `CE - whatsapp_enquiry_initiated` | Custom Event | `whatsapp_enquiry_initiated` |
+| `CE - generate_lead` | Custom Event | `generate_lead` (reserved for backend-received enquiries) |
 | `CE - click_call` | Custom Event | `click_call` |
 | `CE - click_whatsapp` | Custom Event | `click_whatsapp` |
 | `CE - click_directions` | Custom Event | `click_directions` |
@@ -48,8 +49,8 @@
 | `Google Tag - Ads Config` | Google Tag | `All Pages - Initialization` | Tag ID: `{{Const - Google Ads ID}}` |
 | `Conversion Linker` | Conversion Linker | `All Pages - Initialization` | Enable linking across domains if needed; stores `_gcl_aw` cookie |
 | `GA4 - page_view` | GA4 Event | `CE - page_view` | Event Name: `page_view`; Params: `page_location`, `page_path`, `page_title`, `event_id` |
-| `GA4 - Lead & Engagement Events` | GA4 Event | `CE - view_vehicle`, `CE - select_vehicle`, `CE - booking_start`, `CE - generate_lead`, `CE - click_call`, `CE - click_whatsapp`, `CE - click_directions`, `CE - form_error` | Event Name: `{{Event}}`; Include DLVs (`event_id`, `vehicle_type`, `vehicle_name`, `service_type`, `button_location`, `contact_method`, `lead_type`) |
-| `Ads Conv - WhatsApp Lead Form` | Google Ads Conversion Tracking | `CE - generate_lead` | Conversion ID + Label; Order/Transaction ID: `{{DLV - event_id}}` |
+| `GA4 - Lead & Engagement Events` | GA4 Event | `CE - view_vehicle`, `CE - select_vehicle`, `CE - booking_start`, `CE - whatsapp_enquiry_initiated`, `CE - click_call`, `CE - click_whatsapp`, `CE - click_directions`, `CE - form_error` | Event Name: `{{Event}}`; Include DLVs (`event_id`, `vehicle_type`, `vehicle_name`, `service_type`, `button_location`, `contact_method`, `lead_type`) |
+| `Ads Conv - WhatsApp Booking Form` | Google Ads Conversion Tracking | `CE - whatsapp_enquiry_initiated` | Conversion ID + Label (Secondary/Enquiry); Order/Transaction ID: `{{DLV - event_id}}` |
 | `Ads Conv - Phone Call Click` | Google Ads Conversion Tracking | `CE - click_call` | Conversion ID + Label; Transaction ID: `{{DLV - event_id}}` |
 | `Ads Conv - Direct WhatsApp Click` | Google Ads Conversion Tracking | `CE - click_whatsapp` | Conversion ID + Label; Transaction ID: `{{DLV - event_id}}` |
 
