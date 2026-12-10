@@ -13,11 +13,11 @@ export function MobileBottomBar() {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#0B0D10]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#E5E7EB] bg-white/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)] md:hidden shadow-[0_-4px_20px_rgba(32,33,36,0.06)]"
       role="region"
       aria-label="Quick Mobile Booking Actions"
     >
-      <div className="grid grid-cols-3 divide-x divide-white/10">
+      <div className="grid grid-cols-3 divide-x divide-[#E5E7EB]">
         <a
           href={BUSINESS.phoneHref}
           onClick={() =>
@@ -27,10 +27,10 @@ export function MobileBottomBar() {
               lead_type: "phone_call_initiated",
             })
           }
-          className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium text-white transition-colors active:bg-white/10"
+          className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium text-[#202124] transition-colors active:bg-[#F7F8FA]"
           aria-label="Call Now"
         >
-          <Phone className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
+          <Phone className="h-4 w-4 text-[#B69A60]" aria-hidden="true" />
           <span>Call Now</span>
         </a>
 
@@ -45,16 +45,16 @@ export function MobileBottomBar() {
               lead_type: "whatsapp_enquiry_initiated",
             })
           }
-          className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium text-white transition-colors active:bg-white/10"
+          className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium text-[#202124] transition-colors active:bg-[#F7F8FA]"
           aria-label="WhatsApp Enquiry"
         >
-          <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
           <span>WhatsApp</span>
         </a>
 
         <Link
-          href="/contact#booking"
-          className="flex min-h-[56px] flex-col items-center justify-center gap-1 bg-[#C9A86A] py-2 text-xs font-semibold text-[#0B0D10] transition-colors active:bg-[#DEC28B]"
+          href="/#quick-booking"
+          className="flex min-h-[56px] flex-col items-center justify-center gap-1 bg-[#B69A60] py-2 text-xs font-semibold text-[#202124] transition-colors active:bg-[#CBB380]"
           aria-label="Book Now"
         >
           <CalendarCheck className="h-4 w-4" aria-hidden="true" />

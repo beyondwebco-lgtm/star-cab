@@ -16,7 +16,6 @@ interface FleetCategoryPageViewProps {
   description: string;
   breadcrumbLabel: string;
   path: string;
-  darkSurface?: boolean;
   footnote?: string;
 }
 
@@ -36,7 +35,6 @@ export function FleetCategoryPageView({
   description,
   breadcrumbLabel,
   path,
-  darkSurface = false,
   footnote,
 }: FleetCategoryPageViewProps) {
   const vehicles = VEHICLES.filter((v) => v.categoryId === categoryId);
@@ -63,23 +61,13 @@ export function FleetCategoryPageView({
         ]}
       />
 
-      <section
-        className={`py-16 lg:py-24 ${
-          darkSurface
-            ? "bg-[#0B0D10] text-white"
-            : "bg-[#FAFAFA] text-[#0B0D10]"
-        }`}
-      >
+      <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#202124]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Category Quick Navigation */}
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/fleet"
-              className={`inline-flex items-center gap-2 text-sm font-medium transition-colors ${
-                darkSurface
-                  ? "text-white/80 hover:text-[#C9A86A]"
-                  : "text-[#434852] hover:text-[#0B0D10]"
-              }`}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#5F6368] hover:text-[#202124] transition-colors"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>All Vehicles</span>
@@ -90,11 +78,7 @@ export function FleetCategoryPageView({
                 <Link
                   key={c.id}
                   href={c.href}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
-                    darkSurface
-                      ? "border border-white/15 bg-[#171A20] text-white/85 hover:border-[#C9A86A] hover:text-[#C9A86A]"
-                      : "border border-[#E5E7EB] bg-white text-[#434852] hover:border-[#0B0D10] hover:text-[#0B0D10]"
-                  }`}
+                  className="rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-4 py-1.5 text-xs font-medium text-[#202124] hover:border-[#B69A60] transition-colors"
                 >
                   {c.label}
                 </Link>
@@ -108,38 +92,23 @@ export function FleetCategoryPageView({
                 key={vehicle.id}
                 vehicle={vehicle}
                 index={index}
-                darkSurface={darkSurface}
               />
             ))}
           </div>
 
           {footnote && (
-            <p
-              className={`mt-8 text-xs leading-relaxed ${
-                darkSurface ? "text-[#A3A8B2]" : "text-[#737780]"
-              }`}
-            >
+            <p className="mt-8 text-xs leading-relaxed text-[#5F6368]">
               {footnote}
             </p>
           )}
 
           {/* Bottom Direct Enquiry CTA */}
-          <div
-            className={`mt-14 rounded-2xl border p-8 sm:p-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between ${
-              darkSurface
-                ? "border-white/15 bg-[#171A20]"
-                : "border-[#E5E7EB] bg-white"
-            }`}
-          >
+          <div className="mt-14 rounded-2xl border border-[#E5E7EB] bg-[#F7F8FA] p-8 sm:p-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="font-heading text-2xl font-semibold">
+              <h2 className="font-heading text-2xl font-semibold text-[#202124]">
                 Need Pricing or Custom Itinerary Support?
               </h2>
-              <p
-                className={`mt-2 text-sm ${
-                  darkSurface ? "text-[#A3A8B2]" : "text-[#737780]"
-                }`}
-              >
+              <p className="mt-2 text-sm text-[#5F6368]">
                 Speak directly with {BUSINESS.name} for current vehicle
                 availability and booking terms.
               </p>
@@ -147,7 +116,7 @@ export function FleetCategoryPageView({
             <div className="flex flex-wrap gap-3">
               <a
                 href={BUSINESS.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full bg-[#C9A86A] px-6 py-3 text-xs sm:text-sm font-semibold text-[#0B0D10] hover:bg-[#DEC28B]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#B69A60] px-6 py-3 text-xs sm:text-sm font-semibold text-[#202124] hover:bg-[#CBB380]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>{BUSINESS.phoneDisplay}</span>
@@ -158,22 +127,14 @@ export function FleetCategoryPageView({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-xs sm:text-sm font-semibold transition-colors ${
-                  darkSurface
-                    ? "border-white/20 text-white hover:border-[#C9A86A]"
-                    : "border-[#E5E7EB] text-[#0B0D10] hover:border-[#0B0D10]"
-                }`}
+                className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-6 py-3 text-xs sm:text-sm font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
               >
-                <MessageCircle className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
               <Link
-                href="/contact#booking"
-                className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold ${
-                  darkSurface
-                    ? "bg-white text-[#0B0D10]"
-                    : "bg-[#0B0D10] text-white"
-                }`}
+                href="/#quick-booking"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-6 py-3 text-xs sm:text-sm font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
               >
                 <span>Booking Form</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

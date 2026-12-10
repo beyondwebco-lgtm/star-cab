@@ -15,13 +15,13 @@ export function Footer() {
   );
 
   return (
-    <footer className="bg-[#0B0D10] text-white border-t border-white/10 pb-20 md:pb-0">
+    <footer className="bg-[#F7F8FA] text-[#202124] border-t border-[#E5E7EB] pb-20 md:pb-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Business Information */}
           <div>
             <div className="flex flex-wrap items-center gap-3.5 mb-5">
-              <div className="relative h-14 w-[92px] overflow-hidden rounded-xl border border-[#C9A86A]/45 bg-black shadow-sm">
+              <div className="relative h-14 w-[92px] overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-xs">
                 <Image
                   src="/images/logo.webp"
                   alt="Star Cab's — Anywhere... Anytime..."
@@ -31,30 +31,30 @@ export function Footer() {
                 />
               </div>
               <div>
-                <p className="font-heading text-lg font-semibold text-white">
+                <p className="font-heading text-lg font-semibold text-[#202124]">
                   {BUSINESS.name}
                 </p>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#C9A86A]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B69A60]">
                   Since 2016
                 </p>
               </div>
             </div>
-            <p className="text-sm leading-relaxed text-[#A3A8B2] mb-4">
+            <p className="text-sm leading-relaxed text-[#5F6368] mb-4">
               Professional car rentals, luxury chauffeur-driven travel, self-drive
               cars, and 5-to-50-seater group transportation serving Alwal,
               Secunderabad, and Hyderabad for {BUSINESS.experienceLabel}.
             </p>
-            <div className="space-y-1 text-xs text-[#737780]">
+            <div className="space-y-1 text-xs text-[#5F6368]">
               <p>
-                <span className="text-white/80 font-medium">Founder:</span>{" "}
+                <span className="text-[#202124] font-medium">Founder:</span>{" "}
                 {BUSINESS.founder}
               </p>
               <p>
-                <span className="text-white/80 font-medium">Established:</span>{" "}
+                <span className="text-[#202124] font-medium">Established:</span>{" "}
                 {BUSINESS.establishedDate}
               </p>
               <p>
-                <span className="text-white/80 font-medium">Fleet Capacity:</span>{" "}
+                <span className="text-[#202124] font-medium">Fleet Capacity:</span>{" "}
                 {BUSINESS.fleetCapacity}
               </p>
             </div>
@@ -62,42 +62,42 @@ export function Footer() {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-[#C9A86A] mb-5">
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-[#B69A60] mb-5">
               Quick Links
             </h3>
-            <ul className="space-y-3 text-sm text-[#A3A8B2]">
+            <ul className="space-y-3 text-sm text-[#5F6368]">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-[#202124] transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-[#202124] transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/fleet" className="hover:text-white transition-colors">
+                <Link href="/fleet" className="hover:text-[#202124] transition-colors">
                   Our Complete Fleet
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-[#202124] transition-colors">
                   Travel Services
                 </Link>
               </li>
               <li>
-                <Link href="/self-drive" className="hover:text-white transition-colors">
+                <Link href="/self-drive" className="hover:text-[#202124] transition-colors">
                   Self-Drive Cars
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-white transition-colors">
+                <Link href="/gallery" className="hover:text-[#202124] transition-colors">
                   Vehicle Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-[#202124] transition-colors">
                   Contact &amp; Booking
                 </Link>
               </li>
@@ -106,14 +106,14 @@ export function Footer() {
 
           {/* Column 3: Vehicle Categories */}
           <div>
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-[#C9A86A] mb-5">
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-[#B69A60] mb-5">
               Vehicle Categories
             </h3>
-            <ul className="space-y-3 text-sm text-[#A3A8B2]">
+            <ul className="space-y-3 text-sm text-[#5F6368]">
               <li>
                 <Link
                   href="/fleet/sedans"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#202124] transition-colors"
                 >
                   Sedan Cars
                 </Link>
@@ -121,7 +121,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/fleet/suvs"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#202124] transition-colors"
                 >
                   SUVs &amp; MPVs
                 </Link>
@@ -129,7 +129,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/fleet/luxury-cars"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#202124] transition-colors"
                 >
                   Premium Luxury Cars
                 </Link>
@@ -137,7 +137,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/fleet/tempo-travellers"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#202124] transition-colors"
                 >
                   Tempo Travellers (12+1 / 16+1)
                 </Link>
@@ -145,7 +145,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/fleet/buses"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#202124] transition-colors"
                 >
                   Luxury Buses (21+1 to 50 Seater)
                 </Link>
@@ -153,7 +153,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/self-drive"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#202124] transition-colors"
                 >
                   Self-Drive Enquiries
                 </Link>
@@ -163,13 +163,13 @@ export function Footer() {
 
           {/* Column 4: Contact Information */}
           <div>
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-[#C9A86A] mb-5">
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-[#B69A60] mb-5">
               Contact Information
             </h3>
-            <div className="space-y-4 text-sm text-[#A3A8B2]">
+            <div className="space-y-4 text-sm text-[#5F6368]">
               <div className="flex items-start gap-3">
                 <MapPin
-                  className="h-4 w-4 text-[#C9A86A] shrink-0 mt-1"
+                  className="h-4 w-4 text-[#B69A60] shrink-0 mt-1"
                   aria-hidden="true"
                 />
                 <p className="leading-relaxed">{BUSINESS.address}</p>
@@ -177,7 +177,7 @@ export function Footer() {
 
               <div className="flex items-start gap-3">
                 <Phone
-                  className="h-4 w-4 text-[#C9A86A] shrink-0 mt-1"
+                  className="h-4 w-4 text-[#B69A60] shrink-0 mt-1"
                   aria-hidden="true"
                 />
                 <div className="space-y-1">
@@ -189,7 +189,7 @@ export function Footer() {
                       contact_method: "phone",
                       lead_type: "phone_call_initiated",
                     }}
-                    className="block font-medium text-white hover:text-[#C9A86A] transition-colors"
+                    className="block font-semibold text-[#202124] hover:text-[#B69A60] transition-colors"
                   >
                     Call: {BUSINESS.primaryPhoneDisplay}
                   </TrackedAnchor>
@@ -201,7 +201,7 @@ export function Footer() {
                       contact_method: "phone",
                       lead_type: "phone_call_initiated",
                     }}
-                    className="block text-xs text-white/75 hover:text-[#C9A86A] transition-colors"
+                    className="block text-xs text-[#5F6368] hover:text-[#B69A60] transition-colors"
                   >
                     Alt: {BUSINESS.secondaryPhoneDisplay}
                   </TrackedAnchor>
@@ -210,7 +210,7 @@ export function Footer() {
 
               <div className="flex items-center gap-3">
                 <MessageCircle
-                  className="h-4 w-4 text-emerald-400 shrink-0"
+                  className="h-4 w-4 text-emerald-600 shrink-0"
                   aria-hidden="true"
                 />
                 <TrackedAnchor
@@ -223,7 +223,7 @@ export function Footer() {
                     contact_method: "whatsapp",
                     lead_type: "whatsapp_enquiry_initiated",
                   }}
-                  className="font-medium text-white/85 hover:text-[#C9A86A] transition-colors"
+                  className="font-medium text-[#202124] hover:text-[#B69A60] transition-colors"
                 >
                   WhatsApp: {BUSINESS.whatsappDisplay}
                 </TrackedAnchor>
@@ -240,9 +240,9 @@ export function Footer() {
                     contact_method: "whatsapp",
                     lead_type: "whatsapp_enquiry_initiated",
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white hover:border-[#C9A86A] hover:text-[#C9A86A] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#202124] hover:border-[#B69A60] hover:text-[#B69A60] transition-colors"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                   WhatsApp Enquiry
                 </TrackedAnchor>
                 <TrackedAnchor
@@ -254,7 +254,7 @@ export function Footer() {
                     button_location: "footer",
                     contact_method: "directions",
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white hover:border-[#C9A86A] hover:text-[#C9A86A] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#202124] hover:border-[#B69A60] hover:text-[#B69A60] transition-colors"
                 >
                   Directions
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -265,37 +265,37 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal & Tagline Row */}
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 pt-8 border-t border-[#E5E7EB] flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1">
-            <p className="font-serif text-base italic text-[#C9A86A]">
+            <p className="font-serif text-base italic text-[#B69A60]">
               {BUSINESS.tagline}
             </p>
-            <p className="text-xs text-[#737780]">
+            <p className="text-xs text-[#5F6368]">
               &copy; {currentYear} {BUSINESS.name}. All rights reserved.
               Alwal, Hyderabad, Telangana.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#A3A8B2]">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-[#5F6368]">
             <Link
               href="/privacy-policy"
-              className="hover:text-white transition-colors"
+              className="hover:text-[#202124] transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="hover:text-white transition-colors"
+              className="hover:text-[#202124] transition-colors"
             >
               Terms &amp; Conditions
             </Link>
             <Link
-              href="/contact#booking"
-              className="hover:text-white transition-colors"
+              href="/#quick-booking"
+              className="hover:text-[#202124] transition-colors"
             >
               Rental &amp; Booking Information
             </Link>
-            <ConsentPreferencesButton className="hover:text-white transition-colors cursor-pointer" />
+            <ConsentPreferencesButton className="hover:text-[#202124] transition-colors cursor-pointer" />
           </div>
         </div>
       </div>

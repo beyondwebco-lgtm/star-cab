@@ -76,10 +76,10 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie and Analytics Consent"
-      className="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-5 md:max-w-md z-50 rounded-2xl border border-white/15 bg-[#0B0D10]/95 p-5 text-white shadow-2xl backdrop-blur-xl"
+      className="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-5 md:max-w-md z-50 rounded-2xl border border-[#E5E7EB] bg-white/95 p-5 text-[#202124] shadow-[0_20px_50px_rgba(32,33,36,0.14)] backdrop-blur-xl"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C9A86A]">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#B69A60]">
           <Shield className="h-4 w-4" aria-hidden="true" />
           <span>Privacy &amp; Analytics</span>
         </div>
@@ -87,19 +87,19 @@ export function ConsentBanner() {
           type="button"
           onClick={handleEssentialOnly}
           aria-label="Dismiss and use essential cookies only"
-          className="rounded-full p-1 text-white/60 hover:bg-white/10 hover:text-white"
+          className="rounded-full p-1 text-[#5F6368] hover:bg-[#F7F8FA] hover:text-[#202124]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
-      <p className="mt-2.5 text-xs leading-relaxed text-[#A3A8B2]">
+      <p className="mt-2.5 text-xs leading-relaxed text-[#5F6368]">
         We use cookies and analytics to measure website performance and
         advertising effectiveness. Your personal booking details are never sent
         to analytics. Read our{" "}
         <Link
           href="/privacy-policy"
-          className="text-white underline decoration-[#C9A86A] hover:text-[#C9A86A]"
+          className="font-medium text-[#202124] underline decoration-[#B69A60] hover:text-[#B69A60]"
         >
           Privacy Policy
         </Link>
@@ -107,11 +107,11 @@ export function ConsentBanner() {
       </p>
 
       {showPrefs && (
-        <div className="mt-4 space-y-2.5 rounded-xl border border-white/10 bg-[#171A20] p-3.5 text-xs">
+        <div className="mt-4 space-y-2.5 rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] p-3.5 text-xs">
           <label className="flex items-center justify-between gap-3 cursor-pointer">
             <span>
-              <strong className="block text-white">Analytics Storage</strong>
-              <span className="text-[#A3A8B2]">Helps us improve fleet pages and navigation.</span>
+              <strong className="block text-[#202124]">Analytics Storage</strong>
+              <span className="text-[#5F6368]">Helps us improve fleet pages and navigation.</span>
             </span>
             <input
               type="checkbox"
@@ -119,13 +119,13 @@ export function ConsentBanner() {
               onChange={(e) =>
                 setAnalyticsConsent(e.target.checked ? "granted" : "denied")
               }
-              className="h-4 w-4 accent-[#C9A86A]"
+              className="h-4 w-4 accent-[#B69A60]"
             />
           </label>
           <label className="flex items-center justify-between gap-3 cursor-pointer">
             <span>
-              <strong className="block text-white">Advertising Measurement</strong>
-              <span className="text-[#A3A8B2]">Measures Google Ads campaign enquiries.</span>
+              <strong className="block text-[#202124]">Advertising Measurement</strong>
+              <span className="text-[#5F6368]">Measures Google Ads campaign enquiries.</span>
             </span>
             <input
               type="checkbox"
@@ -133,7 +133,7 @@ export function ConsentBanner() {
               onChange={(e) =>
                 setAdConsent(e.target.checked ? "granted" : "denied")
               }
-              className="h-4 w-4 accent-[#C9A86A]"
+              className="h-4 w-4 accent-[#B69A60]"
             />
           </label>
         </div>
@@ -143,14 +143,14 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={handleAcceptAll}
-          className="flex-1 rounded-full bg-[#C9A86A] px-4 py-2 text-xs font-semibold text-[#0B0D10] hover:bg-[#DEC28B] transition-colors"
+          className="flex-1 rounded-full bg-[#B69A60] px-4 py-2 text-xs font-semibold text-[#202124] hover:bg-[#CBB380] transition-colors"
         >
           Accept All
         </button>
         <button
           type="button"
           onClick={handleEssentialOnly}
-          className="rounded-full border border-white/20 px-3.5 py-2 text-xs font-medium text-white hover:border-white/40 transition-colors"
+          className="rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-3.5 py-2 text-xs font-medium text-[#202124] hover:border-[#202124] transition-colors"
         >
           Essential Only
         </button>
@@ -158,7 +158,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={handleSaveCustom}
-            className="rounded-full border border-[#C9A86A]/50 px-3.5 py-2 text-xs font-medium text-[#C9A86A] hover:bg-[#C9A86A]/10 transition-colors"
+            className="rounded-full border border-[#B69A60] px-3.5 py-2 text-xs font-semibold text-[#B69A60] hover:bg-[#B69A60]/10 transition-colors"
           >
             Save
           </button>
@@ -167,7 +167,7 @@ export function ConsentBanner() {
             type="button"
             onClick={() => setShowPrefs(true)}
             aria-label="Customize privacy preferences"
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-2 text-xs text-[#A3A8B2] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 rounded-full border border-[#E5E7EB] px-3 py-2 text-xs text-[#5F6368] hover:text-[#202124] transition-colors"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Prefs</span>

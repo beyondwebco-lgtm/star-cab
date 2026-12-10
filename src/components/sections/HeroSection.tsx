@@ -1,234 +1,356 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, CalendarCheck, ShieldCheck, Clock, Users, CarFront } from "lucide-react";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-
-gsap.registerPlugin(ScrollTrigger);
+import {
+  CalendarCheck,
+  CarFront,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Phone,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import { BUSINESS } from "@/data/business";
+import { trackEvent } from "@/lib/analytics";
 
 interface HeroSlide {
+  id: string;
+  name: string;
+  category: string;
+  seating: string;
+  description: string;
   src: string;
   alt: string;
-  caption: string;
+  travelTypeHint?: string;
 }
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    src: "/images/hero-1.webp",
-    alt: "Star Cab's flagship executive luxury sedan parked at twilight arrival in Hyderabad",
-    caption: "Flagship Chauffeur Sedans",
-  },
-  {
+    id: "hero-bmw",
+    name: "BMW",
+    category: "Luxury Cars",
+    seating: "Chauffeur Prestige",
+    description:
+      "Executive German luxury for weddings, VIP arrivals, and corporate delegations across Hyderabad.",
     src: "/images/luxury-bmw.webp",
-    alt: "Premium luxury car collection available for weddings and corporate travel in Hyderabad",
-    caption: "BMW, Audi, Mercedes-Benz & Jaguar",
+    alt: "BMW luxury car available for chauffeur-driven travel in Hyderabad",
+    travelTypeHint: "Round Trip",
   },
   {
+    id: "hero-crysta",
+    name: "Toyota Innova Crysta (7+1)",
+    category: "SUVs & MPVs",
+    seating: "6+1 & 7+1 Seater",
+    description:
+      "Spacious executive MPV built for comfortable RGIA airport transfers, family tours, and highways.",
+    src: "/images/fleet-innova-crysta.webp",
+    alt: "Toyota Innova Crysta 7+1 seater MPV in Hyderabad",
+    travelTypeHint: "Outstation",
+  },
+  {
+    id: "hero-mercedes",
+    name: "Mercedes-Benz",
+    category: "Luxury Cars",
+    seating: "Chauffeur Standard",
+    description:
+      "Timeless chauffeur-driven poise tailored for milestone celebrations, weddings, and diplomatic travel.",
+    src: "/images/luxury-mercedes.webp",
+    alt: "Mercedes-Benz luxury sedan available through Star Cab's Hyderabad",
+    travelTypeHint: "Local Rental",
+  },
+  {
+    id: "hero-dzire",
+    name: "Maruti Suzuki Swift Dzire",
+    category: "Sedan Cars",
+    seating: "5 Seater",
+    description:
+      "Refined, fuel-efficient sedan ideal for everyday city travel, business commutes, and airport pickups.",
+    src: "/images/fleet-dzire.webp",
+    alt: "Maruti Suzuki Swift Dzire sedan in Alwal, Hyderabad",
+    travelTypeHint: "Airport Transfer",
+  },
+  {
+    id: "hero-tempo",
+    name: "Tempo Traveller (12+1)",
+    category: "Tempo Travellers",
+    seating: "12+1 & 16+1 Seater",
+    description:
+      "Comfortable group traveller suited for family pilgrimages, wedding guest shuttles, and team outings.",
+    src: "/images/fleet-tempo.webp",
+    alt: "12+1 and 16+1 seater Tempo Traveller in Secunderabad",
+    travelTypeHint: "Outstation",
+  },
+  {
+    id: "hero-bus",
+    name: "Luxury Bus (50 Seater)",
+    category: "Luxury Buses",
+    seating: "21+1 to 50 Seater",
+    description:
+      "Full-size touring coaches engineered for wedding convoys, educational tours, and large group journeys.",
     src: "/images/fleet-luxury-bus.webp",
-    alt: "Group travel Tempo Traveller and luxury coach fleet in Secunderabad and Hyderabad",
-    caption: "5-Seater Cars to 50-Seater Luxury Buses",
+    alt: "50-seater luxury touring bus by Star Cab's Hyderabad",
+    travelTypeHint: "Outstation",
   },
 ];
 
 const TRUST_INDICATORS = [
-  { icon: ShieldCheck, label: "Established Since 2016" },
-  { icon: Clock, label: "10+ Years of Experience" },
-  { icon: Users, label: "5 to 50-Seater Vehicles" },
-  { icon: CarFront, label: "Luxury & Self-Drive Options" },
+  { icon: ShieldCheck, label: "Est. August 6, 2016" },
+  { icon: Clock, label: "10+ Years Experience" },
+  { icon: Users, label: "5 to 50-Seater Fleet" },
+  { icon: CarFront, label: "Luxury & Self-Drive" },
 ];
 
 export function HeroSection() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const heroRef = useRef<HTMLElement>(null);
-  const bgParallaxRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6500);
-    return () => clearInterval(timer);
-  }, [prefersReducedMotion]);
+  const currentSlide = HERO_SLIDES[activeSlide];
+
+  const goToNext = useCallback(() => {
+    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  }, []);
+
+  const goToPrev = useCallback(() => {
+    setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion || !heroRef.current || !bgParallaxRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.to(bgParallaxRef.current, {
-        yPercent: 16,
-        ease: "none",
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    }, heroRef);
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
+    if (prefersReducedMotion || isPaused) return;
+    const timer = setInterval(goToNext, 5500);
+    return () => clearInterval(timer);
+  }, [prefersReducedMotion, isPaused, goToNext]);
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    setIsPaused(true);
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartX.current;
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    if (startX !== null && endX !== null) {
+      const delta = startX - endX;
+      if (Math.abs(delta) > 40) {
+        if (delta > 0) goToNext();
+        else goToPrev();
+      }
+    }
+    touchStartX.current = null;
+    setTimeout(() => setIsPaused(false), 3000);
+  };
+
+  const handleBookThisCar = () => {
+    trackEvent("select_vehicle", {
+      vehicle_type: currentSlide.category,
+      vehicle_name: currentSlide.name,
+      button_location: "hero_carousel",
+    });
+
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("starcabs:select-vehicle", {
+          detail: {
+            category: currentSlide.category,
+            vehicle: currentSlide.name,
+            travelType: currentSlide.travelTypeHint,
+          },
+        })
+      );
+      const target = document.getElementById("quick-booking");
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <section
-      ref={heroRef}
-      className="relative min-h-[92svh] lg:min-h-screen w-full overflow-hidden bg-[#0B0D10] text-white flex flex-col justify-end pt-24 sm:pt-28 pb-10 sm:pb-16"
+      className="relative bg-[#FFFFFF] text-[#202124] pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 border-b border-[#E5E7EB] overflow-hidden"
+      aria-label="Featured Vehicle Showcase"
     >
-      {/* Background Cinematic Vehicle Slider with GSAP Parallax */}
+      {/* Subtle Studio Accent */}
       <div
-        ref={bgParallaxRef}
-        className="absolute inset-0 -top-10 -bottom-10 will-change-transform"
+        className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-[#B69A60]/8 blur-[120px]"
         aria-hidden="true"
-      >
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={HERO_SLIDES[activeSlide].src}
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 1.06 }}
-            animate={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { opacity: 1, scale: 1 }
-            }
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-            transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={HERO_SLIDES[activeSlide].src}
-              alt={HERO_SLIDES[activeSlide].alt}
-              fill
-              priority={activeSlide === 0}
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </motion.div>
-        </AnimatePresence>
+      />
 
-        {/* Editorial Dark Vignettes for Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-[#0B0D10]/55 to-[#0B0D10]/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D10]/90 via-[#0B0D10]/45 to-transparent" />
-      </div>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-center">
+          {/* Left: Brand Headline & Active Vehicle CTA */}
+          <div className="lg:col-span-5">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-4 py-1.5 mb-5">
+              <span className="h-2 w-2 rounded-full bg-[#B69A60]" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5F6368]">
+                Alwal · Secunderabad · Hyderabad
+              </span>
+            </div>
 
-      {/* Main Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#C9A86A]/40 bg-[#0B0D10]/65 px-4 py-1.5 backdrop-blur-md"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C9A86A]" />
-            <span className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9A86A]">
-              Alwal · Secunderabad · Hyderabad
-            </span>
-          </motion.div>
+            <h1 className="font-heading text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-[#202124] leading-[1.08]">
+              Every Journey.{" "}
+              <span className="block font-serif font-normal italic text-[#B69A60] mt-1">
+                A Class Apart.
+              </span>
+            </h1>
 
-          <motion.h1
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="font-heading text-3xl min-[380px]:text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.06]"
-          >
-            Every Journey.{" "}
-            <span className="block font-serif font-normal italic text-[#C9A86A] mt-1">
-              A Class Apart.
-            </span>
-          </motion.h1>
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#5F6368]">
+              Premium chauffeur-driven cars, self-drive rentals, Tempo
+              Travellers, and 50-seater luxury buses serving Hyderabad &amp;
+              Telangana since 2016.
+            </p>
 
-          <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-2xl text-base sm:text-lg lg:text-xl leading-relaxed text-white/85"
-          >
-            From everyday travel to extraordinary occasions, Star Cab&apos;s offers
-            premium cars, self-drive vehicles and luxury buses across Telangana.
-          </motion.p>
+            {/* Active Slide Details */}
+            <div className="mt-6 rounded-2xl border border-[#E5E7EB] bg-[#F7F8FA] p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B69A60]">
+                  {currentSlide.category}
+                </span>
+                <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#202124]">
+                  {currentSlide.seating}
+                </span>
+              </div>
+              <h2 className="mt-1.5 font-heading text-xl font-semibold text-[#202124]">
+                {currentSlide.name}
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5F6368]">
+                {currentSlide.description}
+              </p>
+            </div>
 
-          {/* CTA Buttons */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.48 }}
-            className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
-          >
-            <MagneticButton className="w-full sm:w-auto">
-              <Link
-                href="/fleet"
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#C9A86A] px-7 py-3.5 text-sm font-semibold text-[#0B0D10] transition-all duration-300 hover:bg-[#DEC28B] hover:shadow-[0_10px_30px_rgba(201,168,106,0.3)]"
+            {/* CTAs */}
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                onClick={handleBookThisCar}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#B69A60] px-6 py-3.5 text-sm font-semibold text-[#202124] transition-all hover:bg-[#CBB380] shadow-xs cursor-pointer"
               >
-                <span>Explore Our Fleet</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
-            </MagneticButton>
+                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                <span>Book This Car</span>
+              </button>
 
-            <MagneticButton className="w-full sm:w-auto">
-              <Link
-                href="/#booking"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-white/25 bg-[#171A20]/70 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-[#C9A86A] hover:text-[#C9A86A]"
+              <a
+                href={BUSINESS.primaryPhoneHref}
+                onClick={() =>
+                  trackEvent("click_call", {
+                    button_location: "hero_cta",
+                    contact_method: "phone",
+                    lead_type: "phone_call_initiated",
+                  })
+                }
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-6 py-3.5 text-sm font-semibold text-[#202124] transition-colors hover:border-[#B69A60] hover:text-[#B69A60]"
               >
-                <CalendarCheck className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
-                <span>Book Your Ride</span>
-              </Link>
-            </MagneticButton>
-          </motion.div>
-        </div>
-
-        {/* Bottom Bar: Trust Indicators + Slide Controls */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
-          className="mt-12 lg:mt-16 pt-8 border-t border-white/15 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"
-        >
-          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-8">
-            {TRUST_INDICATORS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.label} className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#C9A86A]/40 bg-[#C9A86A]/10 text-[#C9A86A]">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <span className="text-xs sm:text-sm font-medium text-white/90 leading-snug">
-                    {item.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Slide Indicators */}
-          <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
-            <span className="text-xs uppercase tracking-widest text-white/60">
-              {HERO_SLIDES[activeSlide].caption}
-            </span>
-            <div className="flex items-center gap-2" role="tablist" aria-label="Hero showcase slides">
-              {HERO_SLIDES.map((slide, idx) => (
-                <button
-                  key={slide.caption}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeSlide}
-                  aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
-                  onClick={() => setActiveSlide(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    idx === activeSlide
-                      ? "w-8 bg-[#C9A86A]"
-                      : "w-2 bg-white/30 hover:bg-white/60"
-                  }`}
-                />
-              ))}
+                <Phone className="h-4 w-4 text-[#B69A60]" aria-hidden="true" />
+                <span>{BUSINESS.primaryPhoneDisplay}</span>
+              </a>
             </div>
           </div>
-        </motion.div>
+
+          {/* Right: Interactive Automotive Studio Carousel */}
+          <div
+            className="lg:col-span-7"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div className="relative overflow-hidden rounded-3xl border border-[#E5E7EB] bg-[#F7F8FA] shadow-[0_24px_60px_rgba(32,33,36,0.08)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F7F8FA] to-[#EFEFEF]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentSlide.id}
+                    initial={prefersReducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={currentSlide.src}
+                      alt={currentSlide.alt}
+                      fill
+                      priority={activeSlide === 0}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover object-center"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Prev / Next Navigation Arrows */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPaused(true);
+                    goToPrev();
+                  }}
+                  aria-label="Previous featured vehicle"
+                  className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#E5E7EB] bg-white/90 text-[#202124] shadow-md backdrop-blur-md transition-all hover:border-[#B69A60] hover:bg-white cursor-pointer"
+                >
+                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPaused(true);
+                    goToNext();
+                  }}
+                  aria-label="Next featured vehicle"
+                  className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#E5E7EB] bg-white/90 text-[#202124] shadow-md backdrop-blur-md transition-all hover:border-[#B69A60] hover:bg-white cursor-pointer"
+                >
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Bottom Pagination Bar */}
+              <div className="flex items-center justify-between gap-4 border-t border-[#E5E7EB] bg-white px-5 py-3.5">
+                <div className="flex items-center gap-2" role="tablist" aria-label="Select featured vehicle">
+                  {HERO_SLIDES.map((slide, idx) => {
+                    const active = idx === activeSlide;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        aria-label={`View ${slide.name}`}
+                        onClick={() => {
+                          setIsPaused(true);
+                          setActiveSlide(idx);
+                        }}
+                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                          active
+                            ? "w-7 bg-[#B69A60]"
+                            : "w-2 bg-[#D1D5DB] hover:bg-[#9AA0A6]"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+
+                <span className="text-xs font-medium text-[#5F6368]">
+                  {activeSlide + 1} / {HERO_SLIDES.length}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Trust Indicators */}
+        <div className="mt-10 pt-8 border-t border-[#E5E7EB] grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {TRUST_INDICATORS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.label} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#202124]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] text-[#B69A60]">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span>{item.label}</span>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

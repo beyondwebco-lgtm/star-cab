@@ -10,7 +10,7 @@ export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAFAFA] text-[#0B0D10]">
+    <section className="py-20 lg:py-28 bg-[#F7F8FA] text-[#202124] border-t border-[#E5E7EB]">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Frequently Asked Questions"
@@ -38,8 +38,8 @@ export function FaqSection() {
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
                       isOpen
-                        ? "border-[#0B0D10] bg-[#0B0D10] text-[#C9A86A]"
-                        : "border-[#E5E7EB] bg-[#FAFAFA] text-[#0B0D10]"
+                        ? "border-[#B69A60] bg-[#B69A60] text-[#202124]"
+                        : "border-[#E5E7EB] bg-[#F7F8FA] text-[#202124]"
                     }`}
                   >
                     {isOpen ? (

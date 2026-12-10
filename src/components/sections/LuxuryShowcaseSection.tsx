@@ -12,10 +12,9 @@ export function LuxuryShowcaseSection() {
   const luxuryVehicles = VEHICLES.filter((v) => v.categoryId === "luxury");
 
   return (
-    <section className="relative py-20 lg:py-28 bg-[#0B0D10] text-white overflow-hidden">
-      {/* Subtle Architectural Backdrop Accents */}
+    <section className="relative py-20 lg:py-28 bg-[#FFFFFF] text-[#202124] border-t border-[#E5E7EB] overflow-hidden">
       <div
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-96 w-[760px] rounded-full bg-[#C9A86A]/8 blur-[140px]"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-80 w-[700px] rounded-full bg-[#B69A60]/8 blur-[130px]"
         aria-hidden="true"
       />
 
@@ -26,15 +25,14 @@ export function LuxuryShowcaseSection() {
             title="Flagship Luxury."
             accentWord="Uncompromising Presence."
             description="Arrive in timeless distinction. Choose from BMW, Audi, Jaguar XF, Jaguar XJL, Mercedes-Benz, and Bentley — curated for executive travel, weddings, and milestone events."
-            theme="dark"
           />
 
           <Reveal delay={0.15}>
             <Link
               href="/fleet/luxury-cars"
-              className="inline-flex items-center gap-2 rounded-full border border-[#C9A86A]/50 bg-[#171A20] px-5 py-2.5 text-sm font-medium text-[#C9A86A] transition-colors hover:bg-[#C9A86A] hover:text-[#0B0D10] shrink-0"
+              className="inline-flex items-center gap-2 rounded-full border border-[#B69A60] bg-[#F7F8FA] px-5 py-2.5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#B69A60] shrink-0"
             >
-              <Crown className="h-4 w-4" aria-hidden="true" />
+              <Crown className="h-4 w-4 text-[#B69A60] group-hover:text-[#202124]" aria-hidden="true" />
               <span>View Luxury Fleet</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -47,12 +45,11 @@ export function LuxuryShowcaseSection() {
               key={vehicle.id}
               vehicle={vehicle}
               index={index}
-              darkSurface
             />
           ))}
         </div>
 
-        <p className="mt-8 text-xs text-[#737780]">
+        <p className="mt-8 text-xs text-[#5F6368]">
           Note: Brand-level luxury listings represent marque availability. Specific
           model trim and colour availability are confirmed directly at the time
           of enquiry.

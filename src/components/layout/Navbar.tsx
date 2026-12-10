@@ -34,11 +34,9 @@ export function Navbar() {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const mobileOpen = openForPath === pathname;
 
-  const hasDarkHero = true;
-
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 32);
+      setScrolled(window.scrollY > 16);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -56,8 +54,6 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  const isTransparent = hasDarkHero && !scrolled;
-
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -66,20 +62,18 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isTransparent
-            ? "bg-gradient-to-b from-[#0B0D10]/85 via-[#0B0D10]/45 to-transparent text-white"
-            : "glass-dark border-b border-white/10 text-white shadow-lg shadow-black/15"
+        className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-b border-[#E5E7EB] text-[#202124] transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_4px_24px_rgba(32,33,36,0.06)]" : ""
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
           <Link
             href="/"
-            className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A] rounded-xl shrink-0"
+            className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A60] rounded-xl shrink-0"
             aria-label="Star Cab's Home"
           >
-            <div className="relative h-11 w-[74px] sm:h-12 sm:w-[82px] overflow-hidden rounded-xl border border-[#C9A86A]/45 bg-black shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
+            <div className="relative h-11 w-[74px] sm:h-12 sm:w-[82px] overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] shadow-xs transition-transform duration-300 group-hover:scale-[1.03]">
               <Image
                 src="/images/logo.webp"
                 alt="Star Cab's — Anywhere... Anytime..."
@@ -90,10 +84,10 @@ export function Navbar() {
               />
             </div>
             <div className="hidden min-[420px]:flex lg:hidden xl:flex flex-col">
-              <span className="font-heading text-base xl:text-lg font-semibold tracking-tight text-white leading-tight">
+              <span className="font-heading text-base xl:text-lg font-semibold tracking-tight text-[#202124] leading-tight">
                 Star Cab&apos;s
               </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#C9A86A]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B69A60]">
                 Est. 2016 · Hyderabad
               </span>
             </div>
@@ -102,7 +96,7 @@ export function Navbar() {
           {/* Desktop Single-Line Navigation */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex items-center lg:gap-4 xl:gap-7"
+            className="hidden lg:flex items-center lg:gap-5 xl:gap-7"
           >
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
@@ -112,15 +106,15 @@ export function Navbar() {
                   href={link.href}
                   className={`relative py-2 text-[13px] xl:text-sm font-medium tracking-wide transition-colors duration-200 whitespace-nowrap ${
                     active
-                      ? "text-[#C9A86A]"
-                      : "text-white/85 hover:text-white"
+                      ? "text-[#202124] font-semibold"
+                      : "text-[#5F6368] hover:text-[#202124]"
                   }`}
                 >
                   {link.label}
                   {active && (
                     <motion.span
                       layoutId="nav-active-underline"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C9A86A]"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#B69A60]"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -140,18 +134,18 @@ export function Navbar() {
                   lead_type: "phone_call_initiated",
                 })
               }
-              className="flex items-center gap-2 rounded-full border border-white/15 xl:border-0 px-3 py-2 xl:p-0 text-sm font-medium text-white/90 transition-colors hover:border-[#C9A86A] hover:text-[#C9A86A] whitespace-nowrap"
+              className="flex items-center gap-2 rounded-full border border-[#E5E7EB] xl:border-0 px-3 py-2 xl:p-0 text-sm font-medium text-[#202124] transition-colors hover:border-[#B69A60] hover:text-[#B69A60] whitespace-nowrap"
               aria-label={`Call Star Cab's at ${BUSINESS.phoneDisplay}`}
               title={`Call ${BUSINESS.phoneDisplay}`}
             >
-              <Phone className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-[#B69A60]" aria-hidden="true" />
               <span className="hidden xl:inline">{BUSINESS.phoneDisplay}</span>
             </a>
 
             <MagneticButton>
               <Link
-                href="/contact#booking"
-                className="inline-flex items-center justify-center rounded-full bg-[#C9A86A] px-4 xl:px-5 py-2.5 text-[13px] xl:text-sm font-semibold text-[#0B0D10] transition-all duration-300 hover:bg-[#DEC28B] hover:shadow-[0_6px_24px_rgba(201,168,106,0.3)] whitespace-nowrap"
+                href="/#quick-booking"
+                className="inline-flex items-center justify-center rounded-full bg-[#B69A60] px-5 xl:px-6 py-2.5 text-[13px] xl:text-sm font-semibold text-[#202124] transition-all duration-300 hover:bg-[#CBB380] shadow-xs whitespace-nowrap"
               >
                 Book Now
               </Link>
@@ -169,7 +163,7 @@ export function Navbar() {
                   lead_type: "phone_call_initiated",
                 })
               }
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#C9A86A] transition-colors hover:bg-white/10"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F7F8FA] text-[#B69A60] transition-colors hover:border-[#B69A60]"
               aria-label={`Call ${BUSINESS.phoneDisplay}`}
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
@@ -179,7 +173,7 @@ export function Navbar() {
               onClick={() => setOpenForPath(mobileOpen ? null : pathname)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F7F8FA] text-[#202124] transition-colors hover:border-[#B69A60]"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -191,37 +185,37 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Animated Navigation Drawer */}
+      {/* Mobile Animated White Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[#0B0D10]/95 backdrop-blur-xl lg:hidden pt-24 pb-28 px-6 overflow-y-auto"
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-40 bg-white/98 backdrop-blur-xl lg:hidden pt-24 pb-28 px-6 overflow-y-auto text-[#202124]"
           >
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
               {NAV_LINKS.map((link, idx) => {
                 const active = isActive(link.href);
                 return (
                   <motion.div
                     key={link.href}
-                    initial={{ opacity: 0, x: -16 }}
+                    initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 }}
+                    transition={{ delay: idx * 0.04 }}
                   >
                     <Link
                       href={link.href}
                       onClick={() => setOpenForPath(null)}
-                      className={`flex items-center justify-between border-b border-white/10 py-4 text-xl font-medium ${
-                        active ? "text-[#C9A86A]" : "text-white"
+                      className={`flex items-center justify-between border-b border-[#E5E7EB] py-4 text-lg font-medium ${
+                        active ? "text-[#B69A60] font-semibold" : "text-[#202124]"
                       }`}
                     >
                       <span>{link.label}</span>
                       <ChevronRight
                         className={`h-5 w-5 ${
-                          active ? "text-[#C9A86A]" : "text-white/40"
+                          active ? "text-[#B69A60]" : "text-[#9AA0A6]"
                         }`}
                         aria-hidden="true"
                       />
@@ -231,7 +225,7 @@ export function Navbar() {
               })}
 
               <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A86A] mb-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B69A60] mb-3">
                   Fleet Categories
                 </p>
                 <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
@@ -240,7 +234,7 @@ export function Navbar() {
                       key={sub.href}
                       href={sub.href}
                       onClick={() => setOpenForPath(null)}
-                      className="rounded-lg border border-white/10 bg-[#171A20] px-3 py-2.5 text-sm text-white/85 hover:border-[#C9A86A]/50 hover:text-[#C9A86A]"
+                      className="rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] px-3.5 py-2.5 text-sm font-medium text-[#202124] hover:border-[#B69A60] hover:text-[#B69A60] transition-colors"
                     >
                       {sub.label}
                     </Link>
@@ -252,14 +246,14 @@ export function Navbar() {
                 <Link
                   href="/gallery"
                   onClick={() => setOpenForPath(null)}
-                  className="rounded-xl border border-white/15 py-3 text-center text-sm font-medium text-white"
+                  className="rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] py-3 text-center text-sm font-medium text-[#202124]"
                 >
                   Vehicle Gallery
                 </Link>
                 <Link
-                  href="/contact#booking"
+                  href="/#quick-booking"
                   onClick={() => setOpenForPath(null)}
-                  className="rounded-xl bg-[#C9A86A] py-3.5 text-center text-sm font-semibold text-[#0B0D10]"
+                  className="rounded-xl bg-[#B69A60] py-3.5 text-center text-sm font-semibold text-[#202124]"
                 >
                   Book Your Ride
                 </Link>

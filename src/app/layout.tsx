@@ -45,7 +45,7 @@ const playfair = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B0D10",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -109,13 +109,13 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${manrope.variable} ${playfair.variable}`}
     >
-      <body className="min-h-screen bg-[#FAFAFA] text-[#0B0D10] antialiased flex flex-col">
+      <body className="min-h-screen bg-[#FFFFFF] text-[#202124] antialiased flex flex-col">
         <GoogleTagManagerNoScript />
         <GoogleTagManagerHead />
         <JsonLd data={[getLocalBusinessJsonLd(), getServicesJsonLd()]} />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#C9A86A] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#0B0D10]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#B69A60] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#202124]"
         >
           Skip to main content
         </a>

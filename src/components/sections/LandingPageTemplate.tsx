@@ -74,9 +74,9 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
                 lead_type: "phone_call_initiated",
                 service_type: config.serviceType,
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0B0D10] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#171A20] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#B69A60] px-5 py-2.5 text-xs font-semibold text-[#202124] hover:bg-[#CBB380] transition-colors"
             >
-              <Phone className="h-3.5 w-3.5 text-[#C9A86A]" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Call {BUSINESS.primaryPhoneDisplay}</span>
             </TrackedAnchor>
 
@@ -132,28 +132,28 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-[#0B0D10] p-7 sm:p-8 text-white shadow-lg">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A86A]">
+            <div className="lg:col-span-5 rounded-2xl border border-[#E5E7EB] bg-white p-7 sm:p-8 text-[#202124] shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B69A60]">
                 Service Coverage
               </p>
-              <h3 className="mt-2 font-heading text-xl font-semibold">
+              <h3 className="mt-2 font-heading text-xl font-semibold text-[#202124]">
                 Key Pickup &amp; Route Areas
               </h3>
-              <ul className="mt-5 space-y-2.5 text-sm text-[#A3A8B2]">
+              <ul className="mt-5 space-y-2.5 text-sm text-[#5F6368]">
                 {config.coverageAreas.map((area) => (
                   <li key={area} className="flex items-center gap-2.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C9A86A]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#B69A60]" />
                     <span>{area}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-6 pt-6 border-t border-white/10 space-y-3 text-xs text-[#A3A8B2]">
+              <div className="mt-6 pt-6 border-t border-[#E5E7EB] space-y-3 text-xs text-[#5F6368]">
                 <p>
-                  <strong className="text-white">Office:</strong> {BUSINESS.address}
+                  <strong className="text-[#202124]">Office:</strong> {BUSINESS.address}
                 </p>
                 <p>
-                  <strong className="text-white">Founder:</strong> {BUSINESS.founder}
+                  <strong className="text-[#202124]">Founder:</strong> {BUSINESS.founder}
                 </p>
                 <div className="pt-2 flex flex-wrap gap-2.5">
                   <TrackedAnchor
@@ -165,18 +165,18 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
                       button_location: `landing_${config.slug}_coverage`,
                       contact_method: "directions",
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-2 text-xs font-medium text-white hover:border-[#C9A86A] hover:text-[#C9A86A]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-3.5 py-2 text-xs font-medium text-[#202124] hover:border-[#B69A60]"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-[#C9A86A]" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-[#B69A60]" aria-hidden="true" />
                     <span>Google Maps</span>
                   </TrackedAnchor>
                   <a
                     href={BUSINESS.googleReviewUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-2 text-xs font-medium text-white hover:border-[#C9A86A] hover:text-[#C9A86A]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-3.5 py-2 text-xs font-medium text-[#202124] hover:border-[#B69A60]"
                   >
-                    <Star className="h-3.5 w-3.5 text-[#C9A86A]" aria-hidden="true" />
+                    <Star className="h-3.5 w-3.5 text-[#B69A60]" aria-hidden="true" />
                     <span>Verified Reviews</span>
                   </a>
                 </div>

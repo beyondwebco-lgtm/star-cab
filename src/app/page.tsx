@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { QuickBookingSection } from "@/components/sections/QuickBookingSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { FleetCatalogueSection } from "@/components/sections/FleetCatalogueSection";
-import { LuxuryShowcaseSection } from "@/components/sections/LuxuryShowcaseSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
-import { SelfDriveSection } from "@/components/sections/SelfDriveSection";
-import { WeddingEventSection } from "@/components/sections/WeddingEventSection";
-import { GroupTravelSection } from "@/components/sections/GroupTravelSection";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
+import { LuxuryShowcaseSection } from "@/components/sections/LuxuryShowcaseSection";
+import { WeddingEventSection } from "@/components/sections/WeddingEventSection";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { FinalBookingCtaSection } from "@/components/sections/FinalBookingCtaSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { buildMetadata } from "@/lib/seo";
 
@@ -23,17 +23,28 @@ export const metadata: Metadata = buildMetadata({
 export default function HomePage() {
   return (
     <>
+      {/* 2. Interactive Hero Vehicle Carousel */}
       <HeroSection />
+      {/* 3. Quick Booking Enquiry Form */}
+      <QuickBookingSection />
+      {/* 4. About Star Cab's */}
       <AboutSection compact />
+      {/* 5. Explore Our Fleet */}
       <FleetCatalogueSection />
-      <LuxuryShowcaseSection />
+      {/* 6. Transportation Services */}
       <ServicesSection />
-      <SelfDriveSection />
-      <WeddingEventSection />
-      <GroupTravelSection />
+      {/* 7. Why Choose Star Cab's */}
       <WhyChooseSection />
+      {/* 8. Luxury and Wedding Transportation */}
+      <LuxuryShowcaseSection />
+      <WeddingEventSection />
+      {/* 9. Customer Testimonials (hidden until verified reviews are provided) */}
       <TestimonialsCarousel />
+      {/* 10. Frequently Asked Questions */}
       <FaqSection />
+      {/* 11. Final Booking CTA */}
+      <FinalBookingCtaSection />
+      {/* 12. Contact Information (followed by Footer in RootLayout) */}
       <ContactSection />
     </>
   );

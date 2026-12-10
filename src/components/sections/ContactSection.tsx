@@ -13,7 +13,7 @@ export function ContactSection() {
   return (
     <section
       id="booking"
-      className="py-20 lg:py-28 bg-[#FAFAFA] text-[#0B0D10] border-t border-[#E5E7EB]"
+      className="py-20 lg:py-28 bg-[#F7F8FA] text-[#202124] border-t border-[#E5E7EB]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -26,25 +26,25 @@ export function ContactSection() {
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
           {/* Left: Business Info, Action Buttons & Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl bg-[#0B0D10] p-7 sm:p-8 text-white shadow-lg">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9A86A]">
+            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-7 sm:p-8 text-[#202124] shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B69A60]">
                 Head Office · Established 2016
               </p>
-              <h3 className="mt-2 font-heading text-2xl font-semibold">
+              <h3 className="mt-2 font-heading text-2xl font-semibold text-[#202124]">
                 {BUSINESS.name}
               </h3>
 
-              <div className="mt-6 space-y-4 text-sm text-[#A3A8B2]">
+              <div className="mt-6 space-y-4 text-sm text-[#5F6368]">
                 <div className="flex items-start gap-3">
                   <User
-                    className="h-4 w-4 text-[#C9A86A] shrink-0 mt-1"
+                    className="h-4 w-4 text-[#B69A60] shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-xs uppercase tracking-wider text-white/60">
+                    <span className="block text-xs uppercase tracking-wider text-[#737780]">
                       Founder
                     </span>
-                    <span className="text-white font-medium">
+                    <span className="text-[#202124] font-medium">
                       {BUSINESS.founder}
                     </span>
                   </div>
@@ -52,14 +52,14 @@ export function ContactSection() {
 
                 <div className="flex items-start gap-3">
                   <MapPin
-                    className="h-4 w-4 text-[#C9A86A] shrink-0 mt-1"
+                    className="h-4 w-4 text-[#B69A60] shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-xs uppercase tracking-wider text-white/60">
+                    <span className="block text-xs uppercase tracking-wider text-[#737780]">
                       Office Address
                     </span>
-                    <span className="text-white/90 leading-relaxed">
+                    <span className="text-[#202124] leading-relaxed">
                       {BUSINESS.address}
                     </span>
                   </div>
@@ -67,11 +67,11 @@ export function ContactSection() {
 
                 <div className="flex items-start gap-3">
                   <Phone
-                    className="h-4 w-4 text-[#C9A86A] shrink-0 mt-1"
+                    className="h-4 w-4 text-[#B69A60] shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-xs uppercase tracking-wider text-white/60">
+                    <span className="block text-xs uppercase tracking-wider text-[#737780]">
                       Call Us
                     </span>
                     <div className="space-y-1">
@@ -83,7 +83,7 @@ export function ContactSection() {
                           contact_method: "phone",
                           lead_type: "phone_call_initiated",
                         }}
-                        className="block text-base font-semibold text-[#C9A86A] hover:text-[#DEC28B]"
+                        className="block text-base font-semibold text-[#B69A60] hover:text-[#9B814C]"
                       >
                         {BUSINESS.primaryPhoneDisplay}
                       </TrackedAnchor>
@@ -95,7 +95,7 @@ export function ContactSection() {
                           contact_method: "phone",
                           lead_type: "phone_call_initiated",
                         }}
-                        className="block text-sm font-medium text-white/80 hover:text-[#C9A86A]"
+                        className="block text-sm font-medium text-[#202124] hover:text-[#B69A60]"
                       >
                         {BUSINESS.secondaryPhoneDisplay}
                       </TrackedAnchor>
@@ -105,11 +105,11 @@ export function ContactSection() {
 
                 <div className="flex items-start gap-3">
                   <MessageCircle
-                    className="h-4 w-4 text-emerald-400 shrink-0 mt-1"
+                    className="h-4 w-4 text-emerald-600 shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-xs uppercase tracking-wider text-white/60">
+                    <span className="block text-xs uppercase tracking-wider text-[#737780]">
                       WhatsApp Enquiries
                     </span>
                     <TrackedAnchor
@@ -122,7 +122,7 @@ export function ContactSection() {
                         contact_method: "whatsapp",
                         lead_type: "whatsapp_enquiry_initiated",
                       }}
-                      className="text-base font-semibold text-white/90 hover:text-[#C9A86A]"
+                      className="text-base font-semibold text-[#202124] hover:text-[#B69A60]"
                     >
                       {BUSINESS.whatsappDisplay}
                     </TrackedAnchor>
@@ -140,7 +140,7 @@ export function ContactSection() {
                     contact_method: "phone",
                     lead_type: "phone_call_initiated",
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C9A86A] px-4 py-3 text-xs font-semibold text-[#0B0D10] hover:bg-[#DEC28B] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#B69A60] px-4 py-3 text-xs font-semibold text-[#202124] hover:bg-[#CBB380] transition-colors"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>Click to Call</span>
@@ -156,9 +156,9 @@ export function ContactSection() {
                     contact_method: "whatsapp",
                     lead_type: "whatsapp_enquiry_initiated",
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-semibold text-white hover:border-[#C9A86A] hover:text-[#C9A86A] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] px-4 py-3 text-xs font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
                 >
-                  <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                   <span>WhatsApp Enquiry</span>
                 </TrackedAnchor>
 
@@ -171,9 +171,9 @@ export function ContactSection() {
                     button_location: "contact_card_button",
                     contact_method: "directions",
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#171A20] px-4 py-3 text-xs font-semibold text-white hover:border-[#C9A86A] hover:text-[#C9A86A] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] px-4 py-3 text-xs font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
                 >
-                  <Navigation className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
+                  <Navigation className="h-4 w-4 text-[#B69A60]" aria-hidden="true" />
                   <span>Get Directions</span>
                 </TrackedAnchor>
 
@@ -181,9 +181,9 @@ export function ContactSection() {
                   href={BUSINESS.googleReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#171A20] px-4 py-3 text-xs font-semibold text-white hover:border-[#C9A86A] hover:text-[#C9A86A] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] px-4 py-3 text-xs font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
                 >
-                  <Star className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
+                  <Star className="h-4 w-4 text-[#B69A60]" aria-hidden="true" />
                   <span>Review on Google</span>
                 </a>
               </div>

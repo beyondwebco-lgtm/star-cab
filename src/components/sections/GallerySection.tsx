@@ -58,7 +58,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
   });
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAFAFA] text-[#0B0D10]">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#202124]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Visual Showcase"
@@ -82,10 +82,10 @@ export function GallerySection({ limit }: GallerySectionProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(category)}
-                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#0B0D10] text-white"
-                    : "border border-[#E5E7EB] bg-white text-[#434852] hover:border-[#0B0D10]"
+                    ? "bg-[#B69A60] text-[#202124] font-semibold"
+                    : "border border-[#E5E7EB] bg-[#F7F8FA] text-[#5F6368] hover:border-[#B69A60] hover:text-[#202124]"
                 }`}
               >
                 {category}
@@ -105,7 +105,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.25) }}
-              className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#171A20] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A]"
+              className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F7F8FA] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A60]"
               aria-label={`Open ${item.title} in lightbox`}
             >
               <div
@@ -121,17 +121,17 @@ export function GallerySection({ limit }: GallerySectionProps) {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/80 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-90" />
+                <div className="absolute inset-0 bg-gradient-to-t from-white/95 via-white/25 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
 
-                <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#0B0D10]/70 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 backdrop-blur-md">
+                <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-white/90 text-[#202124] opacity-0 transition-opacity duration-300 group-hover:opacity-100 backdrop-blur-md">
                   <Expand className="h-4 w-4" aria-hidden="true" />
                 </div>
 
                 <div className="absolute bottom-4 left-4 right-4">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C9A86A]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9B814C]">
                     {item.category}
                   </span>
-                  <p className="mt-0.5 font-heading text-sm font-semibold text-white">
+                  <p className="mt-0.5 font-heading text-sm font-semibold text-[#202124]">
                     {item.title}
                   </p>
                 </div>
@@ -154,7 +154,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0D10]/95 p-3 sm:p-4 pb-20 sm:pb-4 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-white/95 p-3 sm:p-4 pb-20 sm:pb-4 backdrop-blur-xl"
             role="dialog"
             aria-modal="true"
             aria-label={lightboxItem.title}
@@ -164,9 +164,9 @@ export function GallerySection({ limit }: GallerySectionProps) {
               className="relative w-full max-w-5xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mb-3 flex items-center justify-between text-white">
+              <div className="mb-3 flex items-center justify-between text-[#202124]">
                 <div>
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#C9A86A]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B69A60]">
                     {lightboxItem.category}
                   </span>
                   <h3 className="font-heading text-lg font-semibold">
@@ -177,13 +177,13 @@ export function GallerySection({ limit }: GallerySectionProps) {
                   type="button"
                   onClick={() => setLightboxItem(null)}
                   aria-label="Close lightbox"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F7F8FA] text-[#202124] hover:border-[#B69A60]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="relative aspect-[16/10] max-h-[65svh] sm:max-h-[75svh] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#171A20]">
+              <div className="relative aspect-[16/10] max-h-[65svh] sm:max-h-[75svh] w-full overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F7F8FA]">
                 <Image
                   src={lightboxItem.src}
                   alt={lightboxItem.alt}

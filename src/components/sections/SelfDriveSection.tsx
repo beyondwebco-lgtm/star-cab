@@ -44,13 +44,13 @@ export function SelfDriveSection() {
   );
 
   return (
-    <section className="py-20 lg:py-28 bg-[#171A20] text-white overflow-hidden">
+    <section className="py-20 lg:py-28 bg-[#F7F8FA] text-[#202124] border-t border-[#E5E7EB] overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
           {/* Image & Verification Callout */}
           <div className="lg:col-span-5">
             <Reveal>
-              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D10]">
+              <div className="relative overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
                     src="/images/self-drive.webp"
@@ -59,16 +59,15 @@ export function SelfDriveSection() {
                     sizes="(max-width: 1024px) 100vw, 45vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-transparent to-transparent opacity-80" />
                 </div>
-                <div className="p-6 sm:p-8">
-                  <div className="flex items-start gap-3 rounded-xl border border-[#C9A86A]/35 bg-[#C9A86A]/10 p-4">
+                <div className="p-6 sm:p-7">
+                  <div className="flex items-start gap-3 rounded-xl border border-[#B69A60]/40 bg-[#B69A60]/10 p-4">
                     <ShieldAlert
-                      className="h-5 w-5 text-[#C9A86A] shrink-0 mt-0.5"
+                      className="h-5 w-5 text-[#9B814C] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
-                    <p className="text-xs leading-relaxed text-white/85">
-                      <strong className="font-semibold text-[#C9A86A]">
+                    <p className="text-xs leading-relaxed text-[#5F6368]">
+                      <strong className="font-semibold text-[#202124]">
                         Important Rental Notice:
                       </strong>{" "}
                       Not every vehicle in the Star Cab&apos;s fleet is offered for
@@ -89,7 +88,6 @@ export function SelfDriveSection() {
               title="Your Journey."
               accentWord="Your Rules."
               description="Experience the freedom of travelling at your own pace with Star Cab's self-drive car rental services. Choose a suitable vehicle for your personal trips, weekend getaways or everyday travel."
-              theme="dark"
             />
 
             <div className="mt-10 space-y-4">
@@ -97,16 +95,16 @@ export function SelfDriveSection() {
                 <Reveal
                   key={item.step}
                   delay={idx * 0.06}
-                  className="flex items-start gap-4 rounded-xl border border-white/10 bg-[#0B0D10]/70 p-4 transition-colors hover:border-[#C9A86A]/45"
+                  className="flex items-start gap-4 rounded-xl border border-[#E5E7EB] bg-white p-4 transition-colors hover:border-[#B69A60]"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#C9A86A]/50 bg-[#C9A86A]/10 font-heading text-xs font-semibold text-[#C9A86A]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B69A60]/40 bg-[#B69A60]/10 font-heading text-xs font-semibold text-[#9B814C]">
                     {item.step}
                   </span>
                   <div>
-                    <h3 className="font-heading text-sm sm:text-base font-semibold text-white">
+                    <h3 className="font-heading text-sm sm:text-base font-semibold text-[#202124]">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-[#A3A8B2]">
+                    <p className="mt-1 text-xs sm:text-sm text-[#5F6368]">
                       {item.detail}
                     </p>
                   </div>
@@ -120,7 +118,7 @@ export function SelfDriveSection() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#C9A86A] px-7 py-3.5 text-sm font-semibold text-[#0B0D10] transition-colors hover:bg-[#DEC28B]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#B69A60] px-7 py-3.5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#CBB380]"
                 >
                   <KeyRound className="h-4 w-4" aria-hidden="true" />
                   <span>Enquire for Self-Drive Cars</span>
@@ -129,7 +127,7 @@ export function SelfDriveSection() {
 
               <Link
                 href="/self-drive"
-                className="inline-flex items-center gap-2 text-sm font-medium text-white/85 hover:text-[#C9A86A] transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#202124] hover:text-[#B69A60] transition-colors"
               >
                 <span>Self-Drive Details &amp; Guidelines</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

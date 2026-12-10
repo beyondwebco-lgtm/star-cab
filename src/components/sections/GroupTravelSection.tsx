@@ -67,7 +67,7 @@ export function GroupTravelSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAFAFA] text-[#0B0D10]">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#202124] border-t border-[#E5E7EB]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left: Heading, Imagery & Categories */}
@@ -122,9 +122,9 @@ export function GroupTravelSection() {
               <MagneticButton>
                 <Link
                   href="/contact?category=Luxury+Buses&travelType=Group+Travel#booking"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#0B0D10] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#171A20]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#B69A60] px-7 py-3.5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#CBB380]"
                 >
-                  <BusFront className="h-4 w-4 text-[#C9A86A]" aria-hidden="true" />
+                  <BusFront className="h-4 w-4 text-[#202124]" aria-hidden="true" />
                   <span>Enquire for Group Travel</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -163,7 +163,7 @@ export function GroupTravelSection() {
                           {tier.idealFor}
                         </span>
                       </div>
-                      <span className="shrink-0 rounded-full bg-[#0B0D10] px-3 py-1 text-xs font-semibold text-[#C9A86A]">
+                      <span className="shrink-0 rounded-full bg-[#F7F8FA] border border-[#E5E7EB] px-3 py-1 text-xs font-semibold text-[#B69A60]">
                         {tier.capacity}
                       </span>
                     </div>
@@ -182,7 +182,7 @@ export function GroupTravelSection() {
                           delay: idx * 0.08,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="h-full rounded-full bg-gradient-to-r from-[#0B0D10] via-[#171A20] to-[#C9A86A]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#D5C39A] to-[#B69A60]"
                       />
                     </div>
                   </Link>

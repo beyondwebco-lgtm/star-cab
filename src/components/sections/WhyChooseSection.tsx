@@ -114,14 +114,13 @@ export function WhyChooseSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#0B0D10] text-white">
+    <section className="py-20 lg:py-28 bg-[#F7F8FA] text-[#202124] border-t border-[#E5E7EB]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="The Star Cab's Standard"
           title="Why Choose"
           accentWord="Star Cab's?"
           description="Built on punctuality, authentic service, and a versatile fleet engineered for every scale of travel."
-          theme="dark"
         />
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -137,14 +136,14 @@ export function WhyChooseSection() {
                   duration: 0.5,
                   delay: Math.min(idx * 0.05, 0.35),
                 }}
-                className="rounded-2xl border border-white/10 bg-[#171A20] p-6 transition-colors hover:border-[#C9A86A]/45"
+                className="rounded-2xl border border-[#E5E7EB] bg-white p-6 transition-all hover:border-[#B69A60] hover:shadow-sm"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C9A86A]/35 bg-[#0B0D10] text-[#C9A86A]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] text-[#B69A60]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   {reason.metric && (
-                    <span className="font-heading text-lg font-semibold text-[#C9A86A]">
+                    <span className="font-heading text-lg font-semibold text-[#B69A60]">
                       <AnimatedCounter
                         target={reason.metric.value}
                         suffix={reason.metric.suffix}
@@ -153,10 +152,10 @@ export function WhyChooseSection() {
                   )}
                 </div>
 
-                <h3 className="font-heading text-base font-semibold text-white">
+                <h3 className="font-heading text-base font-semibold text-[#202124]">
                   {reason.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A3A8B2]">
+                <p className="mt-2 text-sm leading-relaxed text-[#5F6368]">
                   {reason.description}
                 </p>
               </motion.div>
