@@ -8,11 +8,19 @@ import { trackEvent } from "@/lib/analytics";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 
 const GTM_ID_PATTERN = /^GTM-[A-Z0-9]+$/i;
+const GA4_ID_PATTERN = /^G-[A-Z0-9]+$/i;
 const DEFAULT_GTM_ID = "GTM-MJQ4ZB39";
+const DEFAULT_GA4_ID = "G-HRW49G268H";
 
 function getValidatedGtmId(): string | null {
   const raw = process.env.NEXT_PUBLIC_GTM_ID?.trim() || DEFAULT_GTM_ID;
   if (!raw || !GTM_ID_PATTERN.test(raw)) return null;
+  return raw.toUpperCase();
+}
+
+function getValidatedGa4Id(): string | null {
+  const raw = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID?.trim() || DEFAULT_GA4_ID;
+  if (!raw || !GA4_ID_PATTERN.test(raw)) return null;
   return raw.toUpperCase();
 }
 
@@ -47,8 +55,9 @@ function RouteAndAttributionTrackerInner() {
 
 export function GoogleTagManagerHead() {
   const gtmId = getValidatedGtmId();
+  const ga4Id = getValidatedGa4Id();
 
-  // Initialize dataLayer and Google Consent Mode v2 default BEFORE GTM loads.
+  // Initialize dataLayer and Google Consent Mode v2 default BEFORE GTM/gtag loads.
   const consentInitScript = `
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
@@ -70,6 +79,7 @@ export function GoogleTagManagerHead() {
         wait_for_update: 500
       });
       window.gtag('js', new Date());
+      ${ga4Id ? `window.gtag('config', '${ga4Id}', { send_page_view: false });` : ""}
     })();
   `;
 
@@ -78,6 +88,14 @@ export function GoogleTagManagerHead() {
       <Script id="starcabs-consent-init" strategy="afterInteractive">
         {consentInitScript}
       </Script>
+
+      {ga4Id && (
+        <Script
+          id="starcabs-gtag-loader"
+          src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
+          strategy="afterInteractive"
+        />
+      )}
 
       {gtmId && (
         <Script
