@@ -12,9 +12,9 @@ export function LuxuryShowcaseSection() {
   const luxuryVehicles = VEHICLES.filter((v) => v.categoryId === "luxury");
 
   return (
-    <section className="relative py-20 lg:py-28 bg-[#FFFFFF] text-[#202124] border-t border-[#E5E7EB] overflow-hidden">
+    <section className="relative py-20 lg:py-28 bg-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8] overflow-hidden">
       <div
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-80 w-[700px] rounded-full bg-[#B69A60]/8 blur-[130px]"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-80 w-[700px] rounded-full bg-[#C5A059]/8 blur-[130px]"
         aria-hidden="true"
       />
 
@@ -30,9 +30,9 @@ export function LuxuryShowcaseSection() {
           <Reveal delay={0.15}>
             <Link
               href="/fleet/luxury-cars"
-              className="inline-flex items-center gap-2 rounded-full border border-[#B69A60] bg-[#F7F8FA] px-5 py-2.5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#B69A60] shrink-0"
+              className="inline-flex items-center gap-2 rounded-full border border-[#C5A059] bg-[#FAF8F3] px-5 py-2.5 text-sm font-semibold text-[#252525] transition-colors hover:bg-[#C5A059] shrink-0"
             >
-              <Crown className="h-4 w-4 text-[#B69A60] group-hover:text-[#202124]" aria-hidden="true" />
+              <Crown className="h-4 w-4 text-[#C5A059] group-hover:text-[#252525]" aria-hidden="true" />
               <span>View Luxury Fleet</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

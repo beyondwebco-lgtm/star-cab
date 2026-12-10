@@ -10,7 +10,7 @@ export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F7F8FA] text-[#202124] border-t border-[#E5E7EB]">
+    <section className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525] border-t border-[#E6DEC8]">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Frequently Asked Questions"
@@ -20,7 +20,7 @@ export function FaqSection() {
           align="center"
         />
 
-        <div className="mt-12 divide-y divide-[#E5E7EB] rounded-2xl border border-[#E5E7EB] bg-white px-6 sm:px-8 shadow-sm">
+        <div className="mt-12 divide-y divide-[#E6DEC8] rounded-2xl border border-[#E6DEC8] bg-white px-6 sm:px-8 shadow-sm">
           {FAQS.map((faq) => {
             const isOpen = openId === faq.id;
             return (
@@ -30,16 +30,16 @@ export function FaqSection() {
                   onClick={() => setOpenId(isOpen ? null : faq.id)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${faq.id}`}
-                  className="flex w-full items-center justify-between gap-4 text-left py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A] rounded"
+                  className="flex w-full items-center justify-between gap-4 text-left py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded"
                 >
-                  <span className="font-heading text-base sm:text-lg font-semibold text-[#0B0D10]">
+                  <span className="font-heading text-base sm:text-lg font-semibold text-[#252525]">
                     {faq.question}
                   </span>
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
                       isOpen
-                        ? "border-[#B69A60] bg-[#B69A60] text-[#202124]"
-                        : "border-[#E5E7EB] bg-[#F7F8FA] text-[#202124]"
+                        ? "border-[#C5A059] bg-[#C5A059] text-[#252525]"
+                        : "border-[#E6DEC8] bg-[#FAF8F3] text-[#252525]"
                     }`}
                   >
                     {isOpen ? (

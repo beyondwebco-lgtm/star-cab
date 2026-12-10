@@ -29,7 +29,7 @@ export function TestimonialsCarousel({
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAFAFA] text-[#0B0D10]">
+    <section className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
@@ -43,7 +43,7 @@ export function TestimonialsCarousel({
               type="button"
               onClick={() => scrollByCard("prev")}
               aria-label="Previous testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#0B0D10] hover:border-[#0B0D10]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6DEC8] bg-white text-[#252525] hover:border-[#252525]"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -51,7 +51,7 @@ export function TestimonialsCarousel({
               type="button"
               onClick={() => scrollByCard("next")}
               aria-label="Next testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#0B0D10] hover:border-[#0B0D10]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6DEC8] bg-white text-[#252525] hover:border-[#252525]"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -65,14 +65,14 @@ export function TestimonialsCarousel({
           {reviews.map((review) => (
             <article
               key={review.id}
-              className="min-w-[85%] sm:min-w-[46%] lg:min-w-[31%] snap-start rounded-2xl border border-[#E5E7EB] bg-white p-7 shadow-sm"
+              className="min-w-[85%] sm:min-w-[46%] lg:min-w-[31%] snap-start rounded-2xl border border-[#E6DEC8] bg-white p-7 shadow-sm"
             >
-              <Quote className="h-6 w-6 text-[#C9A86A] mb-4" aria-hidden="true" />
+              <Quote className="h-6 w-6 text-[#C5A059] mb-4" aria-hidden="true" />
               <p className="text-sm sm:text-base leading-relaxed text-[#434852]">
                 &ldquo;{review.quote}&rdquo;
               </p>
               <div className="mt-6 pt-4 border-t border-[#F1F2F4]">
-                <p className="font-heading text-sm font-semibold text-[#0B0D10]">
+                <p className="font-heading text-sm font-semibold text-[#252525]">
                   {review.author}
                 </p>
                 <p className="text-xs text-[#737780]">{review.roleOrTrip}</p>

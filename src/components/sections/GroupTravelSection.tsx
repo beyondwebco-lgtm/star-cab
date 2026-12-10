@@ -67,7 +67,7 @@ export function GroupTravelSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#202124] border-t border-[#E5E7EB]">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left: Heading, Imagery & Categories */}
@@ -81,7 +81,7 @@ export function GroupTravelSection() {
 
             <Reveal delay={0.15} className="mt-8">
               <div className="grid grid-cols-2 gap-4">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E5E7EB]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E6DEC8]">
                   <Image
                     src="/images/fleet-tempo.webp"
                     alt="Representative Tempo Traveller for 12+1 and 16+1 group trips"
@@ -90,7 +90,7 @@ export function GroupTravelSection() {
                     className="object-cover object-[center_58%]"
                   />
                 </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E5E7EB]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E6DEC8]">
                   <Image
                     src="/images/fleet-luxury-bus.webp"
                     alt="Representative 40 and 50 seater luxury touring coach"
@@ -110,7 +110,7 @@ export function GroupTravelSection() {
                 {TRAVEL_CATEGORIES.map((category) => (
                   <span
                     key={category}
-                    className="rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0B0D10]"
+                    className="rounded-full border border-[#E6DEC8] bg-white px-3.5 py-1.5 text-xs font-medium text-[#252525]"
                   >
                     {category}
                   </span>
@@ -122,9 +122,9 @@ export function GroupTravelSection() {
               <MagneticButton>
                 <Link
                   href="/contact?category=Luxury+Buses&travelType=Group+Travel#booking"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#B69A60] px-7 py-3.5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#CBB380]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#C5A059] px-7 py-3.5 text-sm font-semibold text-[#252525] transition-colors hover:bg-[#9C7836] hover:text-white"
                 >
-                  <BusFront className="h-4 w-4 text-[#202124]" aria-hidden="true" />
+                  <BusFront className="h-4 w-4 text-[#252525]" aria-hidden="true" />
                   <span>Enquire for Group Travel</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -134,17 +134,17 @@ export function GroupTravelSection() {
 
           {/* Right: Animated Capacity Comparison */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#E5E7EB]">
+            <div className="rounded-2xl border border-[#E6DEC8] bg-white p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#E6DEC8]">
                 <div>
-                  <h3 className="font-heading text-lg font-semibold text-[#0B0D10]">
+                  <h3 className="font-heading text-lg font-semibold text-[#252525]">
                     Fleet Capacity Comparison
                   </h3>
                   <p className="text-xs text-[#737780] mt-0.5">
                     12+1 Tempo Travellers up to 50-Seater Luxury Buses
                   </p>
                 </div>
-                <Users className="h-5 w-5 text-[#C9A86A]" aria-hidden="true" />
+                <Users className="h-5 w-5 text-[#C5A059]" aria-hidden="true" />
               </div>
 
               <div className="space-y-5">
@@ -152,18 +152,18 @@ export function GroupTravelSection() {
                   <Link
                     key={`${tier.vehicle}-${tier.capacity}`}
                     href={tier.href}
-                    className="group block rounded-xl p-3 -mx-3 transition-colors hover:bg-[#FAFAFA]"
+                    className="group block rounded-xl p-3 -mx-3 transition-colors hover:bg-[#FAF8F3]"
                   >
                     <div className="flex items-center justify-between gap-4 mb-2">
                       <div>
-                        <span className="font-heading text-sm sm:text-base font-semibold text-[#0B0D10] group-hover:text-[#A68649] transition-colors">
+                        <span className="font-heading text-sm sm:text-base font-semibold text-[#252525] group-hover:text-[#9C7836] transition-colors">
                           {tier.vehicle}
                         </span>
                         <span className="block text-xs text-[#737780]">
                           {tier.idealFor}
                         </span>
                       </div>
-                      <span className="shrink-0 rounded-full bg-[#F7F8FA] border border-[#E5E7EB] px-3 py-1 text-xs font-semibold text-[#B69A60]">
+                      <span className="shrink-0 rounded-full bg-[#FAF8F3] border border-[#E6DEC8] px-3 py-1 text-xs font-semibold text-[#C5A059]">
                         {tier.capacity}
                       </span>
                     </div>
@@ -182,7 +182,7 @@ export function GroupTravelSection() {
                           delay: idx * 0.08,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="h-full rounded-full bg-gradient-to-r from-[#D5C39A] to-[#B69A60]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#D5C39A] to-[#C5A059]"
                       />
                     </div>
                   </Link>

@@ -23,9 +23,9 @@ export function PageHero({
   breadcrumbs,
 }: PageHeroProps) {
   return (
-    <section className="relative bg-[#F7F8FA] text-[#202124] pt-28 pb-14 lg:pt-36 lg:pb-20 border-b border-[#E5E7EB] overflow-hidden">
+    <section className="relative bg-[#FAF8F3] text-[#252525] pt-28 pb-14 lg:pt-36 lg:pb-20 border-b border-[#E6DEC8] overflow-hidden">
       <div
-        className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#B69A60]/10 blur-[130px]"
+        className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#C5A059]/10 blur-[130px]"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -39,12 +39,12 @@ export function PageHero({
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="hover:text-[#B69A60] transition-colors"
+                    className="hover:text-[#C5A059] transition-colors"
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-[#B69A60] font-semibold">
+                  <span className="text-[#C5A059] font-semibold">
                     {crumb.label}
                   </span>
                 )}
@@ -54,16 +54,16 @@ export function PageHero({
         </nav>
 
         <div className="flex items-center gap-3 mb-4">
-          <span className="h-[1px] w-7 bg-[#B69A60]" aria-hidden="true" />
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#B69A60]">
+          <span className="h-[1px] w-7 bg-[#C5A059]" aria-hidden="true" />
+          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9C7836]">
             {eyebrow}
           </span>
         </div>
 
-        <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#202124] max-w-4xl leading-[1.08]">
+        <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] max-w-4xl leading-[1.08]">
           {title}{" "}
           {accentWord && (
-            <span className="font-serif font-normal italic text-[#B69A60]">
+            <span className="font-serif font-normal italic text-[#C5A059]">
               {accentWord}
             </span>
           )}

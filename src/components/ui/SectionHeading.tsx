@@ -34,17 +34,17 @@ export function SectionHeading({
     >
       {eyebrow && (
         <div className="mb-3.5 flex items-center gap-3">
-          <span className="h-[1px] w-7 bg-[#B69A60]" aria-hidden="true" />
-          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.24em] text-[#B69A60]">
+          <span className="h-[1px] w-7 bg-[#C5A059]" aria-hidden="true" />
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.24em] text-[#9C7836]">
             {eyebrow}
           </span>
         </div>
       )}
 
-      <h2 className="font-heading text-2xl min-[380px]:text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl leading-[1.12] text-[#202124]">
+      <h2 className="font-heading text-2xl min-[380px]:text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl leading-[1.12] text-[#252525]">
         {title}{" "}
         {accentWord && (
-          <span className="font-serif font-normal italic text-[#B69A60]">
+          <span className="font-serif font-normal italic text-[#C5A059]">
             {accentWord}
           </span>
         )}

@@ -61,13 +61,13 @@ export function FleetCategoryPageView({
         ]}
       />
 
-      <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#202124]">
+      <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#252525]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Category Quick Navigation */}
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/fleet"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#5F6368] hover:text-[#202124] transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#5F6368] hover:text-[#252525] transition-colors"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>All Vehicles</span>
@@ -78,7 +78,7 @@ export function FleetCategoryPageView({
                 <Link
                   key={c.id}
                   href={c.href}
-                  className="rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-4 py-1.5 text-xs font-medium text-[#202124] hover:border-[#B69A60] transition-colors"
+                  className="rounded-full border border-[#E6DEC8] bg-[#FAF8F3] px-4 py-1.5 text-xs font-medium text-[#252525] hover:border-[#C5A059] transition-colors"
                 >
                   {c.label}
                 </Link>
@@ -103,9 +103,9 @@ export function FleetCategoryPageView({
           )}
 
           {/* Bottom Direct Enquiry CTA */}
-          <div className="mt-14 rounded-2xl border border-[#E5E7EB] bg-[#F7F8FA] p-8 sm:p-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-14 rounded-2xl border border-[#E6DEC8] bg-[#FAF8F3] p-8 sm:p-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-[#202124]">
+              <h2 className="font-heading text-2xl font-semibold text-[#252525]">
                 Need Pricing or Custom Itinerary Support?
               </h2>
               <p className="mt-2 text-sm text-[#5F6368]">
@@ -116,7 +116,7 @@ export function FleetCategoryPageView({
             <div className="flex flex-wrap gap-3">
               <a
                 href={BUSINESS.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full bg-[#B69A60] px-6 py-3 text-xs sm:text-sm font-semibold text-[#202124] hover:bg-[#CBB380]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C5A059] px-6 py-3 text-xs sm:text-sm font-semibold text-[#252525] hover:bg-[#9C7836] hover:text-white"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>{BUSINESS.phoneDisplay}</span>
@@ -127,14 +127,14 @@ export function FleetCategoryPageView({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-6 py-3 text-xs sm:text-sm font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E6DEC8] bg-white px-6 py-3 text-xs sm:text-sm font-semibold text-[#252525] hover:border-[#C5A059] transition-colors"
               >
                 <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
               <Link
                 href="/#quick-booking"
-                className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-6 py-3 text-xs sm:text-sm font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E6DEC8] bg-white px-6 py-3 text-xs sm:text-sm font-semibold text-[#252525] hover:border-[#C5A059] transition-colors"
               >
                 <span>Booking Form</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

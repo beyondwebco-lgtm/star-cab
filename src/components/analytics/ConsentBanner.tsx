@@ -76,10 +76,10 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie and Analytics Consent"
-      className="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-5 md:max-w-md z-50 rounded-2xl border border-[#E5E7EB] bg-white/95 p-5 text-[#202124] shadow-[0_20px_50px_rgba(32,33,36,0.14)] backdrop-blur-xl"
+      className="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-5 md:max-w-md z-50 rounded-2xl border border-[#E6DEC8] bg-white/95 p-5 text-[#252525] shadow-[0_20px_50px_rgba(32,33,36,0.14)] backdrop-blur-xl"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#B69A60]">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C5A059]">
           <Shield className="h-4 w-4" aria-hidden="true" />
           <span>Privacy &amp; Analytics</span>
         </div>
@@ -87,7 +87,7 @@ export function ConsentBanner() {
           type="button"
           onClick={handleEssentialOnly}
           aria-label="Dismiss and use essential cookies only"
-          className="rounded-full p-1 text-[#5F6368] hover:bg-[#F7F8FA] hover:text-[#202124]"
+          className="rounded-full p-1 text-[#5F6368] hover:bg-[#FAF8F3] hover:text-[#252525]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -99,7 +99,7 @@ export function ConsentBanner() {
         to analytics. Read our{" "}
         <Link
           href="/privacy-policy"
-          className="font-medium text-[#202124] underline decoration-[#B69A60] hover:text-[#B69A60]"
+          className="font-medium text-[#252525] underline decoration-[#C5A059] hover:text-[#C5A059]"
         >
           Privacy Policy
         </Link>
@@ -107,10 +107,10 @@ export function ConsentBanner() {
       </p>
 
       {showPrefs && (
-        <div className="mt-4 space-y-2.5 rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] p-3.5 text-xs">
+        <div className="mt-4 space-y-2.5 rounded-xl border border-[#E6DEC8] bg-[#FAF8F3] p-3.5 text-xs">
           <label className="flex items-center justify-between gap-3 cursor-pointer">
             <span>
-              <strong className="block text-[#202124]">Analytics Storage</strong>
+              <strong className="block text-[#252525]">Analytics Storage</strong>
               <span className="text-[#5F6368]">Helps us improve fleet pages and navigation.</span>
             </span>
             <input
@@ -119,12 +119,12 @@ export function ConsentBanner() {
               onChange={(e) =>
                 setAnalyticsConsent(e.target.checked ? "granted" : "denied")
               }
-              className="h-4 w-4 accent-[#B69A60]"
+              className="h-4 w-4 accent-[#C5A059]"
             />
           </label>
           <label className="flex items-center justify-between gap-3 cursor-pointer">
             <span>
-              <strong className="block text-[#202124]">Advertising Measurement</strong>
+              <strong className="block text-[#252525]">Advertising Measurement</strong>
               <span className="text-[#5F6368]">Measures Google Ads campaign enquiries.</span>
             </span>
             <input
@@ -133,7 +133,7 @@ export function ConsentBanner() {
               onChange={(e) =>
                 setAdConsent(e.target.checked ? "granted" : "denied")
               }
-              className="h-4 w-4 accent-[#B69A60]"
+              className="h-4 w-4 accent-[#C5A059]"
             />
           </label>
         </div>
@@ -143,14 +143,14 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={handleAcceptAll}
-          className="flex-1 rounded-full bg-[#B69A60] px-4 py-2 text-xs font-semibold text-[#202124] hover:bg-[#CBB380] transition-colors"
+          className="flex-1 rounded-full bg-[#C5A059] px-4 py-2 text-xs font-semibold text-[#252525] hover:bg-[#9C7836] hover:text-white transition-colors"
         >
           Accept All
         </button>
         <button
           type="button"
           onClick={handleEssentialOnly}
-          className="rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-3.5 py-2 text-xs font-medium text-[#202124] hover:border-[#202124] transition-colors"
+          className="rounded-full border border-[#E6DEC8] bg-[#FAF8F3] px-3.5 py-2 text-xs font-medium text-[#252525] hover:border-[#252525] transition-colors"
         >
           Essential Only
         </button>
@@ -158,7 +158,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={handleSaveCustom}
-            className="rounded-full border border-[#B69A60] px-3.5 py-2 text-xs font-semibold text-[#B69A60] hover:bg-[#B69A60]/10 transition-colors"
+            className="rounded-full border border-[#C5A059] px-3.5 py-2 text-xs font-semibold text-[#C5A059] hover:bg-[#C5A059]/10 transition-colors"
           >
             Save
           </button>
@@ -167,7 +167,7 @@ export function ConsentBanner() {
             type="button"
             onClick={() => setShowPrefs(true)}
             aria-label="Customize privacy preferences"
-            className="inline-flex items-center gap-1 rounded-full border border-[#E5E7EB] px-3 py-2 text-xs text-[#5F6368] hover:text-[#202124] transition-colors"
+            className="inline-flex items-center gap-1 rounded-full border border-[#E6DEC8] px-3 py-2 text-xs text-[#5F6368] hover:text-[#252525] transition-colors"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Prefs</span>

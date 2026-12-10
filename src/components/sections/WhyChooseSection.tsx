@@ -114,7 +114,7 @@ export function WhyChooseSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F7F8FA] text-[#202124] border-t border-[#E5E7EB]">
+    <section className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525] border-t border-[#E6DEC8]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="The Star Cab's Standard"
@@ -136,14 +136,14 @@ export function WhyChooseSection() {
                   duration: 0.5,
                   delay: Math.min(idx * 0.05, 0.35),
                 }}
-                className="rounded-2xl border border-[#E5E7EB] bg-white p-6 transition-all hover:border-[#B69A60] hover:shadow-sm"
+                className="rounded-2xl border border-[#E6DEC8] bg-white p-6 transition-all hover:border-[#C5A059] hover:shadow-sm"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] text-[#B69A60]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F3] text-[#C5A059]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   {reason.metric && (
-                    <span className="font-heading text-lg font-semibold text-[#B69A60]">
+                    <span className="font-heading text-lg font-semibold text-[#C5A059]">
                       <AnimatedCounter
                         target={reason.metric.value}
                         suffix={reason.metric.suffix}
@@ -152,7 +152,7 @@ export function WhyChooseSection() {
                   )}
                 </div>
 
-                <h3 className="font-heading text-base font-semibold text-[#202124]">
+                <h3 className="font-heading text-base font-semibold text-[#252525]">
                   {reason.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#5F6368]">

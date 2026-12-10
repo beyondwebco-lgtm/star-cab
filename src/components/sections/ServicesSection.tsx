@@ -40,7 +40,7 @@ export function ServicesSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#202124] border-t border-[#E5E7EB]">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -51,7 +51,7 @@ export function ServicesSection() {
           />
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#202124] hover:text-[#B69A60] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#252525] hover:text-[#C5A059] transition-colors shrink-0"
           >
             <span>Explore All Services</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -76,13 +76,13 @@ export function ServicesSection() {
                   delay: Math.min(index * 0.04, 0.3),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-[#F7F8FA] p-6 transition-all duration-300 hover:border-[#B69A60] hover:bg-white hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(32,33,36,0.06)]"
+                className="group flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FAF8F3] p-6 transition-all duration-300 hover:border-[#C5A059] hover:bg-white hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(32,33,36,0.06)]"
               >
                 <div>
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#202124] transition-colors duration-300 group-hover:border-[#B69A60] group-hover:bg-[#B69A60] group-hover:text-[#202124]">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#E6DEC8] bg-white text-[#252525] transition-colors duration-300 group-hover:border-[#C5A059] group-hover:bg-[#C5A059] group-hover:text-[#252525]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="font-heading text-lg font-semibold text-[#202124]">
+                  <h3 className="font-heading text-lg font-semibold text-[#252525]">
                     {service.title}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#5F6368]">
@@ -90,13 +90,13 @@ export function ServicesSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-[#E6DEC8] flex items-center justify-between">
                   <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#5F6368]">
                     {service.categoryHint}
                   </span>
                   <Link
                     href={enquiryHref}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#202124] group-hover:text-[#B69A60] transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#252525] group-hover:text-[#C5A059] transition-colors"
                   >
                     <span>Enquire</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

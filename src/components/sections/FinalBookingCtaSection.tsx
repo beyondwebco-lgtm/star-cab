@@ -10,15 +10,15 @@ export function FinalBookingCtaSection() {
   );
 
   return (
-    <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#202124] border-t border-[#E5E7EB]">
+    <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-[#E5E7EB] bg-[#F7F8FA] p-8 sm:p-12 lg:p-14 text-center shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B69A60]">
+        <div className="rounded-3xl border border-[#E6DEC8] bg-[#FAF8F3] p-8 sm:p-12 lg:p-14 text-center shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A059]">
             Ready When You Are
           </p>
-          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#202124]">
+          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#252525]">
             Reserve Your Next{" "}
-            <span className="font-serif font-normal italic text-[#B69A60]">
+            <span className="font-serif font-normal italic text-[#C5A059]">
               Journey Today.
             </span>
           </h2>
@@ -31,7 +31,7 @@ export function FinalBookingCtaSection() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/#quick-booking"
-              className="inline-flex items-center gap-2 rounded-full bg-[#B69A60] px-7 py-3.5 text-sm font-semibold text-[#202124] hover:bg-[#CBB380] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#C5A059] px-7 py-3.5 text-sm font-semibold text-[#252525] hover:bg-[#9C7836] hover:text-white transition-colors"
             >
               <span>Quick Booking Form</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -47,7 +47,7 @@ export function FinalBookingCtaSection() {
                 contact_method: "whatsapp",
                 lead_type: "whatsapp_enquiry_initiated",
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-7 py-3.5 text-sm font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E6DEC8] bg-white px-7 py-3.5 text-sm font-semibold text-[#252525] hover:border-[#C5A059] transition-colors"
             >
               <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
               <span>WhatsApp Enquiry</span>
@@ -61,9 +61,9 @@ export function FinalBookingCtaSection() {
                 contact_method: "phone",
                 lead_type: "phone_call_initiated",
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-7 py-3.5 text-sm font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E6DEC8] bg-white px-7 py-3.5 text-sm font-semibold text-[#252525] hover:border-[#C5A059] transition-colors"
             >
-              <Phone className="h-4 w-4 text-[#B69A60]" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-[#C5A059]" aria-hidden="true" />
               <span>Call {BUSINESS.primaryPhoneDisplay}</span>
             </TrackedAnchor>
           </div>

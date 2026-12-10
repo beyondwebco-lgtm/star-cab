@@ -36,7 +36,7 @@ export function FleetCatalogueSection({
   );
 
   return (
-    <section id="fleet" className="py-20 lg:py-28 bg-[#F7F8FA] text-[#202124] border-t border-[#E5E7EB]">
+    <section id="fleet" className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525] border-t border-[#E6DEC8]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -48,7 +48,7 @@ export function FleetCatalogueSection({
           {showCategoryLinks && (
             <Link
               href="/fleet"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#202124] hover:text-[#B69A60] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#252525] hover:text-[#C5A059] transition-colors shrink-0"
             >
               <span>View Full Fleet Directory</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -73,8 +73,8 @@ export function FleetCatalogueSection({
                 onClick={() => setSelectedCategory(category.id)}
                 className={`relative shrink-0 whitespace-nowrap rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
                   active
-                    ? "bg-[#B69A60] text-[#202124] font-semibold shadow-xs"
-                    : "border border-[#E5E7EB] bg-white text-[#5F6368] hover:border-[#B69A60] hover:text-[#202124]"
+                    ? "bg-[#C5A059] text-[#252525] font-semibold shadow-xs"
+                    : "border border-[#E6DEC8] bg-white text-[#5F6368] hover:border-[#C5A059] hover:text-[#252525]"
                 }`}
               >
                 {category.label}
@@ -92,14 +92,14 @@ export function FleetCatalogueSection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3 }}
-              className="mt-10 rounded-2xl border border-[#E5E7EB] bg-white p-8 sm:p-12 text-[#202124] shadow-sm"
+              className="mt-10 rounded-2xl border border-[#E6DEC8] bg-white p-8 sm:p-12 text-[#252525] shadow-sm"
             >
               <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#B69A60]/40 bg-[#B69A60]/10 px-3.5 py-1 text-xs font-semibold text-[#9B814C] mb-5">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-[#C5A059]/10 px-3.5 py-1 text-xs font-semibold text-[#9C7836] mb-5">
                   <Info className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Direct Verification Required</span>
                 </div>
-                <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-[#202124]">
+                <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-[#252525]">
                   Self-Drive Cars — Travel at Your Own Pace
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-[#5F6368]">
@@ -114,7 +114,7 @@ export function FleetCatalogueSection({
                 <div className="mt-7 flex flex-wrap gap-4">
                   <Link
                     href="/self-drive"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#B69A60] px-6 py-3 text-sm font-semibold text-[#202124] hover:bg-[#CBB380] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#C5A059] px-6 py-3 text-sm font-semibold text-[#252525] hover:bg-[#9C7836] hover:text-white transition-colors"
                   >
                     <span>Explore Self-Drive Guide</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -125,16 +125,16 @@ export function FleetCatalogueSection({
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-6 py-3 text-sm font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#E6DEC8] bg-[#FAF8F3] px-6 py-3 text-sm font-semibold text-[#252525] hover:border-[#C5A059] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                     <span>Enquire on WhatsApp</span>
                   </a>
                   <a
                     href={BUSINESS.phoneHref}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-6 py-3 text-sm font-semibold text-[#202124] hover:border-[#B69A60] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#E6DEC8] bg-[#FAF8F3] px-6 py-3 text-sm font-semibold text-[#252525] hover:border-[#C5A059] transition-colors"
                   >
-                    <Phone className="h-4 w-4 text-[#B69A60]" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#C5A059]" aria-hidden="true" />
                     <span>{BUSINESS.phoneDisplay}</span>
                   </a>
                 </div>

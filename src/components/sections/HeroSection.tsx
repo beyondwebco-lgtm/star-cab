@@ -168,12 +168,12 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative bg-[#FFFFFF] text-[#202124] pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 border-b border-[#E5E7EB] overflow-hidden"
+      className="relative bg-[#FFFFFF] text-[#252525] pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 border-b border-[#E6DEC8] overflow-hidden"
       aria-label="Featured Vehicle Showcase"
     >
       {/* Subtle Studio Accent */}
       <div
-        className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-[#B69A60]/8 blur-[120px]"
+        className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-[#C5A059]/8 blur-[120px]"
         aria-hidden="true"
       />
 
@@ -181,16 +181,16 @@ export function HeroSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-center">
           {/* Left: Brand Headline & Active Vehicle CTA */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-4 py-1.5 mb-5">
-              <span className="h-2 w-2 rounded-full bg-[#B69A60]" />
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E6DEC8] bg-[#FAF8F3] px-4 py-1.5 mb-5">
+              <span className="h-2 w-2 rounded-full bg-[#C5A059]" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5F6368]">
                 Alwal · Secunderabad · Hyderabad
               </span>
             </div>
 
-            <h1 className="font-heading text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-[#202124] leading-[1.08]">
+            <h1 className="font-heading text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-[#252525] leading-[1.08]">
               Every Journey.{" "}
-              <span className="block font-serif font-normal italic text-[#B69A60] mt-1">
+              <span className="block font-serif font-normal italic text-[#C5A059] mt-1">
                 A Class Apart.
               </span>
             </h1>
@@ -202,16 +202,16 @@ export function HeroSection() {
             </p>
 
             {/* Active Slide Details */}
-            <div className="mt-6 rounded-2xl border border-[#E5E7EB] bg-[#F7F8FA] p-5">
+            <div className="mt-6 rounded-2xl border border-[#E6DEC8] bg-[#FAF8F3] p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B69A60]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9C7836]">
                   {currentSlide.category}
                 </span>
-                <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#202124]">
+                <span className="rounded-full border border-[#E6DEC8] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#252525]">
                   {currentSlide.seating}
                 </span>
               </div>
-              <h2 className="mt-1.5 font-heading text-xl font-semibold text-[#202124]">
+              <h2 className="mt-1.5 font-heading text-xl font-semibold text-[#252525]">
                 {currentSlide.name}
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-[#5F6368]">
@@ -224,7 +224,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={handleBookThisCar}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#B69A60] px-6 py-3.5 text-sm font-semibold text-[#202124] transition-all hover:bg-[#CBB380] shadow-xs cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#C5A059] px-6 py-3.5 text-sm font-semibold text-[#252525] transition-all hover:bg-[#9C7836] hover:text-white shadow-xs cursor-pointer"
               >
                 <CalendarCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Book This Car</span>
@@ -239,9 +239,9 @@ export function HeroSection() {
                     lead_type: "phone_call_initiated",
                   })
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-6 py-3.5 text-sm font-semibold text-[#202124] transition-colors hover:border-[#B69A60] hover:text-[#B69A60]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E6DEC8] bg-white px-6 py-3.5 text-sm font-semibold text-[#252525] transition-colors hover:border-[#C5A059] hover:text-[#C5A059]"
               >
-                <Phone className="h-4 w-4 text-[#B69A60]" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#C5A059]" aria-hidden="true" />
                 <span>{BUSINESS.primaryPhoneDisplay}</span>
               </a>
             </div>
@@ -255,8 +255,8 @@ export function HeroSection() {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <div className="relative overflow-hidden rounded-3xl border border-[#E5E7EB] bg-[#F7F8FA] shadow-[0_24px_60px_rgba(32,33,36,0.08)]">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F7F8FA] to-[#EFEFEF]">
+            <div className="relative overflow-hidden rounded-3xl border border-[#E6DEC8] bg-[#FAF8F3] shadow-[0_24px_60px_rgba(32,33,36,0.08)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#FAF8F3] to-[#EFEFEF]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentSlide.id}
@@ -285,7 +285,7 @@ export function HeroSection() {
                     goToPrev();
                   }}
                   aria-label="Previous featured vehicle"
-                  className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#E5E7EB] bg-white/90 text-[#202124] shadow-md backdrop-blur-md transition-all hover:border-[#B69A60] hover:bg-white cursor-pointer"
+                  className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#C5A059]/50 bg-white/95 text-[#9C7836] shadow-md backdrop-blur-md transition-all hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-white cursor-pointer"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -297,14 +297,14 @@ export function HeroSection() {
                     goToNext();
                   }}
                   aria-label="Next featured vehicle"
-                  className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#E5E7EB] bg-white/90 text-[#202124] shadow-md backdrop-blur-md transition-all hover:border-[#B69A60] hover:bg-white cursor-pointer"
+                  className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#C5A059]/50 bg-white/95 text-[#9C7836] shadow-md backdrop-blur-md transition-all hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-white cursor-pointer"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Bottom Pagination Bar */}
-              <div className="flex items-center justify-between gap-4 border-t border-[#E5E7EB] bg-white px-5 py-3.5">
+              <div className="flex items-center justify-between gap-4 border-t border-[#E6DEC8] bg-white px-5 py-3.5">
                 <div className="flex items-center gap-2" role="tablist" aria-label="Select featured vehicle">
                   {HERO_SLIDES.map((slide, idx) => {
                     const active = idx === activeSlide;
@@ -321,7 +321,7 @@ export function HeroSection() {
                         }}
                         className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                           active
-                            ? "w-7 bg-[#B69A60]"
+                            ? "w-7 bg-[#C5A059]"
                             : "w-2 bg-[#D1D5DB] hover:bg-[#9AA0A6]"
                         }`}
                       />
@@ -338,12 +338,12 @@ export function HeroSection() {
         </div>
 
         {/* Trust Indicators */}
-        <div className="mt-10 pt-8 border-t border-[#E5E7EB] grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-10 pt-8 border-t border-[#E6DEC8] grid grid-cols-2 gap-4 sm:grid-cols-4">
           {TRUST_INDICATORS.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.label} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#202124]">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] text-[#B69A60]">
+              <div key={item.label} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#252525]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E6DEC8] bg-[#FAF8F3] text-[#C5A059]">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>{item.label}</span>

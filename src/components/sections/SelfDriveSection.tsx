@@ -44,13 +44,13 @@ export function SelfDriveSection() {
   );
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F7F8FA] text-[#202124] border-t border-[#E5E7EB] overflow-hidden">
+    <section className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525] border-t border-[#E6DEC8] overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
           {/* Image & Verification Callout */}
           <div className="lg:col-span-5">
             <Reveal>
-              <div className="relative overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
+              <div className="relative overflow-hidden rounded-2xl border border-[#E6DEC8] bg-white shadow-sm">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
                     src="/images/self-drive.webp"
@@ -61,13 +61,13 @@ export function SelfDriveSection() {
                   />
                 </div>
                 <div className="p-6 sm:p-7">
-                  <div className="flex items-start gap-3 rounded-xl border border-[#B69A60]/40 bg-[#B69A60]/10 p-4">
+                  <div className="flex items-start gap-3 rounded-xl border border-[#C5A059]/40 bg-[#C5A059]/10 p-4">
                     <ShieldAlert
-                      className="h-5 w-5 text-[#9B814C] shrink-0 mt-0.5"
+                      className="h-5 w-5 text-[#9C7836] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <p className="text-xs leading-relaxed text-[#5F6368]">
-                      <strong className="font-semibold text-[#202124]">
+                      <strong className="font-semibold text-[#252525]">
                         Important Rental Notice:
                       </strong>{" "}
                       Not every vehicle in the Star Cab&apos;s fleet is offered for
@@ -95,13 +95,13 @@ export function SelfDriveSection() {
                 <Reveal
                   key={item.step}
                   delay={idx * 0.06}
-                  className="flex items-start gap-4 rounded-xl border border-[#E5E7EB] bg-white p-4 transition-colors hover:border-[#B69A60]"
+                  className="flex items-start gap-4 rounded-xl border border-[#E6DEC8] bg-white p-4 transition-colors hover:border-[#C5A059]"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B69A60]/40 bg-[#B69A60]/10 font-heading text-xs font-semibold text-[#9B814C]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#C5A059]/40 bg-[#C5A059]/10 font-heading text-xs font-semibold text-[#9C7836]">
                     {item.step}
                   </span>
                   <div>
-                    <h3 className="font-heading text-sm sm:text-base font-semibold text-[#202124]">
+                    <h3 className="font-heading text-sm sm:text-base font-semibold text-[#252525]">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-xs sm:text-sm text-[#5F6368]">
@@ -118,7 +118,7 @@ export function SelfDriveSection() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#B69A60] px-7 py-3.5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#CBB380]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#C5A059] px-7 py-3.5 text-sm font-semibold text-[#252525] transition-colors hover:bg-[#9C7836] hover:text-white"
                 >
                   <KeyRound className="h-4 w-4" aria-hidden="true" />
                   <span>Enquire for Self-Drive Cars</span>
@@ -127,7 +127,7 @@ export function SelfDriveSection() {
 
               <Link
                 href="/self-drive"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#202124] hover:text-[#B69A60] transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#252525] hover:text-[#C5A059] transition-colors"
               >
                 <span>Self-Drive Details &amp; Guidelines</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

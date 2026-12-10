@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-midnight: #202124;
-  --color-gold: #B69A60;
-  --color-gold-light: #CBB380;
-  --color-gold-dark: #9B814C;
+  --color-midnight: #252525;
+  --color-gold: #C5A059;
+  --color-gold-light: #E6DEC8;
+  --color-gold-dark: #9C7836;
   --color-pearl: #FFFFFF;
-  --color-graphite: #F7F8FA;
+  --color-graphite: #FAF8F3;
   --color-slate-grey: #5F6368;
-  --color-hairline: #E5E7EB;
-  --color-dark-hairline: #E5E7EB;
+  --color-hairline: #E6DEC8;
+  --color-dark-hairline: #E6DEC8;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -21,7 +21,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     background-color: #FFFFFF;
-    color: #202124;
+    color: #252525;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -44,7 +44,7 @@
   body {
     font-family: var(--font-sans);
     background-color: #FFFFFF;
-    color: #202124;
+    color: #252525;
     overflow-x: clip;
   }
 
@@ -54,7 +54,7 @@
   }
 
   ::selection {
-    background-color: #B69A60;
+    background-color: #C5A059;
     color: #FFFFFF;
   }
 }
@@ -65,7 +65,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F7F8FA;
+  background: #FAF8F3;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -74,7 +74,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B69A60;
+  background: #C5A059;
 }
 
 /* Glassmorphism helper */
