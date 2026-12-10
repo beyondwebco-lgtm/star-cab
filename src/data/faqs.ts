@@ -9,7 +9,7 @@ export const FAQS: FaqItem[] = [
     id: "how-to-book",
     question: "How can I book a vehicle?",
     answer:
-      "You can submit your trip details through our Booking Enquiry Form to generate a structured WhatsApp message directly to Star Cab's, or call us directly at +91 70139 62181. All bookings are subject to vehicle availability and direct confirmation by Star Cab's.",
+      "You can submit your trip details through our Booking Enquiry Form to generate a structured WhatsApp message directly to Star Cab's, or call us directly at +91 98665 96584. All bookings are subject to vehicle availability and direct confirmation by Star Cab's.",
   },
   {
     id: "self-drive",
