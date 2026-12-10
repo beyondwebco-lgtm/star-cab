@@ -81,7 +81,7 @@ export function Navbar() {
           >
             <div className="relative h-11 w-[74px] sm:h-12 sm:w-[82px] overflow-hidden rounded-xl border border-[#C9A86A]/45 bg-black shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
               <Image
-                src="/images/logo.jpg"
+                src="/images/logo.webp"
                 alt="Star Cab's — Anywhere... Anytime..."
                 fill
                 priority

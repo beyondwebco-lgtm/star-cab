@@ -23,7 +23,7 @@ export function WeddingEventSection() {
       {/* Full-bleed Background Image */}
       <div className="absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/wedding-luxury.jpg"
+          src="/images/wedding-luxury.webp"
           alt="Luxury wedding car exterior outside a grand venue at twilight"
           fill
           sizes="100vw"

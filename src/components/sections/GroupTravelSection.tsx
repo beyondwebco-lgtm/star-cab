@@ -83,7 +83,7 @@ export function GroupTravelSection() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E5E7EB]">
                   <Image
-                    src="/images/fleet-tempo.jpg"
+                    src="/images/fleet-tempo.webp"
                     alt="Representative Tempo Traveller for 12+1 and 16+1 group trips"
                     fill
                     sizes="(max-width: 1024px) 50vw, 22vw"
@@ -92,7 +92,7 @@ export function GroupTravelSection() {
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E5E7EB]">
                   <Image
-                    src="/images/fleet-luxury-bus.jpg"
+                    src="/images/fleet-luxury-bus.webp"
                     alt="Representative 40 and 50 seater luxury touring coach"
                     fill
                     sizes="(max-width: 1024px) 50vw, 22vw"

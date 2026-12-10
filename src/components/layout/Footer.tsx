@@ -23,7 +23,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3.5 mb-5">
               <div className="relative h-14 w-[92px] overflow-hidden rounded-xl border border-[#C9A86A]/45 bg-black shadow-sm">
                 <Image
-                  src="/images/logo.jpg"
+                  src="/images/logo.webp"
                   alt="Star Cab's — Anywhere... Anytime..."
                   fill
                   sizes="112px"

@@ -19,17 +19,17 @@ interface HeroSlide {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    src: "/images/hero-1.jpg",
+    src: "/images/hero-1.webp",
     alt: "Star Cab's flagship executive luxury sedan parked at twilight arrival in Hyderabad",
     caption: "Flagship Chauffeur Sedans",
   },
   {
-    src: "/images/luxury-bmw.jpg",
+    src: "/images/luxury-bmw.webp",
     alt: "Premium luxury car collection available for weddings and corporate travel in Hyderabad",
     caption: "BMW, Audi, Mercedes-Benz & Jaguar",
   },
   {
-    src: "/images/fleet-luxury-bus.jpg",
+    src: "/images/fleet-luxury-bus.webp",
     alt: "Group travel Tempo Traveller and luxury coach fleet in Secunderabad and Hyderabad",
     caption: "5-Seater Cars to 50-Seater Luxury Buses",
   },

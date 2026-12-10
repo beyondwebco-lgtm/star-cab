@@ -53,7 +53,7 @@ export function SelfDriveSection() {
               <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D10]">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
-                    src="/images/self-drive.jpg"
+                    src="/images/self-drive.webp"
                     alt="Representative image of a self-drive rental car ready for departure in Alwal, Hyderabad"
                     fill
                     sizes="(max-width: 1024px) 100vw, 45vw"

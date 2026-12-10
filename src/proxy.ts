@@ -30,9 +30,9 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Match all request paths except static files and image optimization routes
-     * so assets/robots/sitemap resolve cleanly without unnecessary overhead.
+     * Exclude static files, images, fonts, and metadata routes so they are
+     * served directly from Vercel Edge CDN without invoking Proxy/Middleware.
      */
-    "/((?!_next/static|_next/image|favicon.ico).*)",
+    "/((?!_next/static|_next/image|images/|favicon\\.ico|robots\\.txt|sitemap\\.xml|.*\\.(?:webp|jpg|jpeg|png|svg|ico|woff2)).*)",
   ],
 };

@@ -17,7 +17,7 @@ export interface GalleryItem {
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-hero-1",
-    src: "/images/hero-1.jpg",
+    src: "/images/hero-1.webp",
     alt: "Representative luxury executive sedan exterior at twilight arrival",
     title: "Flagship Executive Arrival",
     category: "Luxury Exteriors",
@@ -25,7 +25,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-luxury-int",
-    src: "/images/interior-luxury.jpg",
+    src: "/images/interior-luxury.webp",
     alt: "Representative stitched leather rear cabin interior of a luxury chauffeur vehicle",
     title: "Bespoke Rear Executive Cabin",
     category: "Luxury Interiors",
@@ -33,7 +33,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-bentley",
-    src: "/images/luxury-bentley.jpg",
+    src: "/images/luxury-bentley.webp",
     alt: "Representative black Bentley ultra-luxury grand tourer exterior",
     title: "Grand Heritage Arrival — Bentley",
     category: "Luxury Exteriors",
@@ -41,7 +41,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-fortuner",
-    src: "/images/fleet-fortuner.jpg",
+    src: "/images/fleet-fortuner.webp",
     alt: "Representative white Toyota Fortuner SUV exterior",
     title: "Toyota Fortuner — Executive SUV",
     category: "SUVs & Sedans",
@@ -49,7 +49,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-bmw",
-    src: "/images/luxury-bmw.jpg",
+    src: "/images/luxury-bmw.webp",
     alt: "Representative black BMW executive luxury sedan in studio lighting",
     title: "BMW — Executive Presence",
     category: "Luxury Exteriors",
@@ -57,7 +57,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-mercedes",
-    src: "/images/luxury-mercedes.jpg",
+    src: "/images/luxury-mercedes.webp",
     alt: "Representative obsidian black Mercedes-Benz luxury sedan exterior",
     title: "Mercedes-Benz — Chauffeur Standard",
     category: "Luxury Exteriors",
@@ -65,7 +65,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-wedding",
-    src: "/images/wedding-luxury.jpg",
+    src: "/images/wedding-luxury.webp",
     alt: "Representative wedding luxury car outside heritage venue at twilight",
     title: "Wedding & Milestone Transport",
     category: "Luxury Exteriors",
@@ -73,7 +73,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-crysta",
-    src: "/images/fleet-innova-crysta.jpg",
+    src: "/images/fleet-innova-crysta.webp",
     alt: "Representative Toyota Innova Crysta MPV exterior",
     title: "Toyota Innova Crysta — Highway MPV",
     category: "SUVs & Sedans",
@@ -81,7 +81,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-tempo",
-    src: "/images/fleet-tempo.jpg",
+    src: "/images/fleet-tempo.webp",
     alt: "Representative Tempo Traveller exterior for 12+1 and 16+1 group tours",
     title: "Tempo Traveller — Group Mobility",
     category: "Group & Coaches",
@@ -89,7 +89,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-bus-ext",
-    src: "/images/fleet-luxury-bus.jpg",
+    src: "/images/fleet-luxury-bus.webp",
     alt: "Representative 40-to-50-seater luxury touring bus exterior",
     title: "40 & 50-Seater Luxury Coach",
     category: "Group & Coaches",
@@ -97,7 +97,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-dzire",
-    src: "/images/fleet-dzire.jpg",
+    src: "/images/fleet-dzire.webp",
     alt: "Representative pearl white Maruti Suzuki Swift Dzire sedan",
     title: "Maruti Suzuki Swift Dzire",
     category: "SUVs & Sedans",
@@ -105,7 +105,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-self-drive",
-    src: "/images/self-drive.jpg",
+    src: "/images/self-drive.webp",
     alt: "Representative self-drive rental car on a scenic morning road",
     title: "Self-Drive — Your Journey, Your Rules",
     category: "SUVs & Sedans",

@@ -89,7 +89,7 @@ export const VEHICLES: Vehicle[] = [
     name: "Maruti Suzuki Swift Dzire",
     categoryId: "sedans",
     categoryLabel: "Sedan",
-    image: "/images/fleet-dzire.jpg",
+    image: "/images/fleet-dzire.webp",
     imageAlt:
       "Representative image of a Maruti Suzuki Swift Dzire sedan for rental in Alwal, Hyderabad",
     summary:
@@ -117,7 +117,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "suvs",
     categoryLabel: "SUV",
     seatingCapacity: "SUV",
-    image: "/images/fleet-fortuner.jpg",
+    image: "/images/fleet-fortuner.webp",
     imageAlt:
       "Representative image of a white Toyota Fortuner SUV for corporate and wedding travel in Hyderabad",
     imageFit: "contain",
@@ -132,7 +132,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "suvs",
     categoryLabel: "SUVs & MPVs",
     seatingCapacity: "7+1",
-    image: "/images/fleet-innova.jpg",
+    image: "/images/fleet-innova.webp",
     imageAlt:
       "Representative image of a white Toyota Innova 7+1 seater MPV for family and outstation travel",
     imagePositionClass: "object-[center_78%]",
@@ -146,7 +146,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "suvs",
     categoryLabel: "SUVs & MPVs",
     seatingCapacity: "6+1",
-    image: "/images/fleet-innova-crysta.jpg",
+    image: "/images/fleet-innova-crysta.webp",
     imageAlt:
       "Representative image of a Toyota Innova Crysta 6+1 captain-seat MPV in Hyderabad",
     summary:
@@ -159,7 +159,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "suvs",
     categoryLabel: "SUVs & MPVs",
     seatingCapacity: "7+1",
-    image: "/images/fleet-innova-crysta.jpg",
+    image: "/images/fleet-innova-crysta.webp",
     imageAlt:
       "Representative image of a Toyota Innova Crysta 7+1 seater MPV for Hyderabad rentals",
     summary:
@@ -173,7 +173,7 @@ export const VEHICLES: Vehicle[] = [
     name: "BMW",
     categoryId: "luxury",
     categoryLabel: "Luxury Car",
-    image: "/images/luxury-bmw.jpg",
+    image: "/images/luxury-bmw.webp",
     imageAlt:
       "Representative image of a BMW luxury car available for weddings and executive travel in Hyderabad",
     summary:
@@ -186,7 +186,7 @@ export const VEHICLES: Vehicle[] = [
     name: "Audi",
     categoryId: "luxury",
     categoryLabel: "Luxury Car",
-    image: "/images/luxury-audi.jpg",
+    image: "/images/luxury-audi.webp",
     imageAlt:
       "Representative image of an Audi luxury car for rent in Hyderabad through Star Cab's",
     summary:
@@ -199,7 +199,7 @@ export const VEHICLES: Vehicle[] = [
     name: "Jaguar XF",
     categoryId: "luxury",
     categoryLabel: "Luxury Car",
-    image: "/images/luxury-jaguar-xf.jpg",
+    image: "/images/luxury-jaguar-xf.webp",
     imageAlt:
       "Representative image of a Jaguar XF luxury sports saloon for Hyderabad rentals",
     summary:
@@ -212,7 +212,7 @@ export const VEHICLES: Vehicle[] = [
     name: "Jaguar XJL",
     categoryId: "luxury",
     categoryLabel: "Luxury Car",
-    image: "/images/luxury-jaguar-xjl.jpg",
+    image: "/images/luxury-jaguar-xjl.webp",
     imageAlt:
       "Representative image of an obsidian black Jaguar XJL long-wheelbase saloon for weddings and VIPs",
     summary:
@@ -225,7 +225,7 @@ export const VEHICLES: Vehicle[] = [
     name: "Mercedes-Benz",
     categoryId: "luxury",
     categoryLabel: "Luxury Car",
-    image: "/images/luxury-mercedes.jpg",
+    image: "/images/luxury-mercedes.webp",
     imageAlt:
       "Representative image of a Mercedes-Benz luxury chauffeur car in Hyderabad",
     summary:
@@ -238,7 +238,7 @@ export const VEHICLES: Vehicle[] = [
     name: "Bentley",
     categoryId: "luxury",
     categoryLabel: "Luxury Car",
-    image: "/images/luxury-bentley.jpg",
+    image: "/images/luxury-bentley.webp",
     imageAlt:
       "Representative image of a black Bentley ultra-luxury grand tourer for wedding and VIP bookings in Hyderabad",
     summary:
@@ -254,7 +254,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "tempo",
     categoryLabel: "Tempo Traveller",
     seatingCapacity: "12+1",
-    image: "/images/fleet-tempo.jpg",
+    image: "/images/fleet-tempo.webp",
     imageAlt:
       "Representative image of a 12+1 seater Tempo Traveller for group tours in Secunderabad and Hyderabad",
     imagePositionClass: "object-[center_58%]",
@@ -268,7 +268,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "tempo",
     categoryLabel: "Tempo Traveller",
     seatingCapacity: "16+1",
-    image: "/images/fleet-tempo.jpg",
+    image: "/images/fleet-tempo.webp",
     imageAlt:
       "Representative image of a 16+1 seater Tempo Traveller available in Hyderabad",
     imagePositionClass: "object-[center_58%]",
@@ -284,7 +284,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "buses",
     categoryLabel: "Luxury Bus",
     seatingCapacity: "21+1",
-    image: "/images/fleet-sml-bus.jpg",
+    image: "/images/fleet-sml-bus.webp",
     imageAlt:
       "Representative image of a 21+1 seater SML Ultra Luxury Bus for group travel in Hyderabad",
     imageFit: "contain",
@@ -299,7 +299,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "buses",
     categoryLabel: "Luxury Bus",
     seatingCapacity: "27+1",
-    image: "/images/fleet-sml-bus.jpg",
+    image: "/images/fleet-sml-bus.webp",
     imageAlt:
       "Representative image of a 27+1 seater SML Ultra Luxury Bus in Secunderabad",
     imageFit: "contain",
@@ -314,7 +314,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "buses",
     categoryLabel: "Luxury Bus",
     seatingCapacity: "40 Seater",
-    image: "/images/fleet-luxury-bus.jpg",
+    image: "/images/fleet-luxury-bus.webp",
     imageAlt:
       "Representative image of a 40-seater Luxury Bus for group travel from Hyderabad",
     summary:
@@ -327,7 +327,7 @@ export const VEHICLES: Vehicle[] = [
     categoryId: "buses",
     categoryLabel: "Luxury Bus",
     seatingCapacity: "50 Seater",
-    image: "/images/fleet-luxury-bus.jpg",
+    image: "/images/fleet-luxury-bus.webp",
     imageAlt:
       "Representative image of a 50-seater Luxury Bus rental in Hyderabad by Star Cab's",
     summary:

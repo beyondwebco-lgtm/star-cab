@@ -108,7 +108,7 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
                 {/* Founder Portrait Frame */}
                 <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-xl border border-[#C9A86A]/35 bg-[#171A20]">
                   <Image
-                    src="/images/founder.jpg"
+                    src="/images/founder.webp"
                     alt={`${BUSINESS.founder}, Founder of ${BUSINESS.name}`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 420px"
