@@ -145,9 +145,17 @@ export function HeroSection() {
   };
 
   const handleBookThisCar = () => {
-    trackEvent("select_vehicle", {
+    trackEvent("vehicle_select", {
+      vehicle_category: currentSlide.category,
       vehicle_type: currentSlide.category,
       vehicle_name: currentSlide.name,
+      trip_type: currentSlide.travelTypeHint,
+      button_location: "hero_carousel",
+    });
+    trackEvent("book_now_click", {
+      vehicle_category: currentSlide.category,
+      vehicle_name: currentSlide.name,
+      trip_type: currentSlide.travelTypeHint,
       button_location: "hero_carousel",
     });
 
@@ -233,7 +241,7 @@ export function HeroSection() {
               <a
                 href={BUSINESS.primaryPhoneHref}
                 onClick={() =>
-                  trackEvent("click_call", {
+                  trackEvent("phone_click", {
                     button_location: "hero_cta",
                     contact_method: "phone",
                     lead_type: "phone_call_initiated",

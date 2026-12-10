@@ -67,7 +67,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
           <div className="flex flex-wrap items-center gap-3">
             <TrackedAnchor
               href={BUSINESS.primaryPhoneHref}
-              eventName="click_call"
+              eventName="phone_click"
               eventParams={{
                 button_location: `landing_${config.slug}_topbar`,
                 contact_method: "phone",
@@ -84,7 +84,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              eventName="click_whatsapp"
+              eventName="whatsapp_click"
               eventParams={{
                 button_location: `landing_${config.slug}_topbar`,
                 contact_method: "whatsapp",
@@ -231,7 +231,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
               enquiry directly to {BUSINESS.name}, or call{" "}
               <TrackedAnchor
                 href={BUSINESS.primaryPhoneHref}
-                eventName="click_call"
+                eventName="phone_click"
                 eventParams={{
                   button_location: `landing_${config.slug}_form_intro`,
                   contact_method: "phone",

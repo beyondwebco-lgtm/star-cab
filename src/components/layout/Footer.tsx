@@ -183,7 +183,7 @@ export function Footer() {
                 <div className="space-y-1">
                   <TrackedAnchor
                     href={BUSINESS.primaryPhoneHref}
-                    eventName="click_call"
+                    eventName="phone_click"
                     eventParams={{
                       button_location: "footer_primary",
                       contact_method: "phone",
@@ -195,7 +195,7 @@ export function Footer() {
                   </TrackedAnchor>
                   <TrackedAnchor
                     href={BUSINESS.secondaryPhoneHref}
-                    eventName="click_call"
+                    eventName="phone_click"
                     eventParams={{
                       button_location: "footer_secondary",
                       contact_method: "phone",
@@ -217,7 +217,7 @@ export function Footer() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  eventName="click_whatsapp"
+                  eventName="whatsapp_click"
                   eventParams={{
                     button_location: "footer_link",
                     contact_method: "whatsapp",
@@ -234,7 +234,7 @@ export function Footer() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  eventName="click_whatsapp"
+                  eventName="whatsapp_click"
                   eventParams={{
                     button_location: "footer_button",
                     contact_method: "whatsapp",

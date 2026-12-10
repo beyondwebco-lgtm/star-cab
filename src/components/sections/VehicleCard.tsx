@@ -96,12 +96,19 @@ export function VehicleCard({
             href={enquiryHref}
             onClick={() => {
               trackEvent("view_vehicle", {
+                vehicle_category: vehicle.categoryLabel,
                 vehicle_type: vehicle.categoryLabel,
                 vehicle_name: vehicle.name,
                 button_location: "vehicle_card",
               });
-              trackEvent("select_vehicle", {
+              trackEvent("vehicle_select", {
+                vehicle_category: vehicle.categoryLabel,
                 vehicle_type: vehicle.categoryLabel,
+                vehicle_name: vehicle.name,
+                button_location: "vehicle_card",
+              });
+              trackEvent("book_now_click", {
+                vehicle_category: vehicle.categoryLabel,
                 vehicle_name: vehicle.name,
                 button_location: "vehicle_card",
               });
@@ -117,12 +124,14 @@ export function VehicleCard({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
-              trackEvent("select_vehicle", {
+              trackEvent("vehicle_select", {
+                vehicle_category: vehicle.categoryLabel,
                 vehicle_type: vehicle.categoryLabel,
                 vehicle_name: vehicle.name,
                 button_location: "vehicle_card_whatsapp",
               });
-              trackEvent("click_whatsapp", {
+              trackEvent("whatsapp_click", {
+                vehicle_category: vehicle.categoryLabel,
                 vehicle_type: vehicle.categoryLabel,
                 vehicle_name: vehicle.name,
                 button_location: "vehicle_card",

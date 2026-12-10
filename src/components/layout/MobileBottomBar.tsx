@@ -21,7 +21,7 @@ export function MobileBottomBar() {
         <a
           href={BUSINESS.phoneHref}
           onClick={() =>
-            trackEvent("click_call", {
+            trackEvent("phone_click", {
               button_location: "mobile_bottom_bar",
               contact_method: "phone",
               lead_type: "phone_call_initiated",
@@ -39,7 +39,7 @@ export function MobileBottomBar() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() =>
-            trackEvent("click_whatsapp", {
+            trackEvent("whatsapp_click", {
               button_location: "mobile_bottom_bar",
               contact_method: "whatsapp",
               lead_type: "whatsapp_enquiry_initiated",
@@ -54,6 +54,11 @@ export function MobileBottomBar() {
 
         <Link
           href="/#quick-booking"
+          onClick={() =>
+            trackEvent("book_now_click", {
+              button_location: "mobile_bottom_bar",
+            })
+          }
           className="flex min-h-[56px] flex-col items-center justify-center gap-1 bg-[#C5A059] py-2 text-xs font-semibold text-[#252525] transition-colors active:bg-[#9C7836]"
           aria-label="Book Now"
         >

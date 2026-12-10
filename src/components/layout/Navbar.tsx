@@ -128,7 +128,7 @@ export function Navbar() {
             <a
               href={BUSINESS.phoneHref}
               onClick={() =>
-                trackEvent("click_call", {
+                trackEvent("phone_click", {
                   button_location: "navbar_desktop",
                   contact_method: "phone",
                   lead_type: "phone_call_initiated",
@@ -145,6 +145,11 @@ export function Navbar() {
             <MagneticButton>
               <Link
                 href="/#quick-booking"
+                onClick={() =>
+                  trackEvent("book_now_click", {
+                    button_location: "navbar_desktop",
+                  })
+                }
                 className="inline-flex items-center justify-center rounded-full bg-[#C5A059] px-5 xl:px-6 py-2.5 text-[13px] xl:text-sm font-semibold text-[#252525] transition-all duration-300 hover:bg-[#9C7836] hover:text-white shadow-xs whitespace-nowrap"
               >
                 Book Now
@@ -157,7 +162,7 @@ export function Navbar() {
             <a
               href={BUSINESS.phoneHref}
               onClick={() =>
-                trackEvent("click_call", {
+                trackEvent("phone_click", {
                   button_location: "navbar_mobile",
                   contact_method: "phone",
                   lead_type: "phone_call_initiated",
@@ -252,7 +257,12 @@ export function Navbar() {
                 </Link>
                 <Link
                   href="/#quick-booking"
-                  onClick={() => setOpenForPath(null)}
+                  onClick={() => {
+                    trackEvent("book_now_click", {
+                      button_location: "navbar_mobile",
+                    });
+                    setOpenForPath(null);
+                  }}
                   className="rounded-xl bg-[#C5A059] py-3.5 text-center text-sm font-semibold text-[#252525]"
                 >
                   Book Your Ride

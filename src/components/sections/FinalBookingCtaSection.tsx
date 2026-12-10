@@ -1,8 +1,7 @@
 import React from "react";
-import Link from "next/link";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
-import { TrackedAnchor } from "@/components/analytics/TrackedLink";
+import { TrackedAnchor, TrackedLink } from "@/components/analytics/TrackedLink";
 
 export function FinalBookingCtaSection() {
   const whatsappUrl = buildWhatsAppUrl(
@@ -29,19 +28,23 @@ export function FinalBookingCtaSection() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
+            <TrackedLink
               href="/#quick-booking"
+              eventName="book_now_click"
+              eventParams={{
+                button_location: "final_cta",
+              }}
               className="inline-flex items-center gap-2 rounded-full bg-[#C5A059] px-7 py-3.5 text-sm font-semibold text-[#252525] hover:bg-[#9C7836] hover:text-white transition-colors"
             >
               <span>Quick Booking Form</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </TrackedLink>
 
             <TrackedAnchor
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              eventName="click_whatsapp"
+              eventName="whatsapp_click"
               eventParams={{
                 button_location: "final_cta",
                 contact_method: "whatsapp",
@@ -55,7 +58,7 @@ export function FinalBookingCtaSection() {
 
             <TrackedAnchor
               href={BUSINESS.primaryPhoneHref}
-              eventName="click_call"
+              eventName="phone_click"
               eventParams={{
                 button_location: "final_cta",
                 contact_method: "phone",

@@ -3,22 +3,25 @@ import { getAnalyticsCampaignParams } from "@/lib/attribution";
 export type AnalyticsEventName =
   | "page_view"
   | "view_vehicle"
-  | "select_vehicle"
+  | "vehicle_select"
+  | "book_now_click"
   | "booking_start"
-  | "whatsapp_enquiry_initiated"
-  | "generate_lead"
-  | "click_call"
-  | "click_whatsapp"
+  | "booking_form_submit"
+  | "whatsapp_click"
+  | "phone_click"
   | "click_directions"
   | "form_error"
+  | "generate_lead"
   | "booking_confirmed";
 
 export interface AnalyticsEventParams {
   event_id?: string;
   page_path?: string;
   page_title?: string;
+  vehicle_category?: string;
   vehicle_type?: string;
   vehicle_name?: string;
+  trip_type?: string;
   service_type?: string;
   button_location?: string;
   contact_method?: "phone" | "whatsapp" | "directions" | "form";

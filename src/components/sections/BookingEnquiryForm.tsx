@@ -371,19 +371,21 @@ function BookingEnquiryFormInner({
     setGeneratedWhatsAppUrl(url);
     setLastSubmittedSignature(signature);
 
-    const enquiryEventId = generateEventId("wa_enq");
+    const enquiryEventId = generateEventId("bfs");
     trackEvent(
-      "whatsapp_enquiry_initiated",
+      "booking_form_submit",
       {
         event_id: enquiryEventId,
         button_location: formLocation,
         contact_method: "whatsapp",
         lead_type: "whatsapp_enquiry_initiated",
+        vehicle_category: sanitizedPayload.vehicleCategory,
         vehicle_type: sanitizedPayload.vehicleCategory,
         vehicle_name: sanitizedPayload.preferredVehicle,
+        trip_type: sanitizedPayload.travelType,
         service_type: sanitizedPayload.travelType,
       },
-      { dedupeKey: `whatsapp_enquiry_initiated:${signature}`, dedupeWindowMs: 60000 }
+      { dedupeKey: `booking_form_submit:${signature}`, dedupeWindowMs: 60000 }
     );
 
     window.open(url, "_blank", "noopener,noreferrer");
@@ -889,12 +891,14 @@ function BookingEnquiryFormInner({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() =>
-              trackEvent("click_whatsapp", {
+              trackEvent("whatsapp_click", {
                 button_location: `${formLocation}_fallback`,
                 contact_method: "whatsapp",
                 lead_type: "whatsapp_enquiry_initiated",
+                vehicle_category: values.vehicleCategory || undefined,
                 vehicle_type: values.vehicleCategory || undefined,
                 vehicle_name: values.preferredVehicle || undefined,
+                trip_type: values.travelType || undefined,
                 service_type: values.travelType || undefined,
               })
             }
@@ -923,7 +927,7 @@ function BookingEnquiryFormInner({
         <a
           href={BUSINESS.phoneHref}
           onClick={() =>
-            trackEvent("click_call", {
+            trackEvent("phone_click", {
               button_location: formLocation,
               contact_method: "phone",
               lead_type: "phone_call_initiated",

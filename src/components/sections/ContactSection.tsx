@@ -77,7 +77,7 @@ export function ContactSection() {
                     <div className="space-y-1">
                       <TrackedAnchor
                         href={BUSINESS.primaryPhoneHref}
-                        eventName="click_call"
+                        eventName="phone_click"
                         eventParams={{
                           button_location: "contact_card_primary",
                           contact_method: "phone",
@@ -104,7 +104,7 @@ export function ContactSection() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      eventName="click_whatsapp"
+                      eventName="whatsapp_click"
                       eventParams={{
                         button_location: "contact_card_link",
                         contact_method: "whatsapp",
@@ -122,7 +122,7 @@ export function ContactSection() {
               <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <TrackedAnchor
                   href={BUSINESS.primaryPhoneHref}
-                  eventName="click_call"
+                  eventName="phone_click"
                   eventParams={{
                     button_location: "contact_card_button",
                     contact_method: "phone",
@@ -138,7 +138,7 @@ export function ContactSection() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  eventName="click_whatsapp"
+                  eventName="whatsapp_click"
                   eventParams={{
                     button_location: "contact_card_button",
                     contact_method: "whatsapp",
