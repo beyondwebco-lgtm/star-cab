@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
+import { FloatingContactButtons } from "@/components/layout/FloatingContactButtons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getLocalBusinessJsonLd, getServicesJsonLd } from "@/lib/seo";
 import { BUSINESS } from "@/data/business";
@@ -125,6 +126,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <MobileBottomBar />
+        <FloatingContactButtons />
         <ConsentBanner />
       </body>
     </html>
