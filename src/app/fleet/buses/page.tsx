@@ -21,7 +21,7 @@ export default function BusesPage() {
         description="From 21+1 and 27+1 SML Ultra Luxury Buses to full-size 40-seater and 50-seater luxury coaches built for weddings, corporate travel, and group tours across Telangana."
         breadcrumbLabel="Luxury Buses"
         path="/fleet/buses"
-        footnote="* Vehicle photographs are representative. Contact Star Cab's at +91 70139 62181 for coach configuration, pricing, and date availability."
+        footnote="* Vehicle photographs are representative. Contact Star Cab's at +91 98665 96584 for coach configuration, pricing, and date availability."
       />
       <GroupTravelSection />
     </>

@@ -104,9 +104,8 @@ export default function TermsPage() {
               phone or WhatsApp rather than automated online checkout, any
               cancellation, rescheduling, or itinerary modification must be
               communicated directly to our dispatch team at{" "}
-              {BUSINESS.primaryPhoneDisplay} or {BUSINESS.secondaryPhoneDisplay}{" "}
-              as early as possible. Applicable cancellation or waiting terms are
-              confirmed at the time of booking.
+              {BUSINESS.primaryPhoneDisplay} as early as possible. Applicable
+              cancellation or waiting terms are confirmed at the time of booking.
             </p>
           </div>
 
@@ -122,13 +121,6 @@ export default function TermsPage() {
                 className="font-semibold text-[#0B0D10] underline decoration-[#C9A86A]"
               >
                 {BUSINESS.primaryPhoneDisplay}
-              </a>{" "}
-              /{" "}
-              <a
-                href={BUSINESS.secondaryPhoneHref}
-                className="font-semibold text-[#0B0D10] underline decoration-[#C9A86A]"
-              >
-                {BUSINESS.secondaryPhoneDisplay}
               </a>
             </p>
           </div>

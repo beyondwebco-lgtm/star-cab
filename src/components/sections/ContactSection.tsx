@@ -87,18 +87,6 @@ export function ContactSection() {
                       >
                         {BUSINESS.primaryPhoneDisplay}
                       </TrackedAnchor>
-                      <TrackedAnchor
-                        href={BUSINESS.secondaryPhoneHref}
-                        eventName="click_call"
-                        eventParams={{
-                          button_location: "contact_card_secondary",
-                          contact_method: "phone",
-                          lead_type: "phone_call_initiated",
-                        }}
-                        className="block text-sm font-medium text-[#202124] hover:text-[#B69A60]"
-                      >
-                        {BUSINESS.secondaryPhoneDisplay}
-                      </TrackedAnchor>
                     </div>
                   </div>
                 </div>

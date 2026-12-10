@@ -19,7 +19,7 @@ export default function TempoTravellersPage() {
       description="Comfortable 12+1 and 16+1 seater Tempo Travellers designed for seamless family outings, pilgrimage tours, corporate teams, and weekend escapes from Hyderabad."
       breadcrumbLabel="Tempo Travellers"
       path="/fleet/tempo-travellers"
-      footnote="* Vehicle photographs are representative. Contact Star Cab's at +91 70139 62181 for pricing, luggage space details, and availability."
+      footnote="* Vehicle photographs are representative. Contact Star Cab's at +91 98665 96584 for pricing, luggage space details, and availability."
     />
   );
 }

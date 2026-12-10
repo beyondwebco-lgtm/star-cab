@@ -84,13 +84,6 @@ export function getLocalBusinessJsonLd() {
         areaServed: "IN",
         availableLanguage: ["English", "Telugu", "Hindi"],
       },
-      {
-        "@type": "ContactPoint",
-        telephone: "+91-70139-62181",
-        contactType: "customer service",
-        areaServed: "IN",
-        availableLanguage: ["English", "Telugu", "Hindi"],
-      },
     ],
     address: {
       "@type": "PostalAddress",

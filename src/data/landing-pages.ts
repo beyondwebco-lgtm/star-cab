@@ -730,7 +730,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: "How do I reach Star Cab's in Secunderabad?",
         answer:
-          "Call +91 98665 96584 or +91 70139 62181, or visit our office at Plot No. 25, Banjara Village Colony, Risalabazar, Secunderabad – 500010.",
+          "Call +91 98665 96584, or visit our office at Plot No. 25, Banjara Village Colony, Risalabazar, Secunderabad – 500010.",
       },
     ],
     relatedSlugs: [

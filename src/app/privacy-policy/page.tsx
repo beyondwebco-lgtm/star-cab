@@ -112,13 +112,6 @@ export default function PrivacyPolicyPage() {
                 className="font-semibold text-[#0B0D10] underline decoration-[#C9A86A]"
               >
                 {BUSINESS.primaryPhoneDisplay}
-              </a>{" "}
-              or{" "}
-              <a
-                href={BUSINESS.secondaryPhoneHref}
-                className="font-semibold text-[#0B0D10] underline decoration-[#C9A86A]"
-              >
-                {BUSINESS.secondaryPhoneDisplay}
               </a>
               .
             </p>
