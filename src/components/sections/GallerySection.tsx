@@ -58,7 +58,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
   });
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#1E293B]">
+    <section className="py-20 lg:py-28 bg-[#08090B] text-[#C1C5CC]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Visual Showcase"
@@ -85,7 +85,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
                 className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   active
                     ? "btn-gold-shine font-semibold"
-                    : "border border-slate-200 bg-[#F1F5F9] text-[#10243A] hover:border-[#2563EB] hover:text-[#2563EB]"
+                    : "border border-[#353941] bg-[#141619] text-[#F8FAFC] hover:border-[#D4AF37] hover:text-[#D4AF37]"
                 }`}
               >
                 {category}
@@ -105,7 +105,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.25) }}
-              className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 bg-[#F1F5F9] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-[#353941] bg-[#141619] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
               aria-label={`Open ${item.title} in lightbox`}
             >
               <div
@@ -121,17 +121,17 @@ export function GallerySection({ limit }: GallerySectionProps) {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-white/95 via-white/25 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08090B]/95 via-[#08090B]/40 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
 
-                <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-[#10243A] opacity-0 transition-opacity duration-300 group-hover:opacity-100 backdrop-blur-md">
+                <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#353941] bg-[#08090B]/90 text-[#F8FAFC] opacity-0 transition-opacity duration-300 group-hover:opacity-100 backdrop-blur-md">
                   <Expand className="h-4 w-4" aria-hidden="true" />
                 </div>
 
                 <div className="absolute bottom-4 left-4 right-4">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2563EB]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4AF37]">
                     {item.category}
                   </span>
-                  <p className="mt-0.5 font-heading text-sm font-semibold text-[#10243A]">
+                  <p className="mt-0.5 font-heading text-sm font-semibold text-[#F8FAFC]">
                     {item.title}
                   </p>
                 </div>
@@ -140,7 +140,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
           ))}
         </div>
 
-        <p className="mt-8 text-xs text-[#334155]">
+        <p className="mt-8 text-xs text-[#C1C5CC]">
           * Images displayed are representative automotive photography and are
           not represented as specific company-owned license plates. Contact Star
           Cab&apos;s for actual vehicle photographs prior to confirmation.
@@ -154,7 +154,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#10243A]/90 p-3 sm:p-4 pb-20 sm:pb-4 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#F8FAFC]/90 p-3 sm:p-4 pb-20 sm:pb-4 backdrop-blur-xl"
             role="dialog"
             aria-modal="true"
             aria-label={lightboxItem.title}
@@ -164,9 +164,9 @@ export function GallerySection({ limit }: GallerySectionProps) {
               className="relative w-full max-w-5xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mb-3 flex items-center justify-between text-[#FFFFFF]">
+              <div className="mb-3 flex items-center justify-between text-[#08090B]">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
                     {lightboxItem.category}
                   </span>
                   <h3 className="font-serif text-lg font-medium">
@@ -177,13 +177,13 @@ export function GallerySection({ limit }: GallerySectionProps) {
                   type="button"
                   onClick={() => setLightboxItem(null)}
                   aria-label="Close lightbox"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A059]/60 bg-[#132B45] text-[#FFFFFF] hover:border-[#C5A059]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF37]/60 bg-[#202328] text-[#08090B] hover:border-[#D4AF37]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="relative aspect-[16/10] max-h-[65svh] sm:max-h-[75svh] w-full overflow-hidden rounded-2xl border border-[#1E3A5F] bg-[#132B45]">
+              <div className="relative aspect-[16/10] max-h-[65svh] sm:max-h-[75svh] w-full overflow-hidden rounded-2xl border border-[#353941] bg-[#202328]">
                 <Image
                   src={lightboxItem.src}
                   alt={lightboxItem.alt}

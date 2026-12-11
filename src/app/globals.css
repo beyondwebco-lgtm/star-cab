@@ -1,27 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --bg-white: #FFFFFF;
-  --bg-cool-grey: #F1F5F9;
-  --bg-navy: #10243A;
-  --bg-navy-deep: #0B1929;
-  --accent-royal: #2563EB;
-  --accent-gold: #C5A059;
-  --accent-gold-dark: #A6823B;
-  --text-light-surface: #1E293B;
-  --text-dark-surface: #FFFFFF;
+  --bg-obsidian: #08090B;
+  --bg-charcoal: #141619;
+  --bg-graphite: #202328;
+  --accent-gold: #D4AF37;
+  --accent-gold-light: #F5D780;
+  --text-primary: #F8FAFC;
+  --text-secondary: #C1C5CC;
+  --border-dark: #353941;
 }
 
 @theme inline {
-  --color-midnight: #10243A;
-  --color-gold: #C5A059;
-  --color-gold-light: #F1F5F9;
-  --color-gold-dark: #10243A;
-  --color-pearl: #FFFFFF;
-  --color-graphite: #F1F5F9;
-  --color-slate-grey: #334155;
-  --color-hairline: #CBD5E1;
-  --color-dark-hairline: #1E3A5F;
+  --color-midnight: #08090B;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F5D780;
+  --color-gold-dark: #B38E24;
+  --color-pearl: #F8FAFC;
+  --color-graphite: #202328;
+  --color-slate-grey: #C1C5CC;
+  --color-hairline: #353941;
+  --color-dark-hairline: #353941;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -32,8 +31,8 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
-    background-color: var(--bg-white);
-    color: var(--text-light-surface);
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -55,8 +54,8 @@
 
   body {
     font-family: var(--font-heading);
-    background-color: var(--bg-white);
-    color: var(--text-light-surface);
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
     overflow-x: clip;
   }
 
@@ -72,31 +71,31 @@
 
   ::selection {
     background-color: var(--accent-gold);
-    color: var(--bg-navy);
+    color: var(--bg-obsidian);
   }
 }
 
-/* Cool Grey & Navy scrollbar */
+/* Obsidian & Gold scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-cool-grey);
+  background: var(--bg-obsidian);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #94A3B8;
+  background: #353941;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--bg-navy);
+  background: var(--accent-gold);
 }
 
 /* Glassmorphism helper */
 .glass-light {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(8, 9, 11, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -105,8 +104,8 @@
 .btn-gold-shine {
   position: relative;
   overflow: hidden;
-  background-image: linear-gradient(135deg, #C5A059 0%, #D8B672 50%, #B89146 100%);
-  color: #10243A;
+  background-image: linear-gradient(135deg, #D4AF37 0%, #F5D780 50%, #B89022 100%);
+  color: #08090B;
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 

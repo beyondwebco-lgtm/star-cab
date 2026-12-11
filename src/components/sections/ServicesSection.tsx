@@ -129,7 +129,7 @@ function BusGallerySlider({ slides }: { slides: PillarSlide[] }) {
 
   return (
     <div
-      className="overflow-hidden rounded-2xl border border-slate-200 bg-[#FFFFFF] shadow-[0_18px_40px_rgba(16,36,58,0.08)]"
+      className="overflow-hidden rounded-2xl border border-[#353941] bg-[#08090B] shadow-[0_18px_40px_rgba(16,36,58,0.08)]"
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -141,7 +141,7 @@ function BusGallerySlider({ slides }: { slides: PillarSlide[] }) {
         touchStartX.current = null;
       }}
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1F5F9]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#202328]">
         <Image
           key={current.src}
           src={current.src}
@@ -152,9 +152,9 @@ function BusGallerySlider({ slides }: { slides: PillarSlide[] }) {
         />
 
         {/* Slide Counter */}
-        <div className="absolute top-3 right-3 z-10 rounded-full border border-[#C5A059]/60 bg-[#10243A] px-3 py-1 text-xs font-bold text-[#FFFFFF]">
-          <span className="text-[#C5A059]">{activeIndex + 1}</span>
-          <span className="mx-1 text-slate-400">/</span>
+        <div className="absolute top-3 right-3 z-10 rounded-full border border-[#D4AF37]/60 bg-[#F8FAFC] px-3 py-1 text-xs font-bold text-[#08090B]">
+          <span className="text-[#D4AF37]">{activeIndex + 1}</span>
+          <span className="mx-1 text-[#C1C5CC]">/</span>
           <span>{slides.length}</span>
         </div>
 
@@ -163,7 +163,7 @@ function BusGallerySlider({ slides }: { slides: PillarSlide[] }) {
           type="button"
           onClick={goPrev}
           aria-label="Previous bus option"
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF]/95 text-[#10243A] shadow-md transition-all hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer"
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#353941] bg-[#08090B]/95 text-[#F8FAFC] shadow-md transition-all hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#08090B] cursor-pointer"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -172,19 +172,19 @@ function BusGallerySlider({ slides }: { slides: PillarSlide[] }) {
           type="button"
           onClick={goNext}
           aria-label="Next bus option"
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF]/95 text-[#10243A] shadow-md transition-all hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#353941] bg-[#08090B]/95 text-[#F8FAFC] shadow-md transition-all hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#08090B] cursor-pointer"
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
       {/* Neat Bus Option Selector Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-slate-200 bg-[#FFFFFF] px-4 py-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-[#353941] bg-[#08090B] px-4 py-3">
         <div>
-          <p className="font-serif text-sm sm:text-base font-bold text-[#10243A]">
+          <p className="font-serif text-sm sm:text-base font-bold text-[#F8FAFC]">
             {current.label}
           </p>
-          <p className="text-xs font-semibold text-[#2563EB]">
+          <p className="text-xs font-semibold text-[#D4AF37]">
             {current.capacity}
           </p>
         </div>
@@ -202,8 +202,8 @@ function BusGallerySlider({ slides }: { slides: PillarSlide[] }) {
                 onClick={() => setActiveIndex(idx)}
                 className={`rounded-full px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#10243A] text-[#FFFFFF]"
-                    : "bg-[#F1F5F9] text-[#1E293B] hover:bg-[#DBEAFE] hover:text-[#10243A]"
+                    ? "bg-[#F8FAFC] text-[#08090B]"
+                    : "bg-[#202328] text-[#C1C5CC] hover:bg-[#353941] hover:text-[#F8FAFC]"
                 }`}
               >
                 {idx + 1}
@@ -220,7 +220,7 @@ export function ServicesSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#1E293B] border-b border-slate-200 overflow-x-hidden">
+    <section className="py-20 lg:py-28 bg-[#08090B] text-[#C1C5CC] border-b border-[#353941] overflow-x-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -231,7 +231,7 @@ export function ServicesSection() {
           />
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#10243A] hover:text-[#2563EB] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#F8FAFC] hover:text-[#D4AF37] transition-colors shrink-0"
           >
             <span>Explore All 12 Services</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -265,7 +265,7 @@ export function ServicesSection() {
                   {pillar.slides ? (
                     <BusGallerySlider slides={pillar.slides} />
                   ) : (
-                    <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#F1F5F9] shadow-[0_18px_40px_rgba(16,36,58,0.08)]">
+                    <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#353941] bg-[#202328] shadow-[0_18px_40px_rgba(16,36,58,0.08)]">
                       <Image
                         src={pillar.image}
                         alt={pillar.imageAlt}
@@ -279,17 +279,17 @@ export function ServicesSection() {
 
                 <div className={isReversed ? "lg:col-span-6 lg:order-1" : "lg:col-span-6"}>
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="h-[2px] w-6 bg-[#C5A059]" aria-hidden="true" />
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+                    <span className="h-[2px] w-6 bg-[#D4AF37]" aria-hidden="true" />
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
                       {pillar.eyebrow}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#10243A] leading-tight">
+                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F8FAFC] leading-tight">
                     {pillar.title}
                   </h3>
 
-                  <p className="mt-4 text-base sm:text-lg font-medium leading-relaxed text-[#1E293B]">
+                  <p className="mt-4 text-base sm:text-lg font-medium leading-relaxed text-[#C1C5CC]">
                     {pillar.description}
                   </p>
 
@@ -304,7 +304,7 @@ export function ServicesSection() {
 
                     <Link
                       href={pillar.href}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#10243A] hover:text-[#2563EB] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F8FAFC] hover:text-[#D4AF37] transition-colors"
                     >
                       <span>{pillar.ctaLabel}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -317,8 +317,8 @@ export function ServicesSection() {
         </div>
 
         {/* Minimal Editorial Directory of All 12 Services */}
-        <div className="mt-20 pt-14 border-t border-slate-200">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#2563EB] mb-6">
+        <div className="mt-20 pt-14 border-t border-[#353941]">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF37] mb-6">
             Complete Service Directory
           </p>
           <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -330,20 +330,20 @@ export function ServicesSection() {
                 <Link
                   key={service.id}
                   href={enquiryHref}
-                  className="group flex items-center justify-between border-b border-slate-200 py-3.5 text-sm transition-colors hover:border-[#2563EB]"
+                  className="group flex items-center justify-between border-b border-[#353941] py-3.5 text-sm transition-colors hover:border-[#D4AF37]"
                 >
-                  <span className="text-base font-bold text-[#10243A] group-hover:text-[#2563EB] transition-colors">
+                  <span className="text-base font-bold text-[#F8FAFC] group-hover:text-[#D4AF37] transition-colors">
                     {service.title}
                   </span>
                   <ArrowUpRight
-                    className="h-4 w-4 text-[#2563EB] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-4 w-4 text-[#D4AF37] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </Link>
               );
             })}
           </div>
-          <p className="mt-6 text-xs text-[#334155]">
+          <p className="mt-6 text-xs text-[#C1C5CC]">
             * Specific service scope, vehicle suitability, and scheduling terms
             are confirmed directly with Star Cab&apos;s prior to dispatch.
           </p>

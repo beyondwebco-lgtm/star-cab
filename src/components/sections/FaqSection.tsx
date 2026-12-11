@@ -10,7 +10,7 @@ export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F1F5F9] text-[#1E293B] border-b border-slate-200">
+    <section className="py-20 lg:py-28 bg-[#141619] text-[#C1C5CC] border-b border-[#353941]">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Frequently Asked Questions"
@@ -20,7 +20,7 @@ export function FaqSection() {
           align="center"
         />
 
-        <div className="mt-12 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-[#FFFFFF] px-6 sm:px-8 shadow-[0_18px_40px_rgba(16,36,58,0.06)]">
+        <div className="mt-12 divide-y divide-[#353941] rounded-2xl border border-[#353941] bg-[#202328] px-6 sm:px-8 shadow-[0_18px_40px_rgba(16,36,58,0.06)]">
           {FAQS.map((faq) => {
             const isOpen = openId === faq.id;
             return (
@@ -30,16 +30,16 @@ export function FaqSection() {
                   onClick={() => setOpenId(isOpen ? null : faq.id)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${faq.id}`}
-                  className="flex w-full items-center justify-between gap-4 text-left py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
+                  className="flex w-full items-center justify-between gap-4 text-left py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded"
                 >
-                  <span className="font-heading text-base sm:text-lg font-bold text-[#10243A]">
+                  <span className="font-heading text-base sm:text-lg font-bold text-[#F8FAFC]">
                     {faq.question}
                   </span>
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
                       isOpen
-                        ? "border-[#10243A] bg-[#10243A] text-[#C5A059]"
-                        : "border-slate-300 bg-[#F1F5F9] text-[#10243A]"
+                        ? "border-[#F8FAFC] bg-[#F8FAFC] text-[#D4AF37]"
+                        : "border-[#353941] bg-[#141619] text-[#F8FAFC]"
                     }`}
                   >
                     {isOpen ? (
@@ -60,7 +60,7 @@ export function FaqSection() {
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-3 pb-1 text-base leading-relaxed font-medium text-[#1E293B]">
+                      <p className="pt-3 pb-1 text-base leading-relaxed font-medium text-[#C1C5CC]">
                         {faq.answer}
                       </p>
                     </motion.div>

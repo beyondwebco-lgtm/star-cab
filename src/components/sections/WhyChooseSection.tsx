@@ -135,9 +135,9 @@ export function WhyChooseSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="relative py-20 lg:py-28 bg-[#10243A] text-[#FFFFFF] overflow-hidden">
+    <section className="relative py-20 lg:py-28 bg-[#141619] text-[#F8FAFC] overflow-hidden">
       <div
-        className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#2563EB]/25 blur-[130px]"
+        className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#D4AF37]/25 blur-[130px]"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -163,14 +163,14 @@ export function WhyChooseSection() {
                   delay: Math.min(idx * 0.08, 0.4),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="rounded-2xl border border-[#1E3A5F] bg-[#132B45] p-6 shadow-[0_16px_38px_rgba(16,36,58,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A059]"
+                className="rounded-2xl border border-[#353941] bg-[#202328] p-6 shadow-[0_16px_38px_rgba(16,36,58,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C5A059]/45 bg-[#10243A] text-[#C5A059]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF37]/45 bg-[#141619] text-[#D4AF37]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   {reason.metric && (
-                    <span className="font-heading text-lg font-semibold text-[#C5A059]">
+                    <span className="font-heading text-lg font-semibold text-[#D4AF37]">
                       <AnimatedCounter
                         target={reason.metric.value}
                         startFrom={reason.metric.value === 2016 ? 2000 : 0}
@@ -180,10 +180,10 @@ export function WhyChooseSection() {
                   )}
                 </div>
 
-                <h3 className="font-serif text-xl font-bold text-[#FFFFFF]">
+                <h3 className="font-serif text-xl font-bold text-[#F8FAFC]">
                   {reason.title}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-base font-medium leading-relaxed text-[#F1F5F9]">
+                <p className="mt-2.5 text-sm sm:text-base font-medium leading-relaxed text-[#C1C5CC]">
                   {reason.description}
                 </p>
               </motion.div>

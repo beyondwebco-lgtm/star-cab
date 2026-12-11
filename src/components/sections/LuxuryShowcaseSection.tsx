@@ -12,9 +12,9 @@ export function LuxuryShowcaseSection() {
   const luxuryVehicles = VEHICLES.filter((v) => v.categoryId === "luxury");
 
   return (
-    <section className="relative py-20 lg:py-28 bg-[#10243A] text-[#FFFFFF] border-t border-[#1E3A5F] overflow-hidden">
+    <section className="relative py-20 lg:py-28 bg-[#08090B] text-[#F8FAFC] border-t border-[#353941] overflow-hidden">
       <div
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-80 w-[700px] rounded-full bg-[#2563EB]/20 blur-[140px]"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-80 w-[700px] rounded-full bg-[#D4AF37]/10 blur-[140px]"
         aria-hidden="true"
       />
 
@@ -31,7 +31,7 @@ export function LuxuryShowcaseSection() {
           <Reveal delay={0.15}>
             <Link
               href="/fleet/luxury-cars"
-              className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/60 bg-[#132B45] px-5 py-2.5 text-sm font-semibold text-[#C5A059] transition-colors hover:bg-[#C5A059] hover:text-[#10243A] shrink-0"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#141619] px-5 py-2.5 text-sm font-semibold text-[#F5D780] transition-colors hover:bg-[#D4AF37] hover:text-[#08090B] shrink-0"
             >
               <Crown className="h-4 w-4" aria-hidden="true" />
               <span>View Luxury Fleet</span>
@@ -51,7 +51,7 @@ export function LuxuryShowcaseSection() {
           ))}
         </div>
 
-        <p className="mt-8 text-xs text-[#F1F5F9]">
+        <p className="mt-8 text-xs text-[#C1C5CC]">
           Note: Brand-level luxury listings represent marque availability. Specific
           model trim and colour availability are confirmed directly at the time
           of enquiry.

@@ -19,28 +19,28 @@ function ReviewCard({ review }: { review: GoogleReviewItem }) {
   const starCount = Math.max(1, Math.min(5, Math.round(review.rating || 5)));
 
   return (
-    <article className="w-[300px] sm:w-[360px] shrink-0 snap-start rounded-2xl border border-slate-200 bg-[#FFFFFF] p-6 shadow-[0_12px_32px_rgba(16,36,58,0.06)]">
+    <article className="w-[300px] sm:w-[360px] shrink-0 snap-start rounded-2xl border border-[#353941] bg-[#202328] p-6 shadow-[0_12px_32px_rgba(16,36,58,0.06)]">
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-1" aria-label={`${starCount} out of 5 stars`}>
           {Array.from({ length: starCount }).map((_, idx) => (
             <Star
               key={idx}
-              className="h-4 w-4 fill-[#C5A059] text-[#C5A059]"
+              className="h-4 w-4 fill-[#D4AF37] text-[#D4AF37]"
               aria-hidden="true"
             />
           ))}
         </div>
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D4AF37]">
           Posted on Google
         </span>
       </div>
 
-      <p className="text-sm leading-relaxed text-[#1E293B] line-clamp-4">
+      <p className="text-sm leading-relaxed text-[#C1C5CC] line-clamp-4">
         &ldquo;{review.text}&rdquo;
       </p>
 
-      <div className="mt-5 pt-3 border-t border-slate-200">
-        <p className="font-heading text-sm font-semibold text-[#10243A]">
+      <div className="mt-5 pt-3 border-t border-[#353941]">
+        <p className="font-heading text-sm font-semibold text-[#F8FAFC]">
           {review.reviewerName}
         </p>
       </div>
@@ -55,7 +55,7 @@ export function GoogleReviewsMarquee() {
 
   return (
     <section
-      className="py-20 lg:py-28 bg-[#F1F5F9] text-[#1E293B] border-b border-slate-200 overflow-hidden"
+      className="py-20 lg:py-28 bg-[#141619] text-[#C1C5CC] border-b border-[#353941] overflow-hidden"
       aria-label="Google Reviews"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -70,7 +70,7 @@ export function GoogleReviewsMarquee() {
             href={BUSINESS.googleReviewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-[#10243A] bg-[#FFFFFF] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors shrink-0"
+            className="inline-flex items-center gap-2 rounded-full border border-[#F8FAFC] bg-[#202328] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#F8FAFC] hover:bg-[#F8FAFC] hover:text-white transition-colors shrink-0"
           >
             <span>Review on Google</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

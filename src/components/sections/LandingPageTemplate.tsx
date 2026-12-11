@@ -47,19 +47,19 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
       />
 
       {/* Quick Action & Trust Bar */}
-      <section className="border-b border-slate-200 bg-[#FFFFFF] py-6">
+      <section className="border-b border-[#353941] bg-[#08090B] py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#1E293B]">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#10243A]">
-              <ShieldCheck className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#C1C5CC]">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#F8FAFC]">
+              <ShieldCheck className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
               Est. 6th August 2016
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+              <Clock className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
               {BUSINESS.experienceLabel} Experience
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+              <MapPin className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
               Alwal · Secunderabad · Hyderabad
             </span>
           </div>
@@ -91,7 +91,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
                 lead_type: "whatsapp_enquiry_initiated",
                 service_type: config.serviceType,
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#10243A] bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-[#F8FAFC] bg-[#08090B] px-5 py-2.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#F8FAFC] hover:text-white transition-colors"
             >
               <MessageCircle className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
               <span>WhatsApp Enquiry</span>
@@ -101,7 +101,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
       </section>
 
       {/* Service Highlights & Coverage */}
-      <section className="py-16 lg:py-24 bg-[#F1F5F9] text-[#1E293B]">
+      <section className="py-16 lg:py-24 bg-[#141619] text-[#C1C5CC]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
             <div className="lg:col-span-7">
@@ -115,16 +115,16 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
                 {config.highlights.map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-2xl border border-slate-200 bg-[#FFFFFF] p-6 shadow-sm"
+                    className="rounded-2xl border border-[#353941] bg-[#08090B] p-6 shadow-sm"
                   >
                     <CheckCircle2
-                      className="h-5 w-5 text-[#2563EB] mb-3"
+                      className="h-5 w-5 text-[#D4AF37] mb-3"
                       aria-hidden="true"
                     />
-                    <h3 className="font-heading text-lg font-bold text-[#10243A]">
+                    <h3 className="font-heading text-lg font-bold text-[#F8FAFC]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm sm:text-base font-medium leading-relaxed text-[#1E293B]">
+                    <p className="mt-2 text-sm sm:text-base font-medium leading-relaxed text-[#C1C5CC]">
                       {item.detail}
                     </p>
                   </div>
@@ -132,28 +132,28 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-[#FFFFFF] p-7 sm:p-8 text-[#1E293B] shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+            <div className="lg:col-span-5 rounded-2xl border border-[#353941] bg-[#08090B] p-7 sm:p-8 text-[#C1C5CC] shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
                 Service Coverage
               </p>
-              <h3 className="mt-2 font-heading text-xl font-semibold text-[#10243A]">
+              <h3 className="mt-2 font-heading text-xl font-semibold text-[#F8FAFC]">
                 Key Pickup &amp; Route Areas
               </h3>
-              <ul className="mt-5 space-y-2.5 text-sm text-[#1E293B]">
+              <ul className="mt-5 space-y-2.5 text-sm text-[#C1C5CC]">
                 {config.coverageAreas.map((area) => (
                   <li key={area} className="flex items-center gap-2.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
                     <span>{area}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-6 pt-6 border-t border-slate-200 space-y-3 text-xs text-[#334155]">
+              <div className="mt-6 pt-6 border-t border-[#353941] space-y-3 text-xs text-[#C1C5CC]">
                 <p>
-                  <strong className="text-[#10243A]">Office:</strong> {BUSINESS.address}
+                  <strong className="text-[#F8FAFC]">Office:</strong> {BUSINESS.address}
                 </p>
                 <p>
-                  <strong className="text-[#10243A]">Founder:</strong> {BUSINESS.founder}
+                  <strong className="text-[#F8FAFC]">Founder:</strong> {BUSINESS.founder}
                 </p>
                 <div className="pt-2 flex flex-wrap gap-2.5">
                   <TrackedAnchor
@@ -165,18 +165,18 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
                       button_location: `landing_${config.slug}_coverage`,
                       contact_method: "directions",
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F1F5F9] px-3.5 py-2 text-xs font-medium text-[#10243A] hover:border-[#2563EB] hover:text-[#2563EB]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#353941] bg-[#141619] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] hover:border-[#D4AF37] hover:text-[#D4AF37]"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
                     <span>Google Maps</span>
                   </TrackedAnchor>
                   <a
                     href={BUSINESS.googleReviewUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F1F5F9] px-3.5 py-2 text-xs font-medium text-[#10243A] hover:border-[#2563EB] hover:text-[#2563EB]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#353941] bg-[#141619] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] hover:border-[#D4AF37] hover:text-[#D4AF37]"
                   >
-                    <Star className="h-3.5 w-3.5 text-[#C5A059]" aria-hidden="true" />
+                    <Star className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
                     <span>Verified Reviews</span>
                   </a>
                 </div>
@@ -187,7 +187,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
       </section>
 
       {/* Recommended Fleet */}
-      <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#1E293B] border-t border-slate-200">
+      <section className="py-16 lg:py-24 bg-[#08090B] text-[#C1C5CC] border-t border-[#353941]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -198,7 +198,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
             />
             <Link
               href="/fleet"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#10243A] hover:text-[#2563EB] shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#F8FAFC] hover:text-[#D4AF37] shrink-0"
             >
               <span>View Complete Fleet</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -216,17 +216,17 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
       {/* Embedded Booking Enquiry Form */}
       <section
         id="booking"
-        className="py-16 lg:py-24 bg-[#10243A] text-[#FFFFFF] border-t border-[#1E3A5F]"
+        className="py-16 lg:py-24 bg-[#F8FAFC] text-[#08090B] border-t border-[#353941]"
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A059]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF37]">
               Direct Enquiry
             </p>
-            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#FFFFFF]">
+            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#08090B]">
               Request Availability &amp; Tariff
             </h2>
-            <p className="mt-3 text-base sm:text-lg font-medium text-[#F1F5F9]">
+            <p className="mt-3 text-base sm:text-lg font-medium text-[#141619]">
               Submit your journey details to generate a structured WhatsApp
               enquiry directly to {BUSINESS.name}, or call{" "}
               <TrackedAnchor
@@ -237,7 +237,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
                   contact_method: "phone",
                   lead_type: "phone_call_initiated",
                 }}
-                className="font-semibold text-[#FFFFFF] underline decoration-[#C5A059]"
+                className="font-semibold text-[#08090B] underline decoration-[#D4AF37]"
               >
                 {BUSINESS.primaryPhoneDisplay}
               </TrackedAnchor>
@@ -247,7 +247,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
 
           <Suspense
             fallback={
-              <div className="rounded-2xl border border-slate-200 bg-[#FFFFFF] p-8 text-sm text-[#1E293B]">
+              <div className="rounded-2xl border border-[#353941] bg-[#08090B] p-8 text-sm text-[#C1C5CC]">
                 Loading booking enquiry form...
               </div>
             }
@@ -263,7 +263,7 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
       </section>
 
       {/* Tailored FAQs */}
-      <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#1E293B] border-t border-slate-200">
+      <section className="py-16 lg:py-24 bg-[#08090B] text-[#C1C5CC] border-t border-[#353941]">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Common Questions"
@@ -276,12 +276,12 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
             {config.faqs.map((faq) => (
               <div
                 key={faq.question}
-                className="rounded-2xl border border-slate-200 bg-[#F1F5F9] p-6"
+                className="rounded-2xl border border-[#353941] bg-[#141619] p-6"
               >
-                <h3 className="font-heading text-base sm:text-lg font-bold text-[#10243A]">
+                <h3 className="font-heading text-base sm:text-lg font-bold text-[#F8FAFC]">
                   {faq.question}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-base font-medium leading-relaxed text-[#1E293B]">
+                <p className="mt-2.5 text-sm sm:text-base font-medium leading-relaxed text-[#C1C5CC]">
                   {faq.answer}
                 </p>
               </div>
@@ -289,8 +289,8 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
           </div>
 
           {relatedPages.length > 0 && (
-            <div className="mt-14 pt-10 border-t border-slate-200">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2563EB] mb-4">
+            <div className="mt-14 pt-10 border-t border-[#353941]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D4AF37] mb-4">
                 Related Services
               </p>
               <div className="flex flex-wrap gap-3">
@@ -298,10 +298,10 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
                   <Link
                     key={rel.slug}
                     href={`/${rel.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F1F5F9] px-4 py-2 text-xs font-medium text-[#10243A] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#353941] bg-[#141619] px-4 py-2 text-xs font-medium text-[#F8FAFC] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
                   >
                     <span>{rel.breadcrumbLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
                   </Link>
                 ))}
               </div>

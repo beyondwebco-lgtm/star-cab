@@ -49,7 +49,7 @@ export function FleetCatalogueSection({
   );
 
   return (
-    <section id="fleet" className="py-20 lg:py-28 bg-[#F1F5F9] text-[#1E293B] border-b border-slate-200">
+    <section id="fleet" className="py-20 lg:py-28 bg-[#141619] text-[#F8FAFC] border-b border-[#353941]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -61,7 +61,7 @@ export function FleetCatalogueSection({
           {showCategoryLinks && (
             <Link
               href="/fleet"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#10243A] hover:text-[#2563EB] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#F8FAFC] hover:text-[#D4AF37] transition-colors shrink-0"
             >
               <span>View Full Fleet Directory</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -71,7 +71,7 @@ export function FleetCatalogueSection({
 
         {/* Interactive Category Filters with Animated Royal Blue Underline */}
         <div
-          className="mt-8 sm:mt-10 flex items-center gap-6 overflow-x-auto no-scrollbar border-b border-slate-300 -mx-4 px-4 sm:mx-0 sm:px-0"
+          className="mt-8 sm:mt-10 flex items-center gap-6 overflow-x-auto no-scrollbar border-b border-[#353941] -mx-4 px-4 sm:mx-0 sm:px-0"
           role="tablist"
           aria-label="Filter vehicles by category"
         >
@@ -86,15 +86,15 @@ export function FleetCatalogueSection({
                 onClick={() => setSelectedCategory(category.id)}
                 className={`relative shrink-0 whitespace-nowrap pb-3.5 text-xs sm:text-sm tracking-wide transition-colors duration-200 cursor-pointer ${
                   active
-                    ? "text-[#10243A] font-semibold"
-                    : "text-[#334155] font-medium hover:text-[#2563EB]"
+                    ? "text-[#F8FAFC] font-semibold"
+                    : "text-[#C1C5CC] font-medium hover:text-[#D4AF37]"
                 }`}
               >
                 {category.label}
                 {active && (
                   <motion.span
                     layoutId="fleet-tab-underline"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#2563EB]"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D4AF37]"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -112,17 +112,17 @@ export function FleetCatalogueSection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3 }}
-              className="mt-10 rounded-2xl border border-slate-200 bg-[#FFFFFF] p-8 sm:p-12 text-[#1E293B] shadow-[0_18px_40px_rgba(16,36,58,0.08)]"
+              className="mt-10 rounded-2xl border border-[#353941] bg-[#202328] p-8 sm:p-12 text-[#F8FAFC] shadow-[0_18px_40px_rgba(16,36,58,0.08)]"
             >
               <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-[#F1F5F9] px-3.5 py-1 text-xs font-semibold text-[#2563EB] mb-5">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#353941] bg-[#141619] px-3.5 py-1 text-xs font-semibold text-[#D4AF37] mb-5">
                   <Info className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Direct Verification Required</span>
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#10243A]">
+                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#F8FAFC]">
                   Self-Drive Cars — Travel at Your Own Pace
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-[#334155]">
+                <p className="mt-4 text-base leading-relaxed text-[#C1C5CC]">
                   Star Cab&apos;s offers self-drive car rental services for
                   personal trips, weekend getaways, and everyday travel. Because
                   not every vehicle in our fleet is allocated for self-drive,
@@ -145,16 +145,16 @@ export function FleetCatalogueSection({
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#10243A] bg-transparent px-6 py-3 text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#F8FAFC] bg-transparent px-6 py-3 text-sm font-semibold text-[#F8FAFC] hover:bg-[#F8FAFC] hover:text-black transition-colors"
                   >
                     <MessageCircle className="h-4 w-4 text-emerald-700" aria-hidden="true" />
                     <span>Enquire on WhatsApp</span>
                   </a>
                   <a
                     href={BUSINESS.phoneHref}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#10243A] bg-transparent px-6 py-3 text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#F8FAFC] bg-transparent px-6 py-3 text-sm font-semibold text-[#F8FAFC] hover:bg-[#F8FAFC] hover:text-black transition-colors"
                   >
-                    <Phone className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                     <span>{BUSINESS.phoneDisplay}</span>
                   </a>
                 </div>
@@ -180,7 +180,7 @@ export function FleetCatalogueSection({
           )}
         </AnimatePresence>
 
-        <p className="mt-8 text-xs text-[#334155]">
+        <p className="mt-8 text-xs text-[#C1C5CC]">
           * Vehicle photographs shown are representative imagery. Contact{" "}
           {BUSINESS.name} at {BUSINESS.phoneDisplay} for actual vehicle photos,
           pricing, and availability.

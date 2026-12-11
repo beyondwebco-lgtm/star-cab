@@ -41,8 +41,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/fleet-innova-crysta.webp",
     alt: "White Toyota Innova Crysta 7+1 seater MPV at an Indian hotel portico",
     travelTypeHint: "Outstation",
-    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
-    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
+    sectionBgClass: "bg-gradient-to-br from-[#08090B] via-[#101216] to-[#141619]",
+    stageBgClass: "bg-gradient-to-b from-[#2A2E35] via-[#202328] to-[#141619]",
     imageFit: "cover",
   },
   {
@@ -55,8 +55,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/fleet-dzire.webp",
     alt: "White Indian-spec Maruti Suzuki Dzire sedan for Hyderabad cab rentals",
     travelTypeHint: "Local Rental",
-    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F1F5F9] to-[#EFF6FF]",
-    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#DBEAFE]",
+    sectionBgClass: "bg-gradient-to-br from-[#08090B] via-[#12151B] to-[#1A1D24]",
+    stageBgClass: "bg-gradient-to-b from-[#2A2E35] via-[#202328] to-[#141619]",
     imageFit: "cover",
   },
   {
@@ -69,8 +69,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/hero-1.webp",
     alt: "Mercedes-Benz luxury sedan available through Star Cab's Hyderabad",
     travelTypeHint: "Local Rental",
-    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
-    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
+    sectionBgClass: "bg-gradient-to-br from-[#08090B] via-[#101216] to-[#141619]",
+    stageBgClass: "bg-gradient-to-b from-[#2A2E35] via-[#202328] to-[#141619]",
     imageFit: "cover",
   },
   {
@@ -83,8 +83,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/luxury-bmw.webp",
     alt: "BMW luxury car available for chauffeur-driven travel in Hyderabad",
     travelTypeHint: "Round Trip",
-    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F1F5F9] to-[#EFF6FF]",
-    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#DBEAFE]",
+    sectionBgClass: "bg-gradient-to-br from-[#08090B] via-[#12151B] to-[#1A1D24]",
+    stageBgClass: "bg-gradient-to-b from-[#2D323B] via-[#202328] to-[#141619]",
     imageFit: "cover",
   },
   {
@@ -97,8 +97,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/fleet-luxury-bus.webp",
     alt: "Luxury touring bus available for group travel in Hyderabad and Telangana",
     travelTypeHint: "Outstation",
-    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
-    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
+    sectionBgClass: "bg-gradient-to-br from-[#08090B] via-[#101216] to-[#141619]",
+    stageBgClass: "bg-gradient-to-b from-[#2A2E35] via-[#202328] to-[#141619]",
     imageFit: "contain",
   },
 ];
@@ -203,12 +203,16 @@ export function HeroSection() {
 
   return (
     <section
-      className={`relative text-[#1E293B] pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-18 border-b border-slate-200 overflow-hidden transition-colors duration-700 ${currentSlide.sectionBgClass}`}
+      className={`relative text-[#F8FAFC] pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-18 border-b border-[#353941] overflow-hidden transition-colors duration-700 ${currentSlide.sectionBgClass}`}
       aria-label="Featured Vehicle Showcase"
     >
-      {/* Soft Royal Blue Glow Behind Slider */}
+      {/* Subtle Gold & Silver Rim Lighting Behind Slider */}
       <div
-        className="pointer-events-none absolute top-12 right-4 h-[460px] w-[460px] rounded-full bg-[#2563EB]/10 blur-[140px]"
+        className="pointer-events-none absolute top-10 right-6 h-[460px] w-[460px] rounded-full bg-[#D4AF37]/12 blur-[140px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-16 left-1/4 h-[320px] w-[320px] rounded-full bg-[#94A3B8]/10 blur-[120px]"
         aria-hidden="true"
       />
 
@@ -217,21 +221,21 @@ export function HeroSection() {
           {/* Left: Editorial Luxury Copy & Animated Vehicle Details */}
           <div className="lg:col-span-5">
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-8 bg-[#C5A059]" aria-hidden="true" />
-              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#2563EB]">
+              <span className="h-[2px] w-8 bg-[#D4AF37]" aria-hidden="true" />
+              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#F5D780]">
                 Alwal · Secunderabad · Hyderabad
               </span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight text-[#10243A] leading-[1.08]">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight text-[#F8FAFC] leading-[1.08]">
               Every Journey.{" "}
-              <span className="inline-block rounded-lg bg-[#DBEAFE] px-3 py-1 font-bold text-[#10243A] mt-2">
+              <span className="block font-bold text-[#D4AF37] mt-1">
                 A Class Apart.
               </span>
             </h1>
 
             {/* Animated Active Vehicle Metadata */}
-            <div className="mt-6 sm:mt-8 min-h-[110px] sm:min-h-[128px] border-l-4 border-[#C5A059] pl-4 sm:pl-5">
+            <div className="mt-6 sm:mt-8 min-h-[110px] sm:min-h-[128px] border-l-4 border-[#D4AF37] pl-4 sm:pl-5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentSlide.id}
@@ -241,18 +245,18 @@ export function HeroSection() {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#2563EB]">
+                    <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#D4AF37]">
                       {currentSlide.category}
                     </span>
-                    <span className="text-[#C5A059] font-bold">•</span>
-                    <span className="text-xs sm:text-sm font-semibold text-[#10243A]">
+                    <span className="text-[#D4AF37] font-bold">•</span>
+                    <span className="text-xs sm:text-sm font-semibold text-[#C1C5CC]">
                       {currentSlide.seating}
                     </span>
                   </div>
-                  <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#10243A]">
+                  <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F8FAFC]">
                     {currentSlide.name}
                   </h2>
-                  <p className="mt-2 text-base sm:text-lg font-medium leading-relaxed text-[#1E293B]">
+                  <p className="mt-2 text-base sm:text-lg font-medium leading-relaxed text-[#C1C5CC]">
                     {currentSlide.description}
                   </p>
                 </motion.div>
@@ -272,7 +276,7 @@ export function HeroSection() {
 
               <Link
                 href="/fleet"
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#10243A] bg-[#FFFFFF] px-7 py-4 text-base font-bold text-[#10243A] transition-all duration-300 hover:bg-[#10243A] hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#D4AF37]/60 bg-[#141619] px-7 py-4 text-base font-bold text-[#F8FAFC] transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#08090B]"
               >
                 <span>Explore Fleet</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -290,10 +294,16 @@ export function HeroSection() {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#FFFFFF] shadow-[0_24px_60px_rgba(16,36,58,0.1)]">
+            <div className="relative overflow-hidden rounded-2xl border border-[#353941] bg-[#141619] shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
               <div
                 className={`relative aspect-[16/11] w-full overflow-hidden transition-colors duration-700 ${currentSlide.stageBgClass}`}
               >
+                {/* Studio Rim Light Behind Vehicle */}
+                <div
+                  className="pointer-events-none absolute inset-x-12 top-6 h-40 rounded-full bg-[#F8FAFC]/10 blur-3xl"
+                  aria-hidden="true"
+                />
+
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentSlide.id}
@@ -324,14 +334,14 @@ export function HeroSection() {
 
                 {/* Subtle Studio Floor Shadow Underneath Vehicle */}
                 <div
-                  className="pointer-events-none absolute inset-x-10 bottom-3 h-7 rounded-[100%] bg-[#10243A]/15 blur-xl"
+                  className="pointer-events-none absolute inset-x-10 bottom-3 h-7 rounded-[100%] bg-[#08090B]/55 blur-xl"
                   aria-hidden="true"
                 />
 
                 {/* Editorial Slide Counter Badge */}
-                <div className="absolute top-4 right-4 z-10 rounded-full border border-[#C5A059]/60 bg-[#10243A] px-3.5 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#FFFFFF]">
-                  <span className="text-[#C5A059]">{formattedIndex}</span>
-                  <span className="mx-1.5 text-slate-400">/</span>
+                <div className="absolute top-4 right-4 z-10 rounded-full border border-[#D4AF37]/60 bg-[#08090B]/90 px-3.5 py-1.5 text-xs font-bold tracking-[0.18em] text-[#F8FAFC] backdrop-blur-md">
+                  <span className="text-[#F5D780]">{formattedIndex}</span>
+                  <span className="mx-1.5 text-[#C1C5CC]">/</span>
                   <span>{formattedTotal}</span>
                 </div>
 
@@ -343,7 +353,7 @@ export function HeroSection() {
                     goToPrev();
                   }}
                   aria-label="Previous featured vehicle"
-                  className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF]/95 text-[#10243A] shadow-md backdrop-blur-md transition-all hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer"
+                  className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#D4AF37]/60 bg-[#08090B]/90 text-[#F5D780] shadow-md backdrop-blur-md transition-all hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#08090B] cursor-pointer"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -355,14 +365,14 @@ export function HeroSection() {
                     goToNext();
                   }}
                   aria-label="Next featured vehicle"
-                  className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF]/95 text-[#10243A] shadow-md backdrop-blur-md transition-all hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer"
+                  className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#D4AF37]/60 bg-[#08090B]/90 text-[#F5D780] shadow-md backdrop-blur-md transition-all hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#08090B] cursor-pointer"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Bottom Pagination Bar */}
-              <div className="flex items-center justify-between gap-4 border-t border-slate-200 bg-[#FFFFFF] px-5 py-3.5">
+              <div className="flex items-center justify-between gap-4 border-t border-[#353941] bg-[#141619] px-5 py-3.5">
                 <div
                   className="flex items-center gap-2"
                   role="tablist"
@@ -383,15 +393,15 @@ export function HeroSection() {
                         }}
                         className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                           active
-                            ? "w-8 bg-[#2563EB]"
-                            : "w-2 bg-slate-300 hover:bg-[#2563EB]/60"
+                            ? "w-8 bg-[#D4AF37]"
+                            : "w-2 bg-[#353941] hover:bg-[#D4AF37]/70"
                         }`}
                       />
                     );
                   })}
                 </div>
 
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#10243A]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5D780]">
                   {currentSlide.name}
                 </span>
               </div>
@@ -400,15 +410,15 @@ export function HeroSection() {
         </div>
 
         {/* Minimal Trust Strip */}
-        <div className="mt-12 pt-8 border-t border-slate-200 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-12 pt-8 border-t border-[#353941] grid grid-cols-2 gap-4 sm:grid-cols-4">
           {TRUST_INDICATORS.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
-                className="flex items-center gap-3 text-sm sm:text-base font-bold text-[#10243A]"
+                className="flex items-center gap-3 text-sm sm:text-base font-bold text-[#F8FAFC]"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF] text-[#2563EB]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/50 bg-[#141619] text-[#D4AF37]">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>{item.label}</span>

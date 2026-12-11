@@ -43,16 +43,16 @@ export default function FleetPage() {
       />
 
       {/* Dedicated Category Page Links */}
-      <div className="bg-[#FFFFFF] border-b border-slate-200">
+      <div className="bg-[#08090B] border-b border-[#353941]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center gap-3">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2563EB] mr-2">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D4AF37] mr-2">
             Category Pages:
           </span>
           {FLEET_DIR.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full border border-slate-200 bg-[#F1F5F9] px-4 py-1.5 text-xs font-medium text-[#10243A] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
+              className="rounded-full border border-[#353941] bg-[#141619] px-4 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
             >
               {item.label}
             </Link>

@@ -31,8 +31,8 @@ export function VehicleCard({
   )}&category=${encodeURIComponent(vehicle.categoryLabel)}`;
 
   const studioBackdrop = darkSurface
-    ? "bg-gradient-to-b from-[#173352] to-[#10243A]"
-    : vehicle.imageBgClass || "bg-[#F1F5F9]";
+    ? "bg-gradient-to-b from-[#2A2E35] via-[#202328] to-[#141619]"
+    : vehicle.imageBgClass || "bg-gradient-to-b from-[#2A2E35] via-[#202328] to-[#141619]";
 
   return (
     <motion.article
@@ -44,11 +44,7 @@ export function VehicleCard({
         delay: Math.min(index * 0.08, 0.4),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group flex flex-col w-full overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB] ${
-        darkSurface
-          ? "border-[#1E3A5F] bg-[#132B45] text-[#FFFFFF] shadow-[0_18px_40px_rgba(16,36,58,0.4)] hover:shadow-[0_20px_48px_rgba(37,99,235,0.22)]"
-          : "border-slate-200 bg-[#FFFFFF] text-[#1E293B] shadow-[0_12px_32px_rgba(16,36,58,0.06)] hover:shadow-[0_18px_40px_rgba(37,99,235,0.12)]"
-      }`}
+      className="group flex flex-col w-full overflow-hidden rounded-xl border border-[#353941] bg-[#141619] text-[#F8FAFC] shadow-[0_18px_40px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37] hover:shadow-[0_20px_48px_rgba(212,175,55,0.16)]"
     >
       {/* Image Container */}
       <div
@@ -68,18 +64,12 @@ export function VehicleCard({
 
         {/* Category & Seating Badges */}
         <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-          <span
-            className={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md ${
-              darkSurface
-                ? "border-[#C5A059]/50 bg-[#10243A]/90 text-[#C5A059]"
-                : "border-slate-200 bg-[#FFFFFF]/95 text-[#10243A]"
-            }`}
-          >
+          <span className="rounded-full border border-[#D4AF37]/50 bg-[#08090B]/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F5D780] backdrop-blur-md">
             {vehicle.categoryLabel}
           </span>
           {vehicle.seatingCapacity && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#10243A] bg-[#10243A] px-3 py-1 text-[11px] font-semibold text-[#FFFFFF]">
-              <Users className="h-3 w-3 text-[#C5A059]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#353941] bg-[#08090B] px-3 py-1 text-[11px] font-bold text-[#F8FAFC]">
+              <Users className="h-3 w-3 text-[#D4AF37]" aria-hidden="true" />
               {vehicle.seatingCapacity}
             </span>
           )}
@@ -88,33 +78,17 @@ export function VehicleCard({
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3
-          className={`font-serif text-xl sm:text-2xl font-bold tracking-tight ${
-            darkSurface ? "text-[#FFFFFF]" : "text-[#10243A]"
-          }`}
-        >
+        <h3 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC]">
           {vehicle.name}
         </h3>
 
-        <p
-          className={`mt-2.5 text-sm sm:text-base font-medium leading-relaxed flex-1 ${
-            darkSurface ? "text-[#F1F5F9]" : "text-[#1E293B]"
-          }`}
-        >
+        <p className="mt-2.5 text-sm sm:text-base font-medium leading-relaxed flex-1 text-[#C1C5CC]">
           {vehicle.summary}
         </p>
 
         {/* Pricing Notice */}
-        <div
-          className={`mt-4 pt-4 border-t ${
-            darkSurface ? "border-[#1E3A5F]" : "border-slate-200"
-          }`}
-        >
-          <p
-            className={`text-xs sm:text-sm font-bold ${
-              darkSurface ? "text-[#C5A059]" : "text-[#2563EB]"
-            }`}
-          >
+        <div className="mt-4 pt-4 border-t border-[#353941]">
+          <p className="text-xs sm:text-sm font-bold text-[#F5D780]">
             Contact for Pricing &amp; Availability
           </p>
         </div>
@@ -168,11 +142,7 @@ export function VehicleCard({
                 lead_type: "whatsapp_enquiry_initiated",
               });
             }}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-3 text-xs sm:text-sm font-bold transition-all duration-200 ${
-              darkSurface
-                ? "border-[#C5A059]/60 bg-[#10243A] text-[#FFFFFF] hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#10243A]"
-                : "border-[#10243A] bg-transparent text-[#10243A] hover:bg-[#10243A] hover:text-white"
-            }`}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#353941] bg-[#202328] px-4 py-3 text-xs sm:text-sm font-bold text-[#F8FAFC] transition-all duration-200 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#08090B]"
           >
             <MessageCircle className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
             <span>WhatsApp</span>

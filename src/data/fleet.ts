@@ -121,7 +121,7 @@ export const VEHICLES: Vehicle[] = [
     imageAlt:
       "Representative image of a white Toyota Fortuner SUV for corporate and wedding travel in Hyderabad",
     imageFit: "contain",
-    imageBgClass: "bg-[#E6E6E6]",
+    imageBgClass: "bg-gradient-to-b from-[#2A2E35] via-[#202328] to-[#141619]",
     summary:
       "Commanding full-size SUV offering road presence and comfort for VIP travel, events, and highways.",
     highlightTag: "Executive SUV",
@@ -288,7 +288,7 @@ export const VEHICLES: Vehicle[] = [
     imageAlt:
       "Representative image of a 21+1 seater SML Ultra Luxury Bus for group travel in Hyderabad",
     imageFit: "contain",
-    imageBgClass: "bg-[#F1F5F9]",
+    imageBgClass: "bg-gradient-to-b from-[#2A2E35] via-[#202328] to-[#141619]",
     summary:
       "Compact 21+1 ultra-luxury coach crafted for wedding guest shuttles and corporate delegations.",
     highlightTag: "21+1 Seater",
@@ -303,7 +303,7 @@ export const VEHICLES: Vehicle[] = [
     imageAlt:
       "Representative image of a 27+1 seater SML Ultra Luxury Bus in Secunderabad",
     imageFit: "contain",
-    imageBgClass: "bg-[#F1F5F9]",
+    imageBgClass: "bg-gradient-to-b from-[#2A2E35] via-[#202328] to-[#141619]",
     summary:
       "Comfortable 27+1 executive coach suited for mid-sized group tours, events, and institutional trips.",
     highlightTag: "27+1 Seater",

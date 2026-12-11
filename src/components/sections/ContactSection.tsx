@@ -13,7 +13,7 @@ export function ContactSection() {
   return (
     <section
       id="booking"
-      className="py-20 lg:py-28 bg-[#FFFFFF] text-[#1E293B] border-t border-slate-200"
+      className="py-20 lg:py-28 bg-[#141619] text-[#C1C5CC] border-t border-[#353941]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -26,25 +26,25 @@ export function ContactSection() {
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
           {/* Left: Business Info, Action Buttons & Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-[#F1F5F9] p-7 sm:p-8 text-[#1E293B] shadow-[0_12px_32px_rgba(16,36,58,0.06)]">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#2563EB]">
+            <div className="rounded-2xl border border-[#353941] bg-[#202328] p-7 sm:p-8 text-[#C1C5CC] shadow-[0_12px_32px_rgba(16,36,58,0.06)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF37]">
                 Head Office · Established 2016
               </p>
-              <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#10243A]">
+              <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
                 {BUSINESS.name}
               </h3>
 
-              <div className="mt-6 space-y-4 text-sm sm:text-base font-medium text-[#1E293B]">
+              <div className="mt-6 space-y-4 text-sm sm:text-base font-medium text-[#C1C5CC]">
                 <div className="flex items-start gap-3">
                   <User
-                    className="h-4 w-4 text-[#2563EB] shrink-0 mt-1"
+                    className="h-4 w-4 text-[#D4AF37] shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-xs uppercase tracking-wider text-[#334155]">
+                    <span className="block text-xs uppercase tracking-wider text-[#C1C5CC]">
                       Founder
                     </span>
-                    <span className="text-[#10243A] font-medium">
+                    <span className="text-[#F8FAFC] font-medium">
                       {BUSINESS.founder}
                     </span>
                   </div>
@@ -52,14 +52,14 @@ export function ContactSection() {
 
                 <div className="flex items-start gap-3">
                   <MapPin
-                    className="h-4 w-4 text-[#2563EB] shrink-0 mt-1"
+                    className="h-4 w-4 text-[#D4AF37] shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-xs uppercase tracking-wider text-[#334155]">
+                    <span className="block text-xs uppercase tracking-wider text-[#C1C5CC]">
                       Office Address
                     </span>
-                    <span className="text-[#10243A] leading-relaxed">
+                    <span className="text-[#F8FAFC] leading-relaxed">
                       {BUSINESS.address}
                     </span>
                   </div>
@@ -67,11 +67,11 @@ export function ContactSection() {
 
                 <div className="flex items-start gap-3">
                   <Phone
-                    className="h-4 w-4 text-[#2563EB] shrink-0 mt-1"
+                    className="h-4 w-4 text-[#D4AF37] shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-xs uppercase tracking-wider text-[#334155]">
+                    <span className="block text-xs uppercase tracking-wider text-[#C1C5CC]">
                       Call Us
                     </span>
                     <div className="space-y-1">
@@ -83,7 +83,7 @@ export function ContactSection() {
                           contact_method: "phone",
                           lead_type: "phone_call_initiated",
                         }}
-                        className="block text-base font-semibold text-[#10243A] hover:text-[#2563EB]"
+                        className="block text-base font-semibold text-[#F8FAFC] hover:text-[#D4AF37]"
                       >
                         {BUSINESS.primaryPhoneDisplay}
                       </TrackedAnchor>
@@ -97,7 +97,7 @@ export function ContactSection() {
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-xs uppercase tracking-wider text-[#334155]">
+                    <span className="block text-xs uppercase tracking-wider text-[#C1C5CC]">
                       WhatsApp Enquiries
                     </span>
                     <TrackedAnchor
@@ -110,7 +110,7 @@ export function ContactSection() {
                         contact_method: "whatsapp",
                         lead_type: "whatsapp_enquiry_initiated",
                       }}
-                      className="text-base font-semibold text-[#10243A] hover:text-[#2563EB]"
+                      className="text-base font-semibold text-[#F8FAFC] hover:text-[#D4AF37]"
                     >
                       {BUSINESS.whatsappDisplay}
                     </TrackedAnchor>
@@ -144,7 +144,7 @@ export function ContactSection() {
                     contact_method: "whatsapp",
                     lead_type: "whatsapp_enquiry_initiated",
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#10243A] bg-[#FFFFFF] px-4 py-3 text-xs font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#F8FAFC] bg-[#141619] px-4 py-3 text-xs font-semibold text-[#F8FAFC] hover:bg-[#F8FAFC] hover:text-white transition-colors"
                 >
                   <MessageCircle className="h-4 w-4 text-emerald-700" aria-hidden="true" />
                   <span>WhatsApp Enquiry</span>
@@ -159,9 +159,9 @@ export function ContactSection() {
                     button_location: "contact_card_button",
                     contact_method: "directions",
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#10243A] bg-[#FFFFFF] px-4 py-3 text-xs font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#F8FAFC] bg-[#141619] px-4 py-3 text-xs font-semibold text-[#F8FAFC] hover:bg-[#F8FAFC] hover:text-white transition-colors"
                 >
-                  <Navigation className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                  <Navigation className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                   <span>Get Directions</span>
                 </TrackedAnchor>
 
@@ -169,16 +169,16 @@ export function ContactSection() {
                   href={BUSINESS.googleReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#10243A] bg-[#FFFFFF] px-4 py-3 text-xs font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#F8FAFC] bg-[#141619] px-4 py-3 text-xs font-semibold text-[#F8FAFC] hover:bg-[#F8FAFC] hover:text-white transition-colors"
                 >
-                  <Star className="h-4 w-4 text-[#C5A059]" aria-hidden="true" />
+                  <Star className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                   <span>Review on Google</span>
                 </a>
               </div>
             </div>
 
             {/* Google Maps Integration */}
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-[#353941] bg-[#141619] shadow-sm">
               <iframe
                 title="Star Cab's Office Location — Plot No. 25, Banjara Village Colony, Risalabazar, Secunderabad"
                 src={BUSINESS.mapsEmbedUrl}
@@ -195,7 +195,7 @@ export function ContactSection() {
           <div className="lg:col-span-7">
             <Suspense
               fallback={
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-[#334155]">
+                <div className="rounded-2xl border border-[#353941] bg-[#141619] p-8 text-sm text-[#C1C5CC]">
                   Loading booking enquiry form...
                 </div>
               }

@@ -44,14 +44,14 @@ export function SelfDriveSection() {
   );
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#1E293B] border-b border-slate-200 overflow-hidden">
+    <section className="py-20 lg:py-28 bg-[#08090B] text-[#C1C5CC] border-b border-[#353941] overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
           {/* Image & Verification Callout */}
           <div className="lg:col-span-5">
             <Reveal>
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#FFFFFF] shadow-[0_18px_40px_rgba(16,36,58,0.08)]">
-                <div className="relative aspect-[4/3] w-full bg-[#F1F5F9]">
+              <div className="relative overflow-hidden rounded-2xl border border-[#353941] bg-[#08090B] shadow-[0_18px_40px_rgba(16,36,58,0.08)]">
+                <div className="relative aspect-[4/3] w-full bg-[#141619]">
                   <Image
                     src="/images/self-drive.webp"
                     alt="Representative image of a self-drive rental car ready for departure in Alwal, Hyderabad"
@@ -61,13 +61,13 @@ export function SelfDriveSection() {
                   />
                 </div>
                 <div className="p-6 sm:p-7">
-                  <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-[#F1F5F9] p-4">
+                  <div className="flex items-start gap-3 rounded-xl border border-[#353941] bg-[#141619] p-4">
                     <ShieldAlert
-                      className="h-5 w-5 text-[#2563EB] shrink-0 mt-0.5"
+                      className="h-5 w-5 text-[#D4AF37] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
-                    <p className="text-xs leading-relaxed text-[#1E293B]">
-                      <strong className="font-semibold text-[#10243A]">
+                    <p className="text-xs leading-relaxed text-[#C1C5CC]">
+                      <strong className="font-semibold text-[#F8FAFC]">
                         Important Rental Notice:
                       </strong>{" "}
                       Not every vehicle in the Star Cab&apos;s fleet is offered for
@@ -95,16 +95,16 @@ export function SelfDriveSection() {
                 <Reveal
                   key={item.step}
                   delay={idx * 0.06}
-                  className="flex items-start gap-4 rounded-xl border border-slate-200 bg-[#F1F5F9] p-4 shadow-xs transition-all hover:border-[#2563EB]"
+                  className="flex items-start gap-4 rounded-xl border border-[#353941] bg-[#141619] p-4 shadow-xs transition-all hover:border-[#D4AF37]"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#10243A] bg-[#10243A] font-heading text-xs font-semibold text-[#FFFFFF]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F8FAFC] bg-[#F8FAFC] font-heading text-xs font-semibold text-[#08090B]">
                     {item.step}
                   </span>
                   <div>
-                    <h3 className="font-heading text-sm sm:text-base font-semibold text-[#10243A]">
+                    <h3 className="font-heading text-sm sm:text-base font-semibold text-[#F8FAFC]">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-[#334155]">
+                    <p className="mt-1 text-xs sm:text-sm text-[#C1C5CC]">
                       {item.detail}
                     </p>
                   </div>
@@ -127,7 +127,7 @@ export function SelfDriveSection() {
 
               <Link
                 href="/self-drive"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#10243A] hover:text-[#2563EB] transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#F8FAFC] hover:text-[#D4AF37] transition-colors"
               >
                 <span>Self-Drive Details &amp; Guidelines</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
