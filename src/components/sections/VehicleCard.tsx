@@ -36,12 +36,12 @@ export function VehicleCard({
 
   return (
     <motion.article
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.45,
-        delay: Math.min(index * 0.05, 0.25),
+        duration: 0.6,
+        delay: Math.min(index * 0.08, 0.4),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={`group flex flex-col shrink-0 w-[82vw] sm:w-auto snap-start overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:border-[#D4A24A] ${

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { CarMarquee } from "@/components/sections/CarMarquee";
 import { QuickBookingSection } from "@/components/sections/QuickBookingSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { FleetCatalogueSection } from "@/components/sections/FleetCatalogueSection";
@@ -8,6 +9,7 @@ import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { LuxuryShowcaseSection } from "@/components/sections/LuxuryShowcaseSection";
 import { WeddingEventSection } from "@/components/sections/WeddingEventSection";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
+import { GoogleReviewsMarquee } from "@/components/sections/GoogleReviewsMarquee";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalBookingCtaSection } from "@/components/sections/FinalBookingCtaSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -25,6 +27,8 @@ export default function HomePage() {
     <>
       {/* 2. Interactive Hero Vehicle Carousel */}
       <HeroSection />
+      {/* Car Marquee Strip */}
+      <CarMarquee />
       {/* 3. Quick Booking Enquiry Form */}
       <QuickBookingSection />
       {/* 4. About Star Cab's */}
@@ -38,8 +42,9 @@ export default function HomePage() {
       {/* 8. Luxury and Wedding Transportation */}
       <LuxuryShowcaseSection />
       <WeddingEventSection />
-      {/* 9. Customer Testimonials (hidden until verified reviews are provided) */}
+      {/* 9. Customer Testimonials & Google Reviews (hidden until verified reviews are provided) */}
       <TestimonialsCarousel />
+      <GoogleReviewsMarquee />
       {/* 10. Frequently Asked Questions */}
       <FaqSection />
       {/* 11. Final Booking CTA */}

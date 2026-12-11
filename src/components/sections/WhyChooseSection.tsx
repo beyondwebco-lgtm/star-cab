@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Award,
   CalendarCheck,
@@ -16,22 +16,43 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 function AnimatedCounter({
   target,
+  startFrom = 0,
   suffix = "",
 }: {
   target: number;
+  startFrom?: number;
   suffix?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.4 });
   const prefersReducedMotion = useReducedMotion();
-  const [value, setValue] = useState(prefersReducedMotion ? target : 0);
+  const [hasStarted, setHasStarted] = useState(false);
+  const [value, setValue] = useState(prefersReducedMotion ? target : startFrom);
 
   useEffect(() => {
-    if (!isInView || prefersReducedMotion) {
+    if (prefersReducedMotion || hasStarted) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setHasStarted(true);
       return;
     }
-    const start = target > 100 ? target - 20 : 0;
-    const duration = 900;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasStarted(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [prefersReducedMotion, hasStarted]);
+
+  useEffect(() => {
+    if (!hasStarted || prefersReducedMotion) return;
+    const duration = 1500;
     const startTime = performance.now();
 
     let raf = 0;
@@ -39,14 +60,14 @@ function AnimatedCounter({
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(start + (target - start) * eased));
+      setValue(Math.round(startFrom + (target - startFrom) * eased));
       if (progress < 1) {
         raf = requestAnimationFrame(tick);
       }
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [isInView, target, prefersReducedMotion]);
+  }, [hasStarted, startFrom, target, prefersReducedMotion]);
 
   return (
     <span ref={ref}>
@@ -134,12 +155,13 @@ export function WhyChooseSection() {
             return (
               <motion.div
                 key={reason.title}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.5,
-                  delay: Math.min(idx * 0.05, 0.35),
+                  duration: 0.6,
+                  delay: Math.min(idx * 0.08, 0.4),
+                  ease: [0.22, 1, 0.36, 1],
                 }}
                 className="rounded-2xl border border-[#D4A24A]/35 bg-[#13224D] p-6 shadow-[0_16px_38px_rgba(5,10,28,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4A24A] hover:shadow-[0_20px_48px_rgba(212,162,74,0.18)]"
               >
@@ -151,6 +173,7 @@ export function WhyChooseSection() {
                     <span className="font-heading text-lg font-semibold text-[#D4A24A]">
                       <AnimatedCounter
                         target={reason.metric.value}
+                        startFrom={reason.metric.value === 2016 ? 2000 : 0}
                         suffix={reason.metric.suffix}
                       />
                     </span>

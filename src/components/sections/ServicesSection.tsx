@@ -92,7 +92,7 @@ export function ServicesSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F8F1E4] text-[#14182B] border-b border-[#D4A24A]/30">
+    <section className="py-20 lg:py-28 bg-[#F8F1E4] text-[#14182B] border-b border-[#D4A24A]/30 overflow-x-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -123,7 +123,17 @@ export function ServicesSection() {
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14 items-center"
               >
-                <div className={isReversed ? "lg:col-span-6 lg:order-2" : "lg:col-span-6"}>
+                <motion.div
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, x: isReversed ? 24 : -24 }
+                  }
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  className={isReversed ? "lg:col-span-6 lg:order-2" : "lg:col-span-6"}
+                >
                   <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#D4A24A]/40 bg-[#F1E4CB] shadow-[0_18px_40px_rgba(13,24,56,0.08)]">
                     <Image
                       src={pillar.image}
@@ -133,7 +143,7 @@ export function ServicesSection() {
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                </div>
+                </motion.div>
 
                 <div className={isReversed ? "lg:col-span-6 lg:order-1" : "lg:col-span-6"}>
                   <div className="flex items-center gap-3 mb-3">
