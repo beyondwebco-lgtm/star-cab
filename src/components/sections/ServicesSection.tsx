@@ -1,40 +1,92 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  Car,
-  MapPin,
-  Plane,
-  Briefcase,
-  Heart,
-  Crown,
-  KeyRound,
-  Users,
-  Compass,
-  Bus,
-  BusFront,
-  Sparkles,
-  ArrowUpRight,
-} from "lucide-react";
-import { SERVICES, type ServiceItem } from "@/data/services";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { SERVICES } from "@/data/services";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const ICON_MAP: Record<ServiceItem["iconName"], React.ElementType> = {
-  Car,
-  MapPin,
-  Plane,
-  Briefcase,
-  Heart,
-  Crown,
-  KeyRound,
-  Users,
-  Compass,
-  Bus,
-  BusFront,
-  Sparkles,
-};
+interface FeaturedServicePillar {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  enquiryHref: string;
+  ctaLabel: string;
+}
+
+const SERVICE_PILLARS: FeaturedServicePillar[] = [
+  {
+    eyebrow: "01 · Airport Transfers",
+    title: "Punctual RGIA Pickups & Drops",
+    description:
+      "Coordinated chauffeur-driven transfers between Rajiv Gandhi International Airport (Shamshabad) and Alwal, Secunderabad, and Greater Hyderabad—tailored to your flight schedule.",
+    image: "/images/hero-1.webp",
+    imageAlt: "Executive chauffeur sedan for Hyderabad RGIA airport transfers",
+    href: "/airport-taxi-hyderabad",
+    enquiryHref: "/#quick-booking?category=Sedan+Cars&travelType=Airport+Transfer",
+    ctaLabel: "Explore Airport Transfers",
+  },
+  {
+    eyebrow: "02 · Wedding & VIP Luxury",
+    title: "Statement Arrivals & Event Convoys",
+    description:
+      "Elevate bridal entries, VIP movements, and milestone celebrations with BMW, Audi, Mercedes-Benz, Jaguar, and Bentley marques alongside coordinated guest coaches.",
+    image: "/images/wedding-luxury.webp",
+    imageAlt: "Luxury wedding car parked outside a grand celebration venue",
+    href: "/fleet/luxury-cars",
+    enquiryHref: "/#quick-booking?category=Luxury+Cars&travelType=Round+Trip",
+    ctaLabel: "View Luxury Collection",
+  },
+  {
+    eyebrow: "03 · Corporate & Executive",
+    title: "Discreet Business Mobility",
+    description:
+      "Executive sedans, 6+1 captain-seat Innova Crystas, and team shuttles structured for corporate delegations, client visits, and daily leadership travel.",
+    image: "/images/interior-luxury.webp",
+    imageAlt: "Bespoke leather rear executive cabin for corporate travel in Hyderabad",
+    href: "/car-rental-hyderabad",
+    enquiryHref: "/#quick-booking?category=SUVs+%26+MPVs&travelType=Local+Rental",
+    ctaLabel: "Corporate Car Rentals",
+  },
+  {
+    eyebrow: "04 · Outstation Journeys",
+    title: "Highway Comfort Across Telangana",
+    description:
+      "Well-maintained sedans, Innova Crysta MPVs, and multi-passenger coaches for weekend family tours, temple pilgrimages, and interstate corridors.",
+    image: "/images/fleet-innova-crysta.webp",
+    imageAlt: "Toyota Innova Crysta MPV ready for outstation highway travel from Hyderabad",
+    href: "/outstation-cabs-hyderabad",
+    enquiryHref: "/#quick-booking?category=SUVs+%26+MPVs&travelType=Outstation",
+    ctaLabel: "Plan Outstation Trip",
+  },
+  {
+    eyebrow: "05 · Self-Drive Rentals",
+    title: "Your Journey, Your Schedule",
+    description:
+      "Drive independently for personal errands or weekend road trips. Contact Star Cab's directly to confirm eligible self-drive vehicles, ID verification, and rental terms.",
+    image: "/images/self-drive.webp",
+    imageAlt: "Self-drive rental car ready for departure in Alwal, Hyderabad",
+    href: "/self-drive",
+    enquiryHref: "/#quick-booking?category=Self-Drive+Cars&travelType=Self+Drive",
+    ctaLabel: "Self-Drive Guidelines",
+  },
+  {
+    eyebrow: "06 · Group & Coach Travel",
+    title: "12+1 Tempo Travellers to 50-Seater Buses",
+    description:
+      "Travel together without splitting groups. Choose 12+1 and 16+1 Tempo Travellers, 21+1 and 27+1 SML Ultra Luxury Buses, or 40 and 50-seater touring coaches.",
+    image: "/images/fleet-luxury-bus.webp",
+    imageAlt: "40 and 50-seater luxury touring bus for group travel in Hyderabad",
+    href: "/bus-rental-hyderabad",
+    enquiryHref: "/#quick-booking?category=Luxury+Buses&travelType=Outstation",
+    ctaLabel: "Explore Group Coaches",
+  },
+];
 
 export function ServicesSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -46,71 +98,114 @@ export function ServicesSection() {
           <SectionHeading
             eyebrow="Tailored Travel Solutions"
             title="The Right Ride for"
-            accentWord="Every Occasion"
-            description="From effortless airport pickups and executive commutes to grand wedding convoys and 50-seater group expeditions."
+            accentWord="Every Occasion."
+            description="From punctual airport transfers and executive travel to grand wedding convoys and 50-seater group expeditions."
           />
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#252525] hover:text-[#C5A059] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#252525] hover:text-[#9C7836] transition-colors shrink-0"
           >
-            <span>Explore All Services</span>
+            <span>Explore All 12 Services</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {SERVICES.map((service, index) => {
-            const Icon = ICON_MAP[service.iconName];
-            const enquiryHref = `/contact?category=${encodeURIComponent(
-              service.categoryHint
-            )}&service=${encodeURIComponent(service.title)}#booking`;
-
+        {/* Alternating Editorial Image-and-Text Service Rows */}
+        <div className="mt-14 space-y-16 lg:space-y-24">
+          {SERVICE_PILLARS.map((pillar, idx) => {
+            const isReversed = idx % 2 === 1;
             return (
               <motion.article
-                key={service.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                key={pillar.eyebrow}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{
-                  duration: 0.5,
-                  delay: Math.min(index * 0.04, 0.3),
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FAF8F3] p-6 transition-all duration-300 hover:border-[#C5A059] hover:bg-white hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(32,33,36,0.06)]"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14 items-center"
               >
-                <div>
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#E6DEC8] bg-white text-[#252525] transition-colors duration-300 group-hover:border-[#C5A059] group-hover:bg-[#C5A059] group-hover:text-[#252525]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                <div className={isReversed ? "lg:col-span-6 lg:order-2" : "lg:col-span-6"}>
+                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E6DEC8] bg-[#FAF8F3] shadow-sm">
+                    <Image
+                      src={pillar.image}
+                      alt={pillar.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
                   </div>
-                  <h3 className="font-heading text-lg font-semibold text-[#252525]">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#5F6368]">
-                    {service.description}
-                  </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E6DEC8] flex items-center justify-between">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#5F6368]">
-                    {service.categoryHint}
-                  </span>
-                  <Link
-                    href={enquiryHref}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#252525] group-hover:text-[#C5A059] transition-colors"
-                  >
-                    <span>Enquire</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
+                <div className={isReversed ? "lg:col-span-6 lg:order-1" : "lg:col-span-6"}>
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="h-[1px] w-6 bg-[#C5A059]" aria-hidden="true" />
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9C7836]">
+                      {pillar.eyebrow}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-[#252525] leading-tight">
+                    {pillar.title}
+                  </h3>
+
+                  <p className="mt-4 text-base leading-relaxed text-[#5F6368]">
+                    {pillar.description}
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-4">
+                    <Link
+                      href={pillar.enquiryHref}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#C5A059] px-6 py-3 text-xs sm:text-sm font-semibold text-[#252525] transition-colors hover:bg-[#9C7836] hover:text-white"
+                    >
+                      <span>Enquire Now</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+
+                    <Link
+                      href={pillar.href}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#252525] hover:text-[#9C7836] transition-colors"
+                    >
+                      <span>{pillar.ctaLabel}</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </motion.article>
             );
           })}
         </div>
 
-        <p className="mt-8 text-xs text-[#737780]">
-          * Specific service scope, vehicle suitability, and scheduling terms are
-          confirmed directly with Star Cab&apos;s prior to dispatch.
-        </p>
+        {/* Minimal Editorial Directory of All 12 Services */}
+        <div className="mt-20 pt-14 border-t border-[#E6DEC8]">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9C7836] mb-6">
+            Complete Service Directory
+          </p>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((service) => {
+              const enquiryHref = `/#quick-booking?category=${encodeURIComponent(
+                service.categoryHint
+              )}&service=${encodeURIComponent(service.title)}`;
+              return (
+                <Link
+                  key={service.id}
+                  href={enquiryHref}
+                  className="group flex items-center justify-between border-b border-[#E6DEC8] py-3.5 text-sm transition-colors hover:border-[#C5A059]"
+                >
+                  <span className="font-medium text-[#252525] group-hover:text-[#9C7836] transition-colors">
+                    {service.title}
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-[#9C7836] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-xs text-[#5F6368]">
+            * Specific service scope, vehicle suitability, and scheduling terms
+            are confirmed directly with Star Cab&apos;s prior to dispatch.
+          </p>
+        </div>
       </div>
     </section>
   );

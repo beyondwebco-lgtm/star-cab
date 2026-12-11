@@ -39,7 +39,7 @@ export function VehicleCard({
         delay: Math.min(index * 0.05, 0.25),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E6DEC8] bg-white text-[#252525] transition-all duration-300 hover:border-[#C5A059] hover:shadow-[0_18px_45px_rgba(32,33,36,0.07)]"
+      className="group flex flex-col shrink-0 w-[82vw] sm:w-auto snap-start overflow-hidden rounded-xl border border-[#E6DEC8] bg-white text-[#252525] transition-all duration-300 hover:border-[#C5A059] hover:shadow-[0_18px_45px_rgba(37,37,37,0.07)]"
     >
       {/* Image Container */}
       <div
@@ -75,7 +75,7 @@ export function VehicleCard({
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-heading text-lg sm:text-xl font-semibold tracking-tight text-[#252525]">
+        <h3 className="font-serif text-xl sm:text-[22px] font-medium tracking-tight text-[#252525]">
           {vehicle.name}
         </h3>
 

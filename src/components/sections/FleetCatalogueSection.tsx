@@ -56,9 +56,9 @@ export function FleetCatalogueSection({
           )}
         </div>
 
-        {/* Interactive Category Filters */}
+        {/* Interactive Category Filters with Animated Gold Underline */}
         <div
-          className="mt-8 sm:mt-10 flex items-center gap-2.5 overflow-x-auto no-scrollbar -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap"
+          className="mt-8 sm:mt-10 flex items-center gap-6 overflow-x-auto no-scrollbar border-b border-[#E6DEC8] -mx-4 px-4 sm:mx-0 sm:px-0"
           role="tablist"
           aria-label="Filter vehicles by category"
         >
@@ -71,13 +71,20 @@ export function FleetCatalogueSection({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`relative shrink-0 whitespace-nowrap rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+                className={`relative shrink-0 whitespace-nowrap pb-3.5 text-xs sm:text-sm tracking-wide transition-colors duration-200 cursor-pointer ${
                   active
-                    ? "bg-[#C5A059] text-[#252525] font-semibold shadow-xs"
-                    : "border border-[#E6DEC8] bg-white text-[#5F6368] hover:border-[#C5A059] hover:text-[#252525]"
+                    ? "text-[#252525] font-semibold"
+                    : "text-[#5F6368] font-medium hover:text-[#9C7836]"
                 }`}
               >
                 {category.label}
+                {active && (
+                  <motion.span
+                    layoutId="fleet-tab-underline"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C5A059]"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
               </button>
             );
           })}
@@ -147,7 +154,7 @@ export function FleetCatalogueSection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3 }}
-              className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"
+              className="mt-10 flex overflow-x-auto snap-x snap-mandatory gap-5 -mx-4 px-4 pb-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-7"
             >
               {filteredVehicles.map((vehicle, index) => (
                 <VehicleCard

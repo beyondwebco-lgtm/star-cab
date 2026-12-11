@@ -42,15 +42,20 @@
   }
 
   body {
-    font-family: var(--font-sans);
+    font-family: var(--font-heading);
     background-color: #FFFFFF;
     color: #252525;
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  h4, h5, h6 {
     font-family: var(--font-heading);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
   ::selection {

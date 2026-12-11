@@ -29,29 +29,36 @@ export function SectionHeading({
       initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`flex flex-col max-w-3xl ${alignClass}`}
     >
       {eyebrow && (
-        <div className="mb-3.5 flex items-center gap-3">
-          <span className="h-[1px] w-7 bg-[#C5A059]" aria-hidden="true" />
-          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.24em] text-[#9C7836]">
+        <div className="mb-4 flex items-center gap-3">
+          <motion.span
+            initial={prefersReducedMotion ? false : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="h-[1px] w-8 origin-left bg-[#C5A059]"
+            aria-hidden="true"
+          />
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#9C7836]">
             {eyebrow}
           </span>
         </div>
       )}
 
-      <h2 className="font-heading text-2xl min-[380px]:text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl leading-[1.12] text-[#252525]">
+      <h2 className="font-serif text-3xl min-[380px]:text-4xl font-medium tracking-tight sm:text-5xl lg:text-[52px] leading-[1.1] text-[#252525]">
         {title}{" "}
         {accentWord && (
-          <span className="font-serif font-normal italic text-[#C5A059]">
+          <span className="italic font-normal text-[#9C7836]">
             {accentWord}
           </span>
         )}
       </h2>
 
       {description && (
-        <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#5F6368]">
+        <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#5F6368] font-normal">
           {description}
         </p>
       )}
