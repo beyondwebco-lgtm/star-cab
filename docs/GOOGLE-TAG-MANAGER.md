@@ -4,7 +4,8 @@
 - **Container Loader:** `src/components/analytics/GoogleTagManager.tsx`
 - **GTM Container ID:** `GTM-MJQ4ZB39` (`NEXT_PUBLIC_GTM_ID`) — **single tracking management layer** (no direct `gtag.js` loader on the site, preventing duplicate GA4/Google Ads tags).
 - **GA4 Measurement ID (Configured inside GTM):** `G-HRW49G268H` (`send_page_view: false`)
-- **Google Ads Tag ID (Verify & Configure inside GTM):** `AW-8939319495`
+- **Google Ads Customer ID:** `893-931-9495`
+- **Google Ads Tag ID (Configure inside GTM):** `AW-18623156736`
 - **Consent Mode v2:** Initialized via `starcabs-consent-init` BEFORE GTM loads (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` default to `denied` until user consent is granted via `ConsentBanner`).
 
 ## 2. GTM Configuration Matrix
@@ -26,7 +27,8 @@
 | `DLV - campaign_name` | Data Layer Variable | `campaign_name` |
 | `DLV - environment` | Data Layer Variable | `environment` |
 | `Const - GA4 Measurement ID` | Constant | `G-HRW49G268H` |
-| `Const - Google Ads ID` | Constant | `AW-8939319495` |
+| `Const - Google Ads ID` | Constant | `AW-18623156736` |
+| `Const - Ads Conversion ID` | Constant | `18623156736` |
 
 ### Triggers
 | Trigger Name | Trigger Type | Event Name / Condition |
@@ -50,13 +52,15 @@
 | `Conversion Linker` | Conversion Linker | `All Pages - Initialization` | Stores `_gcl_aw` cookie for attribution |
 | `GA4 - page_view` | GA4 Event | `CE - page_view` | Event Name: `page_view`; Params: `page_path`, `page_title`, `event_id` |
 | `GA4 - Lead & Engagement Events` | GA4 Event | `CE - vehicle_select`, `CE - book_now_click`, `CE - booking_start`, `CE - booking_form_submit`, `CE - phone_click`, `CE - whatsapp_click`, `CE - click_directions`, `CE - form_error` | Event Name: `{{Event}}`; Include DLVs (`event_id`, `vehicle_category`, `vehicle_name`, `trip_type`, `button_location`, `contact_method`, `lead_type`) |
-| `Ads Conv - Booking Form Submit` | Google Ads Conversion Tracking | `CE - booking_form_submit` | Conversion ID: `AW-8939319495`, Label: `<MISSING - retrieve from Google Ads>`; Order ID: `{{DLV - event_id}}` |
-| `Ads Conv - Phone Click` | Google Ads Conversion Tracking | `CE - phone_click` | Conversion ID: `AW-8939319495`, Label: `<MISSING - retrieve from Google Ads>`; Order ID: `{{DLV - event_id}}` |
-| `Ads Conv - WhatsApp Click` | Google Ads Conversion Tracking | `CE - whatsapp_click` | Conversion ID: `AW-8939319495`, Label: `<MISSING - retrieve from Google Ads>`; Order ID: `{{DLV - event_id}}` |
+| `Ads Conv - Phone Click` | Google Ads Conversion Tracking | `CE - phone_click` | Conversion ID: `18623156736`, Conversion Label: `p9pkCOW3ssodEICkm7BF`; Order ID: `{{DLV - event_id}}`; Secondary, Count One |
+| `Ads Conv - WhatsApp Click` | Google Ads Conversion Tracking | `CE - whatsapp_click` | Conversion ID: `18623156736`, Conversion Label: `umzPCPWPssodEICkm7BF`; Order ID: `{{DLV - event_id}}`; Secondary, Count One |
 
-## 3. Manual GTM Steps
+## 3. Manual GTM Steps (or Import `docs/gtm-container-GTM-MJQ4ZB39.json`)
 1. Open Google Tag Manager (`GTM-MJQ4ZB39`).
-2. Enable **Consent Overview** in Container Settings (`Admin -> Container Settings -> Enable consent overview`).
-3. Create the Variables, Triggers, and Tags listed above.
-4. Retrieve the exact Conversion Labels from Google Ads (`AW-8939319495`) before publishing the Google Ads Conversion tags.
-5. Verify in **GTM Preview (Tag Assistant)** and publish.
+2. Either import `docs/gtm-container-GTM-MJQ4ZB39.json` via **Admin -> Import Container** (Merge/Overwrite carefully after inspecting existing tags) or create the Variables, Triggers, and Tags listed above manually.
+3. Enable **Consent Overview** in Container Settings (`Admin -> Container Settings -> Enable consent overview`).
+4. Verify in **GTM Preview (Tag Assistant)** that:
+   - `Google Tag - Ads Config` (`AW-18623156736`) and `Conversion Linker` fire once on initialization.
+   - `Ads Conv - Phone Click` (`18623156736` / `p9pkCOW3ssodEICkm7BF`) fires **only** on `phone_click`.
+   - `Ads Conv - WhatsApp Click` (`18623156736` / `umzPCPWPssodEICkm7BF`) fires **only** on `whatsapp_click`.
+5. Publish the GTM container version.

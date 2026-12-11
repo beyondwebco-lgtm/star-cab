@@ -388,6 +388,21 @@ function BookingEnquiryFormInner({
       { dedupeKey: `booking_form_submit:${signature}`, dedupeWindowMs: 60000 }
     );
 
+    trackEvent(
+      "whatsapp_click",
+      {
+        button_location: `${formLocation}_submit`,
+        contact_method: "whatsapp",
+        lead_type: "whatsapp_enquiry_initiated",
+        vehicle_category: sanitizedPayload.vehicleCategory,
+        vehicle_type: sanitizedPayload.vehicleCategory,
+        vehicle_name: sanitizedPayload.preferredVehicle,
+        trip_type: sanitizedPayload.travelType,
+        service_type: sanitizedPayload.travelType,
+      },
+      { dedupeKey: `whatsapp_click:${signature}`, dedupeWindowMs: 60000 }
+    );
+
     window.open(url, "_blank", "noopener,noreferrer");
 
     setTimeout(() => {

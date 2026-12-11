@@ -7,6 +7,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { VehicleCard } from "@/components/sections/VehicleCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbJsonLd } from "@/lib/seo";
+import { TrackedAnchor } from "@/components/analytics/TrackedLink";
 
 interface FleetCategoryPageViewProps {
   categoryId: Exclude<FleetCategoryId, "all" | "self-drive">;
@@ -108,33 +109,47 @@ export function FleetCategoryPageView({
               <h2 className="font-serif text-2xl font-medium text-[#08090B]">
                 Need Pricing or Custom Itinerary Support?
               </h2>
-              <p className="mt-2 text-sm text-[#141619]">
+              <p className="mt-2 text-sm text-[#C1C5CC]">
                 Speak directly with {BUSINESS.name} for current vehicle
                 availability and booking terms.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a
+              <TrackedAnchor
                 href={BUSINESS.phoneHref}
+                eventName="phone_click"
+                eventParams={{
+                  button_location: `fleet_category_${categoryId}`,
+                  contact_method: "phone",
+                  lead_type: "phone_call_initiated",
+                  vehicle_category: breadcrumbLabel,
+                }}
                 className="btn-gold-shine inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>{BUSINESS.phoneDisplay}</span>
-              </a>
-              <a
+              </TrackedAnchor>
+              <TrackedAnchor
                 href={buildWhatsAppUrl(
                   `Hello Star Cab's, I would like to enquire about ${breadcrumbLabel} availability and pricing.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#202328] px-6 py-3 text-xs sm:text-sm font-semibold text-[#08090B] hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#F8FAFC] transition-colors"
+                eventName="whatsapp_click"
+                eventParams={{
+                  button_location: `fleet_category_${categoryId}`,
+                  contact_method: "whatsapp",
+                  lead_type: "whatsapp_enquiry_initiated",
+                  vehicle_category: breadcrumbLabel,
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#202328] px-6 py-3 text-xs sm:text-sm font-semibold text-[#F8FAFC] hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#08090B] transition-colors"
               >
                 <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                 <span>WhatsApp</span>
-              </a>
+              </TrackedAnchor>
               <Link
                 href="/#quick-booking"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#202328] px-6 py-3 text-xs sm:text-sm font-semibold text-[#08090B] hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#F8FAFC] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#202328] px-6 py-3 text-xs sm:text-sm font-semibold text-[#F8FAFC] hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#08090B] transition-colors"
               >
                 <span>Booking Form</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

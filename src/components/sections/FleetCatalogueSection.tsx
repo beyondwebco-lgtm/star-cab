@@ -12,6 +12,7 @@ import {
 import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VehicleCard } from "@/components/sections/VehicleCard";
+import { trackEvent } from "@/lib/analytics";
 
 interface FleetCatalogueSectionProps {
   initialCategory?: FleetCategoryId;
@@ -145,6 +146,14 @@ export function FleetCatalogueSection({
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("whatsapp_click", {
+                        button_location: "fleet_self_drive_panel",
+                        contact_method: "whatsapp",
+                        lead_type: "whatsapp_enquiry_initiated",
+                        vehicle_category: "Self-Drive Cars",
+                      })
+                    }
                     className="inline-flex items-center gap-2 rounded-full border border-[#F8FAFC] bg-transparent px-6 py-3 text-sm font-semibold text-[#F8FAFC] hover:bg-[#F8FAFC] hover:text-black transition-colors"
                   >
                     <MessageCircle className="h-4 w-4 text-emerald-700" aria-hidden="true" />
@@ -152,6 +161,14 @@ export function FleetCatalogueSection({
                   </a>
                   <a
                     href={BUSINESS.phoneHref}
+                    onClick={() =>
+                      trackEvent("phone_click", {
+                        button_location: "fleet_self_drive_panel",
+                        contact_method: "phone",
+                        lead_type: "phone_call_initiated",
+                        vehicle_category: "Self-Drive Cars",
+                      })
+                    }
                     className="inline-flex items-center gap-2 rounded-full border border-[#F8FAFC] bg-transparent px-6 py-3 text-sm font-semibold text-[#F8FAFC] hover:bg-[#F8FAFC] hover:text-black transition-colors"
                   >
                     <Phone className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />

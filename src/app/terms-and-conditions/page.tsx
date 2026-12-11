@@ -3,6 +3,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { BUSINESS } from "@/data/business";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
+import { TrackedAnchor } from "@/components/analytics/TrackedLink";
 
 export const metadata: Metadata = buildMetadata({
   title: "Terms & Conditions | Star Cab's",
@@ -116,12 +117,18 @@ export default function TermsPage() {
             <p>
               {BUSINESS.name} · Founder: {BUSINESS.founder} · {BUSINESS.address} ·
               Phone:{" "}
-              <a
+              <TrackedAnchor
                 href={BUSINESS.primaryPhoneHref}
+                eventName="phone_click"
+                eventParams={{
+                  button_location: "terms_and_conditions",
+                  contact_method: "phone",
+                  lead_type: "phone_call_initiated",
+                }}
                 className="font-semibold text-[#F8FAFC] underline decoration-[#D4AF37] hover:text-[#D4AF37]"
               >
                 {BUSINESS.primaryPhoneDisplay}
-              </a>
+              </TrackedAnchor>
             </p>
           </div>
         </div>

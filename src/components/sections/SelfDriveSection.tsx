@@ -8,6 +8,7 @@ import { buildWhatsAppUrl } from "@/data/business";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/RevealText";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { trackEvent } from "@/lib/analytics";
 
 const BOOKING_STEPS = [
   {
@@ -118,6 +119,14 @@ export function SelfDriveSection() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("whatsapp_click", {
+                      button_location: "self_drive_section",
+                      contact_method: "whatsapp",
+                      lead_type: "whatsapp_enquiry_initiated",
+                      vehicle_category: "Self-Drive Cars",
+                    })
+                  }
                   className="btn-gold-shine inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold"
                 >
                   <KeyRound className="h-4 w-4" aria-hidden="true" />
