@@ -16,20 +16,33 @@ import { VehicleCard } from "@/components/sections/VehicleCard";
 interface FleetCatalogueSectionProps {
   initialCategory?: FleetCategoryId;
   showCategoryLinks?: boolean;
+  compactHome?: boolean;
 }
+
+const COMPACT_HOME_HIDDEN_IDS = new Set([
+  "toyota-innova-crysta-6",
+  "tempo-traveller-16",
+  "sml-ultra-luxury-27",
+  "luxury-bus-40",
+]);
 
 export function FleetCatalogueSection({
   initialCategory = "all",
   showCategoryLinks = true,
+  compactHome = false,
 }: FleetCatalogueSectionProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<FleetCategoryId>(initialCategory);
 
   const filteredVehicles = useMemo(() => {
-    if (selectedCategory === "all") return VEHICLES;
+    if (selectedCategory === "all") {
+      return compactHome
+        ? VEHICLES.filter((v) => !COMPACT_HOME_HIDDEN_IDS.has(v.id))
+        : VEHICLES;
+    }
     if (selectedCategory === "self-drive") return [];
     return VEHICLES.filter((v) => v.categoryId === selectedCategory);
-  }, [selectedCategory]);
+  }, [selectedCategory, compactHome]);
 
   const activeCategoryMeta = FLEET_CATEGORIES.find(
     (c) => c.id === selectedCategory
@@ -154,7 +167,7 @@ export function FleetCatalogueSection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3 }}
-              className="mt-10 flex overflow-x-auto snap-x snap-mandatory gap-5 -mx-4 px-4 pb-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-7"
+              className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:gap-7"
             >
               {filteredVehicles.map((vehicle, index) => (
                 <VehicleCard
@@ -167,7 +180,7 @@ export function FleetCatalogueSection({
           )}
         </AnimatePresence>
 
-        <p className="mt-8 text-xs text-[#737780]">
+        <p className="mt-8 text-xs text-[#252525]">
           * Vehicle photographs shown are representative imagery. Contact{" "}
           {BUSINESS.name} at {BUSINESS.phoneDisplay} for actual vehicle photos,
           pricing, and availability.

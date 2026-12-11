@@ -12,7 +12,7 @@ export function LuxuryShowcaseSection() {
   const luxuryVehicles = VEHICLES.filter((v) => v.categoryId === "luxury");
 
   return (
-    <section className="relative py-20 lg:py-28 bg-[#0D1838] text-[#F8F1E4] border-t border-[#D4A24A]/30 overflow-hidden">
+    <section className="relative py-20 lg:py-28 bg-[#142B42] text-[#FFFFFF] border-t border-[#C5A059]/35 overflow-hidden">
       <div
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-80 w-[700px] rounded-full bg-[#1D3A8A]/30 blur-[140px]"
         aria-hidden="true"
@@ -40,7 +40,7 @@ export function LuxuryShowcaseSection() {
           </Reveal>
         </div>
 
-        <div className="mt-12 flex overflow-x-auto snap-x snap-mandatory gap-5 -mx-4 px-4 pb-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-7">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:gap-7">
           {luxuryVehicles.map((vehicle, index) => (
             <VehicleCard
               key={vehicle.id}
@@ -51,7 +51,7 @@ export function LuxuryShowcaseSection() {
           ))}
         </div>
 
-        <p className="mt-8 text-xs text-[#F8F1E4]/75">
+        <p className="mt-8 text-xs text-[#E5EBF2]">
           Note: Brand-level luxury listings represent marque availability. Specific
           model trim and colour availability are confirmed directly at the time
           of enquiry.

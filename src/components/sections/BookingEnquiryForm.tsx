@@ -396,22 +396,22 @@ function BookingEnquiryFormInner({
   };
 
   const inputBase =
-    "w-full min-w-0 max-w-full rounded-xl border bg-[#F8F1E4]/70 px-3.5 sm:px-4 py-3 text-sm text-[#14182B] placeholder:text-[#4A5168] transition-colors focus:bg-[#FDF9F1] focus:outline-none focus:ring-2 focus:ring-[#1D3A8A]";
+    "w-full min-w-0 max-w-full min-h-[48px] rounded-xl border bg-[#FFFFFF] px-3.5 sm:px-4 py-3 text-base sm:text-sm text-[#252525] placeholder:text-[#5F6368] transition-colors focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#142B42]";
 
   const getFieldClass = (field: keyof FormValues) =>
     `${inputBase} ${
-      errors[field] ? "border-[#B3202E] focus:ring-[#B3202E]" : "border-[#D4A24A]/40"
+      errors[field] ? "border-[#B3202E] focus:ring-[#B3202E]" : "border-[#C5A059]/45"
     }`;
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#D4A24A]/40 border-t-4 border-t-[#D4A24A] bg-[#FDF9F1] p-5 sm:p-8 lg:p-10 shadow-[0_20px_55px_rgba(13,24,56,0.09)]"
+      className="rounded-2xl border border-[#C5A059]/40 border-t-4 border-t-[#C5A059] bg-[#FFFFFF] p-5 sm:p-8 lg:p-10 text-[#252525] shadow-[0_20px_55px_rgba(13,24,56,0.18)]"
       aria-label="Star Cab's Booking Enquiry Form"
     >
-      <div className="mb-6 pb-5 border-b border-[#D4A24A]/30">
-        <h3 className="font-serif text-2xl font-medium text-[#14182B]">
+      <div className="mb-6 pb-5 border-b border-[#E5EBF2]">
+        <h3 className="font-serif text-2xl font-medium text-[#142B42]">
           Booking Enquiry Form
         </h3>
         <p className="mt-1.5 text-sm text-[#4A5168]">
@@ -914,13 +914,13 @@ function BookingEnquiryFormInner({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="btn-gold-shine inline-flex flex-1 items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-semibold disabled:opacity-60 cursor-pointer"
+          className="btn-gold-shine inline-flex flex-1 min-h-[50px] items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-[#142B42] disabled:opacity-60 cursor-pointer"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>
             {isSubmitting
-              ? "Preparing WhatsApp Enquiry..."
-              : "Send Enquiry via WhatsApp"}
+              ? "Preparing WhatsApp Quote..."
+              : "Get Quote on WhatsApp"}
           </span>
         </button>
 
@@ -933,9 +933,9 @@ function BookingEnquiryFormInner({
               lead_type: "phone_call_initiated",
             })
           }
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0D1838]/35 bg-transparent px-6 py-4 text-sm font-semibold text-[#0D1838] hover:bg-[#0D1838] hover:text-[#F8F1E4] transition-colors"
+          className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#142B42]/35 bg-transparent px-6 py-3.5 text-sm font-semibold text-[#142B42] hover:bg-[#142B42] hover:text-white transition-colors"
         >
-          <Phone className="h-4 w-4 text-[#85580F]" aria-hidden="true" />
+          <Phone className="h-4 w-4 text-[#9C7836]" aria-hidden="true" />
           <span>Call {BUSINESS.phoneDisplay}</span>
         </a>
       </div>

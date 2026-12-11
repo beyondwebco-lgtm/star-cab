@@ -135,7 +135,7 @@ export function WhyChooseSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="relative py-20 lg:py-28 bg-[#0D1838] text-[#F8F1E4] overflow-hidden">
+    <section className="relative py-20 lg:py-28 bg-[#142B42] text-[#FFFFFF] overflow-hidden">
       <div
         className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#1D3A8A]/35 blur-[130px]"
         aria-hidden="true"
@@ -180,10 +180,10 @@ export function WhyChooseSection() {
                   )}
                 </div>
 
-                <h3 className="font-serif text-lg font-medium text-[#F8F1E4]">
+                <h3 className="font-serif text-lg font-medium text-[#FFFFFF]">
                   {reason.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#F8F1E4]/80">
+                <p className="mt-2 text-sm leading-relaxed text-[#E5EBF2]">
                   {reason.description}
                 </p>
               </motion.div>

@@ -15,7 +15,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="bg-[#0D1838] text-[#F8F1E4] border-t-2 border-[#D4A24A]/65 pb-20 md:pb-0">
+    <footer className="bg-[#142B42] text-[#FFFFFF] border-t-2 border-[#C5A059]/65 pb-20 md:pb-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Business Information */}
@@ -39,12 +39,12 @@ export function Footer() {
                 </p>
               </div>
             </div>
-            <p className="text-sm leading-relaxed text-[#E5EBF2]/80 mb-4">
+            <p className="text-sm leading-relaxed text-[#E5EBF2] mb-4">
               Professional car rentals, luxury chauffeur-driven travel, self-drive
               cars, and 5-to-50-seater group transportation serving Alwal,
               Secunderabad, and Hyderabad for {BUSINESS.experienceLabel}.
             </p>
-            <div className="space-y-1 text-xs text-[#E5EBF2]/75">
+            <div className="space-y-1 text-xs text-[#E5EBF2]">
               <p>
                 <span className="text-white font-medium">Founder:</span>{" "}
                 {BUSINESS.founder}
@@ -65,7 +65,7 @@ export function Footer() {
             <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A24A] mb-5">
               Quick Links
             </h3>
-            <ul className="space-y-3 text-sm text-[#E5EBF2]/80">
+            <ul className="space-y-3 text-sm text-[#E5EBF2]">
               <li>
                 <Link href="/" className="hover:text-[#D4A24A] transition-colors">
                   Home
@@ -109,7 +109,7 @@ export function Footer() {
             <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A24A] mb-5">
               Vehicle Categories
             </h3>
-            <ul className="space-y-3 text-sm text-[#E5EBF2]/80">
+            <ul className="space-y-3 text-sm text-[#E5EBF2]">
               <li>
                 <Link
                   href="/fleet/sedans"
@@ -166,7 +166,7 @@ export function Footer() {
             <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A24A] mb-5">
               Contact Information
             </h3>
-            <div className="space-y-4 text-sm text-[#E5EBF2]/85">
+            <div className="space-y-4 text-sm text-[#E5EBF2]">
               <div className="flex items-start gap-3">
                 <MapPin
                   className="h-4 w-4 text-[#D4A24A] shrink-0 mt-1"
@@ -201,7 +201,7 @@ export function Footer() {
                       contact_method: "phone",
                       lead_type: "phone_call_initiated",
                     }}
-                    className="block text-xs text-[#E5EBF2]/75 hover:text-[#D4A24A] transition-colors"
+                    className="block text-xs text-[#E5EBF2] hover:text-[#C5A059] transition-colors"
                   >
                     Alt: {BUSINESS.secondaryPhoneDisplay}
                   </TrackedAnchor>
@@ -270,13 +270,13 @@ export function Footer() {
             <p className="font-serif text-base italic text-[#D4A24A]">
               {BUSINESS.tagline}
             </p>
-            <p className="text-xs text-[#E5EBF2]/70">
+            <p className="text-xs text-[#E5EBF2]">
               &copy; {currentYear} {BUSINESS.name}. All rights reserved.
               Alwal, Hyderabad, Telangana.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#E5EBF2]/80">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-[#E5EBF2]">
             <Link
               href="/privacy-policy"
               className="hover:text-[#D4A24A] transition-colors"

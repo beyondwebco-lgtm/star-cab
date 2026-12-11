@@ -35,7 +35,7 @@ export default function HomePage() {
       {/* 4. About Star Cab's */}
       <AboutSection compact />
       {/* 5. Explore Our Fleet */}
-      <FleetCatalogueSection />
+      <FleetCatalogueSection compactHome />
       {/* 6. Transportation Services */}
       <ServicesSection />
       {/* 7. Why Choose Star Cab's */}

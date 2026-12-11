@@ -9,19 +9,19 @@ export function FinalBookingCtaSection() {
   );
 
   return (
-    <section className="py-16 lg:py-24 bg-[#0D1838] text-[#F8F1E4] border-t border-[#D4A24A]/35">
+    <section className="py-16 lg:py-24 bg-[#142B42] text-[#FFFFFF] border-t border-[#C5A059]/40">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-[#D4A24A]/40 bg-[#13224D] p-8 sm:p-12 lg:p-14 text-center text-[#F8F1E4] shadow-[0_24px_60px_rgba(5,10,28,0.4)]">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D4A24A]">
+        <div className="rounded-3xl border border-[#C5A059]/45 bg-[#1B3552] p-8 sm:p-12 lg:p-14 text-center text-[#FFFFFF] shadow-[0_24px_60px_rgba(5,10,28,0.4)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A059]">
             Ready When You Are
           </p>
-          <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#F8F1E4]">
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#FFFFFF]">
             Reserve Your Next{" "}
-            <span className="italic font-normal text-[#D4A24A]">
+            <span className="italic font-normal text-[#C5A059]">
               Journey Today.
             </span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#F8F1E4]/80">
+          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#E5EBF2]">
             From airport transfers and local errands in Alwal &amp; Secunderabad
             to luxury wedding cars and 50-seater group coaches, our team is
             ready to assist.

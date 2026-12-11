@@ -199,7 +199,7 @@ export function HeroSection() {
 
   return (
     <section
-      className={`relative text-[#14182B] pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 border-b border-[#D4A24A]/35 overflow-hidden transition-colors duration-700 ${currentSlide.sectionBgClass}`}
+      className={`relative text-[#252525] pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-18 border-b border-[#C5A059]/35 overflow-hidden transition-colors duration-700 ${currentSlide.sectionBgClass}`}
       aria-label="Featured Vehicle Showcase"
     >
       {/* Soft Royal Blue Glow Behind Slider */}
@@ -219,15 +219,15 @@ export function HeroSection() {
               </span>
             </div>
 
-            <h1 className="font-serif text-4xl min-[380px]:text-5xl sm:text-6xl font-medium tracking-tight text-[#14182B] leading-[1.06]">
+            <h1 className="font-serif text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-tight text-[#252525] leading-[1.08]">
               Every Journey.{" "}
-              <span className="block italic font-normal bg-gradient-to-r from-[#85580F] via-[#B47D24] to-[#85580F] bg-clip-text text-transparent mt-1">
+              <span className="block italic font-normal text-[#9C7836] mt-1">
                 A Class Apart.
               </span>
             </h1>
 
             {/* Animated Active Vehicle Metadata */}
-            <div className="mt-7 min-h-[126px] border-l-2 border-[#D4A24A] pl-5">
+            <div className="mt-5 sm:mt-7 min-h-[104px] sm:min-h-[120px] border-l-2 border-[#C5A059] pl-4 sm:pl-5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentSlide.id}
@@ -309,11 +309,7 @@ export function HeroSection() {
                       fill
                       priority={activeSlide === 0}
                       sizes="(max-width: 1024px) 100vw, 58vw"
-                      className={
-                        currentSlide.imageFit === "contain"
-                          ? "object-contain p-6 sm:p-10"
-                          : "object-cover object-center"
-                      }
+                      className="object-contain p-3 sm:p-6"
                     />
                   </motion.div>
                 </AnimatePresence>

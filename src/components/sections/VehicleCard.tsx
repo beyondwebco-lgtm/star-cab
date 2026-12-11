@@ -44,26 +44,26 @@ export function VehicleCard({
         delay: Math.min(index * 0.08, 0.4),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group flex flex-col shrink-0 w-[82vw] sm:w-auto snap-start overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:border-[#D4A24A] ${
+      className={`group flex flex-col w-full overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A059] ${
         darkSurface
-          ? "border-[#D4A24A]/35 bg-[#13224D] text-[#F8F1E4] shadow-[0_18px_40px_rgba(5,10,28,0.4)] hover:shadow-[0_20px_48px_rgba(212,162,74,0.2)]"
-          : "border-[#D4A24A]/40 bg-[#FDF9F1] text-[#14182B] shadow-[0_16px_38px_rgba(13,24,56,0.07)] hover:shadow-[0_20px_48px_rgba(212,162,74,0.18)]"
+          ? "border-[#C5A059]/40 bg-[#142B42] text-[#FFFFFF] shadow-[0_18px_40px_rgba(5,10,28,0.4)] hover:shadow-[0_20px_48px_rgba(197,160,89,0.22)]"
+          : "border-[#C5A059]/45 bg-[#FFFFFF] text-[#252525] shadow-[0_16px_38px_rgba(20,43,66,0.08)] hover:shadow-[0_20px_48px_rgba(197,160,89,0.2)]"
       }`}
     >
       {/* Image Container */}
       <div
-        className={`relative aspect-[4/3] w-full overflow-hidden ${studioBackdrop}`}
+        className={`relative w-full overflow-hidden ${
+          vehicle.categoryId === "buses" || vehicle.categoryId === "tempo"
+            ? "aspect-[16/10]"
+            : "aspect-[4/3]"
+        } ${studioBackdrop}`}
       >
         <Image
           src={vehicle.image}
           alt={vehicle.imageAlt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className={`${
-            vehicle.imageFit === "contain"
-              ? "object-contain p-4"
-              : `object-cover ${vehicle.imagePositionClass || "object-center"}`
-          } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+          className="object-contain p-3 sm:p-4 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
 
         {/* Category & Seating Badges */}
@@ -90,7 +90,7 @@ export function VehicleCard({
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3
           className={`font-serif text-xl sm:text-[22px] font-medium tracking-tight ${
-            darkSurface ? "text-[#F8F1E4]" : "text-[#14182B]"
+            darkSurface ? "text-[#FFFFFF]" : "text-[#142B42]"
           }`}
         >
           {vehicle.name}
@@ -98,7 +98,7 @@ export function VehicleCard({
 
         <p
           className={`mt-2.5 text-sm leading-relaxed flex-1 ${
-            darkSurface ? "text-[#F8F1E4]/80" : "text-[#4A5168]"
+            darkSurface ? "text-[#E5EBF2]" : "text-[#252525]"
           }`}
         >
           {vehicle.summary}
@@ -107,12 +107,12 @@ export function VehicleCard({
         {/* Pricing Notice */}
         <div
           className={`mt-4 pt-4 border-t ${
-            darkSurface ? "border-[#D4A24A]/25" : "border-[#D4A24A]/30"
+            darkSurface ? "border-[#C5A059]/30" : "border-[#C5A059]/30"
           }`}
         >
           <p
             className={`text-xs font-semibold ${
-              darkSurface ? "text-[#D4A24A]" : "text-[#85580F]"
+              darkSurface ? "text-[#F5EFE6]" : "text-[#9C7836]"
             }`}
           >
             Contact for Pricing &amp; Availability
