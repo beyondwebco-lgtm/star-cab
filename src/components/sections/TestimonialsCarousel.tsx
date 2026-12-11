@@ -29,7 +29,7 @@ export function TestimonialsCarousel({
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-[#E5EBF2] text-[#252525] border-t border-[#D9C5AC]/50">
+    <section className="py-20 lg:py-28 bg-[#F8F1E4] text-[#14182B] border-b border-[#D4A24A]/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
@@ -43,7 +43,7 @@ export function TestimonialsCarousel({
               type="button"
               onClick={() => scrollByCard("prev")}
               aria-label="Previous testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6DEC8] bg-white text-[#252525] hover:border-[#252525]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0D1838]/30 bg-[#FDF9F1] text-[#0D1838] hover:bg-[#0D1838] hover:text-[#F8F1E4]"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -51,7 +51,7 @@ export function TestimonialsCarousel({
               type="button"
               onClick={() => scrollByCard("next")}
               aria-label="Next testimonial"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6DEC8] bg-white text-[#252525] hover:border-[#252525]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0D1838]/30 bg-[#FDF9F1] text-[#0D1838] hover:bg-[#0D1838] hover:text-[#F8F1E4]"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -65,17 +65,17 @@ export function TestimonialsCarousel({
           {reviews.map((review) => (
             <article
               key={review.id}
-              className="min-w-[85%] sm:min-w-[46%] lg:min-w-[31%] snap-start rounded-2xl border border-[#E6DEC8] bg-white p-7 shadow-sm"
+              className="min-w-[85%] sm:min-w-[46%] lg:min-w-[31%] snap-start rounded-2xl border border-[#D4A24A]/40 bg-[#FDF9F1] p-7 shadow-[0_16px_38px_rgba(13,24,56,0.07)]"
             >
-              <Quote className="h-6 w-6 text-[#C5A059] mb-4" aria-hidden="true" />
-              <p className="text-sm sm:text-base leading-relaxed text-[#434852]">
+              <Quote className="h-6 w-6 text-[#D4A24A] mb-4" aria-hidden="true" />
+              <p className="text-sm sm:text-base leading-relaxed text-[#4A5168]">
                 &ldquo;{review.quote}&rdquo;
               </p>
-              <div className="mt-6 pt-4 border-t border-[#F1F2F4]">
-                <p className="font-heading text-sm font-semibold text-[#252525]">
+              <div className="mt-6 pt-4 border-t border-[#D4A24A]/30">
+                <p className="font-heading text-sm font-semibold text-[#14182B]">
                   {review.author}
                 </p>
-                <p className="text-xs text-[#737780]">{review.roleOrTrip}</p>
+                <p className="text-xs text-[#4A5168]">{review.roleOrTrip}</p>
               </div>
             </article>
           ))}

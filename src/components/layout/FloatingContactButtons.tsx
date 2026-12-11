@@ -42,9 +42,9 @@ export function FloatingContactButtons() {
         }
         aria-label={`Call ${BUSINESS.name} at ${BUSINESS.primaryPhoneDisplay}`}
         title={`Call ${BUSINESS.primaryPhoneDisplay}`}
-        className="group relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#C5A059] text-white shadow-[0_8px_24px_rgba(37,37,37,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-[#9C7836] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2"
+        className="group relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#D4A24A] to-[#B47D24] text-white shadow-[0_8px_24px_rgba(13,24,56,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D3A8A] focus-visible:ring-offset-2"
       >
-        <span className="pointer-events-none absolute right-full mr-3 hidden sm:inline-flex whitespace-nowrap rounded-full border border-[#E6DEC8] bg-white px-3 py-1.5 text-xs font-semibold text-[#252525] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="pointer-events-none absolute right-full mr-3 hidden sm:inline-flex whitespace-nowrap rounded-full border border-[#D4A24A]/45 bg-[#FDF9F1] px-3 py-1.5 text-xs font-semibold text-[#14182B] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
           Call {BUSINESS.primaryPhoneDisplay}
         </span>
         <Phone className="h-5 w-5 text-white" aria-hidden="true" />
@@ -64,9 +64,9 @@ export function FloatingContactButtons() {
         }
         aria-label={`Chat with ${BUSINESS.name} on WhatsApp`}
         title="Enquire on WhatsApp"
-        className="group relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,37,37,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-[#1EBE5D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+        className="group relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(13,24,56,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-[#1EBE5D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
       >
-        <span className="pointer-events-none absolute right-full mr-3 hidden sm:inline-flex whitespace-nowrap rounded-full border border-[#E6DEC8] bg-white px-3 py-1.5 text-xs font-semibold text-[#252525] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="pointer-events-none absolute right-full mr-3 hidden sm:inline-flex whitespace-nowrap rounded-full border border-[#D4A24A]/45 bg-[#FDF9F1] px-3 py-1.5 text-xs font-semibold text-[#14182B] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
           WhatsApp Enquiry
         </span>
         <WhatsAppLogo className="h-5 w-5 text-white" />

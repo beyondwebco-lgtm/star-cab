@@ -92,7 +92,7 @@ export function ServicesSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-gradient-to-b from-[#FFFFFF] via-[#E5EBF2]/45 to-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8]">
+    <section className="py-20 lg:py-28 bg-[#F8F1E4] text-[#14182B] border-b border-[#D4A24A]/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -103,7 +103,7 @@ export function ServicesSection() {
           />
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#252525] hover:text-[#9C7836] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D1838] hover:text-[#85580F] transition-colors shrink-0"
           >
             <span>Explore All 12 Services</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function ServicesSection() {
                 className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14 items-center"
               >
                 <div className={isReversed ? "lg:col-span-6 lg:order-2" : "lg:col-span-6"}>
-                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E6DEC8] bg-[#FAF8F3] shadow-sm">
+                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#D4A24A]/40 bg-[#F1E4CB] shadow-[0_18px_40px_rgba(13,24,56,0.08)]">
                     <Image
                       src={pillar.image}
                       alt={pillar.imageAlt}
@@ -137,24 +137,24 @@ export function ServicesSection() {
 
                 <div className={isReversed ? "lg:col-span-6 lg:order-1" : "lg:col-span-6"}>
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="h-[1px] w-6 bg-[#C5A059]" aria-hidden="true" />
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9C7836]">
+                    <span className="h-[1px] w-6 bg-[#D4A24A]" aria-hidden="true" />
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#85580F]">
                       {pillar.eyebrow}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-[#252525] leading-tight">
+                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-[#14182B] leading-tight">
                     {pillar.title}
                   </h3>
 
-                  <p className="mt-4 text-base leading-relaxed text-[#5F6368]">
+                  <p className="mt-4 text-base leading-relaxed text-[#4A5168]">
                     {pillar.description}
                   </p>
 
                   <div className="mt-7 flex flex-wrap items-center gap-4">
                     <Link
                       href={pillar.enquiryHref}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#C5A059] px-6 py-3 text-xs sm:text-sm font-semibold text-[#252525] transition-colors hover:bg-[#9C7836] hover:text-white"
+                      className="btn-gold-shine inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold"
                     >
                       <span>Enquire Now</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -162,7 +162,7 @@ export function ServicesSection() {
 
                     <Link
                       href={pillar.href}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#252525] hover:text-[#9C7836] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D1838] hover:text-[#85580F] transition-colors"
                     >
                       <span>{pillar.ctaLabel}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -175,8 +175,8 @@ export function ServicesSection() {
         </div>
 
         {/* Minimal Editorial Directory of All 12 Services */}
-        <div className="mt-20 pt-14 border-t border-[#E6DEC8]">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9C7836] mb-6">
+        <div className="mt-20 pt-14 border-t border-[#D4A24A]/35">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#85580F] mb-6">
             Complete Service Directory
           </p>
           <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -188,20 +188,20 @@ export function ServicesSection() {
                 <Link
                   key={service.id}
                   href={enquiryHref}
-                  className="group flex items-center justify-between border-b border-[#E6DEC8] py-3.5 text-sm transition-colors hover:border-[#C5A059]"
+                  className="group flex items-center justify-between border-b border-[#D4A24A]/30 py-3.5 text-sm transition-colors hover:border-[#D4A24A]"
                 >
-                  <span className="font-medium text-[#252525] group-hover:text-[#9C7836] transition-colors">
+                  <span className="font-medium text-[#14182B] group-hover:text-[#85580F] transition-colors">
                     {service.title}
                   </span>
                   <ArrowUpRight
-                    className="h-4 w-4 text-[#9C7836] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                    className="h-4 w-4 text-[#85580F] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
                     aria-hidden="true"
                   />
                 </Link>
               );
             })}
           </div>
-          <p className="mt-6 text-xs text-[#5F6368]">
+          <p className="mt-6 text-xs text-[#4A5168]">
             * Specific service scope, vehicle suitability, and scheduling terms
             are confirmed directly with Star Cab&apos;s prior to dispatch.
           </p>

@@ -76,10 +76,10 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie and Analytics Consent"
-      className="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-5 md:max-w-md z-50 rounded-2xl border border-[#E6DEC8] bg-white/95 p-5 text-[#252525] shadow-[0_20px_50px_rgba(32,33,36,0.14)] backdrop-blur-xl"
+      className="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-5 md:max-w-md z-50 rounded-2xl border border-[#D4A24A]/45 bg-[#FDF9F1]/95 p-5 text-[#14182B] shadow-[0_20px_50px_rgba(13,24,56,0.16)] backdrop-blur-xl"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C5A059]">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#85580F]">
           <Shield className="h-4 w-4" aria-hidden="true" />
           <span>Privacy &amp; Analytics</span>
         </div>
@@ -143,14 +143,14 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={handleAcceptAll}
-          className="flex-1 rounded-full bg-[#C5A059] px-4 py-2 text-xs font-semibold text-[#252525] hover:bg-[#9C7836] hover:text-white transition-colors"
+          className="btn-gold-shine flex-1 rounded-full px-4 py-2 text-xs font-semibold"
         >
           Accept All
         </button>
         <button
           type="button"
           onClick={handleEssentialOnly}
-          className="rounded-full border border-[#E6DEC8] bg-[#FAF8F3] px-3.5 py-2 text-xs font-medium text-[#252525] hover:border-[#252525] transition-colors"
+          className="rounded-full border border-[#0D1838]/30 bg-transparent px-3.5 py-2 text-xs font-medium text-[#0D1838] hover:bg-[#0D1838] hover:text-[#F8F1E4] transition-colors"
         >
           Essential Only
         </button>

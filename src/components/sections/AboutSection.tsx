@@ -14,7 +14,7 @@ interface AboutSectionProps {
 
 export function AboutSection({ compact = false }: AboutSectionProps) {
   return (
-    <section className="py-20 lg:py-28 bg-gradient-to-br from-[#F5EFE6] via-[#F7F1E7] to-[#EBDFCC] text-[#252525] border-b border-[#D9C5AC]/70">
+    <section className="py-20 lg:py-28 bg-[#F8F1E4] text-[#14182B] border-b border-[#D4A24A]/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
           {/* Left Editorial Narrative */}
@@ -25,14 +25,14 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
               accentWord="Defined by Comfort."
             />
 
-            <Reveal delay={0.1} className="mt-7 space-y-5 text-base sm:text-lg leading-relaxed text-[#5F6368]">
+            <Reveal delay={0.1} className="mt-7 space-y-5 text-base sm:text-lg leading-relaxed text-[#4A5168]">
               <p>
                 Established on{" "}
-                <strong className="font-semibold text-[#252525]">
+                <strong className="font-semibold text-[#14182B]">
                   {BUSINESS.establishedDate}
                 </strong>{" "}
                 by{" "}
-                <strong className="font-semibold text-[#252525]">
+                <strong className="font-semibold text-[#14182B]">
                   {BUSINESS.founder}
                 </strong>
                 , {BUSINESS.name} has been providing professional travel and
@@ -53,46 +53,46 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
 
             <Reveal
               delay={0.2}
-              className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5 pt-8 border-t border-[#D9C5AC]"
+              className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5 pt-8 border-t border-[#D4A24A]/35"
             >
               <div className="flex items-start gap-3">
                 <Calendar
-                  className="h-5 w-5 text-[#9C7836] shrink-0 mt-0.5"
+                  className="h-5 w-5 text-[#85580F] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-heading text-sm font-semibold text-[#252525]">
+                  <p className="font-heading text-sm font-semibold text-[#14182B]">
                     Est. {BUSINESS.establishedDate}
                   </p>
-                  <p className="text-xs text-[#5F6368] mt-0.5">
+                  <p className="text-xs text-[#4A5168] mt-0.5">
                     Verified heritage in Hyderabad
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Award
-                  className="h-5 w-5 text-[#9C7836] shrink-0 mt-0.5"
+                  className="h-5 w-5 text-[#85580F] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-heading text-sm font-semibold text-[#252525]">
+                  <p className="font-heading text-sm font-semibold text-[#14182B]">
                     {BUSINESS.experienceLabel} Experience
                   </p>
-                  <p className="text-xs text-[#5F6368] mt-0.5">
+                  <p className="text-xs text-[#4A5168] mt-0.5">
                     Dedicated travel service
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin
-                  className="h-5 w-5 text-[#9C7836] shrink-0 mt-0.5"
+                  className="h-5 w-5 text-[#85580F] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-heading text-sm font-semibold text-[#252525]">
+                  <p className="font-heading text-sm font-semibold text-[#14182B]">
                     Alwal &amp; Secunderabad
                   </p>
-                  <p className="text-xs text-[#5F6368] mt-0.5">
+                  <p className="text-xs text-[#4A5168] mt-0.5">
                     Serving across Telangana
                   </p>
                 </div>
@@ -103,7 +103,7 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
               <Reveal delay={0.25} className="mt-8">
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-2 text-sm font-semibold text-[#252525] hover:text-[#9C7836] transition-colors"
+                  className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0D1838] hover:text-[#85580F] transition-colors"
                 >
                   <span>Read Our Story &amp; Heritage</span>
                   <ArrowRight
@@ -120,7 +120,7 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
             <Reveal delay={0.15}>
               <div className="relative">
                 {/* Primary Automotive Cabin / Chauffeur Photo */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#D9C5AC] bg-white shadow-sm">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#D4A24A]/45 bg-[#F1E4CB] shadow-[0_18px_40px_rgba(13,24,56,0.08)]">
                   <Image
                     src="/images/interior-luxury.webp"
                     alt="Executive chauffeur-driven luxury vehicle interior at Star Cab's Hyderabad"
@@ -131,9 +131,9 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
                 </div>
 
                 {/* Founder Portrait & Editorial Quote Card */}
-                <div className="mt-5 sm:-mt-12 sm:ml-6 relative z-10 rounded-2xl border border-[#D9C5AC] bg-white p-5 sm:p-6 shadow-[0_18px_45px_rgba(20,43,66,0.08)]">
+                <div className="mt-5 sm:-mt-12 sm:ml-6 relative z-10 rounded-2xl border border-[#D4A24A]/45 bg-[#FDF9F1] p-5 sm:p-6 shadow-[0_18px_45px_rgba(13,24,56,0.1)]">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-                    <div className="relative h-24 w-24 sm:h-28 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-[#E6DEC8] bg-[#FAF8F3]">
+                    <div className="relative h-24 w-24 sm:h-28 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-[#D4A24A]/45 bg-[#F1E4CB]">
                       <Image
                         src="/images/founder.webp"
                         alt={`${BUSINESS.founder}, Founder of ${BUSINESS.name}`}
@@ -143,11 +143,11 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
                       />
                     </div>
                     <div>
-                      <p className="font-serif text-base sm:text-lg italic text-[#252525] leading-relaxed">
+                      <p className="font-serif text-base sm:text-lg italic text-[#14182B] leading-relaxed">
                         &ldquo;Every trip deserves punctuality, clean comfort,
                         and a vehicle suited to the occasion.&rdquo;
                       </p>
-                      <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#9C7836]">
+                      <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#85580F]">
                         {BUSINESS.founder} — Founder, Est. 2016
                       </p>
                     </div>

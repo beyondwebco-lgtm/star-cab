@@ -67,7 +67,7 @@ export function GroupTravelSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8]">
+    <section className="py-20 lg:py-28 bg-[#F1E4CB] text-[#14182B] border-b border-[#D4A24A]/35">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left: Heading, Imagery & Categories */}
@@ -110,7 +110,7 @@ export function GroupTravelSection() {
                 {TRAVEL_CATEGORIES.map((category) => (
                   <span
                     key={category}
-                    className="rounded-full border border-[#E6DEC8] bg-white px-3.5 py-1.5 text-xs font-medium text-[#252525]"
+                    className="rounded-full border border-[#D4A24A]/45 bg-[#FDF9F1] px-3.5 py-1.5 text-xs font-medium text-[#14182B]"
                   >
                     {category}
                   </span>
@@ -122,9 +122,9 @@ export function GroupTravelSection() {
               <MagneticButton>
                 <Link
                   href="/contact?category=Luxury+Buses&travelType=Group+Travel#booking"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#C5A059] px-7 py-3.5 text-sm font-semibold text-[#252525] transition-colors hover:bg-[#9C7836] hover:text-white"
+                  className="btn-gold-shine inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold"
                 >
-                  <BusFront className="h-4 w-4 text-[#252525]" aria-hidden="true" />
+                  <BusFront className="h-4 w-4" aria-hidden="true" />
                   <span>Enquire for Group Travel</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -134,17 +134,17 @@ export function GroupTravelSection() {
 
           {/* Right: Animated Capacity Comparison */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#E6DEC8] bg-white p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#E6DEC8]">
+            <div className="rounded-2xl border border-[#D4A24A]/45 bg-[#FDF9F1] p-6 sm:p-8 shadow-[0_18px_40px_rgba(13,24,56,0.08)]">
+              <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#D4A24A]/30">
                 <div>
-                  <h3 className="font-heading text-lg font-semibold text-[#252525]">
+                  <h3 className="font-serif text-lg font-medium text-[#14182B]">
                     Fleet Capacity Comparison
                   </h3>
-                  <p className="text-xs text-[#737780] mt-0.5">
+                  <p className="text-xs text-[#4A5168] mt-0.5">
                     12+1 Tempo Travellers up to 50-Seater Luxury Buses
                   </p>
                 </div>
-                <Users className="h-5 w-5 text-[#C5A059]" aria-hidden="true" />
+                <Users className="h-5 w-5 text-[#85580F]" aria-hidden="true" />
               </div>
 
               <div className="space-y-5">
@@ -152,23 +152,23 @@ export function GroupTravelSection() {
                   <Link
                     key={`${tier.vehicle}-${tier.capacity}`}
                     href={tier.href}
-                    className="group block rounded-xl p-3 -mx-3 transition-colors hover:bg-[#FAF8F3]"
+                    className="group block rounded-xl p-3 -mx-3 transition-colors hover:bg-[#F8F1E4]"
                   >
                     <div className="flex items-center justify-between gap-4 mb-2">
                       <div>
-                        <span className="font-heading text-sm sm:text-base font-semibold text-[#252525] group-hover:text-[#9C7836] transition-colors">
+                        <span className="font-heading text-sm sm:text-base font-semibold text-[#14182B] group-hover:text-[#85580F] transition-colors">
                           {tier.vehicle}
                         </span>
-                        <span className="block text-xs text-[#737780]">
+                        <span className="block text-xs text-[#4A5168]">
                           {tier.idealFor}
                         </span>
                       </div>
-                      <span className="shrink-0 rounded-full bg-[#FAF8F3] border border-[#E6DEC8] px-3 py-1 text-xs font-semibold text-[#C5A059]">
+                      <span className="shrink-0 rounded-full border border-[#D4A24A]/45 bg-[#0D1838] px-3 py-1 text-xs font-semibold text-[#D4A24A]">
                         {tier.capacity}
                       </span>
                     </div>
 
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F1F2F4]">
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F1E4CB]">
                       <motion.div
                         initial={
                           prefersReducedMotion
@@ -182,7 +182,7 @@ export function GroupTravelSection() {
                           delay: idx * 0.08,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="h-full rounded-full bg-gradient-to-r from-[#D5C39A] to-[#C5A059]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#0D1838] via-[#1D3A8A] to-[#D4A24A]"
                       />
                     </div>
                   </Link>

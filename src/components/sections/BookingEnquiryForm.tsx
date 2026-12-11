@@ -396,25 +396,25 @@ function BookingEnquiryFormInner({
   };
 
   const inputBase =
-    "w-full min-w-0 max-w-full rounded-xl border bg-[#FAF8F3] px-3.5 sm:px-4 py-3 text-sm text-[#252525] placeholder:text-[#737780] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C5A059]";
+    "w-full min-w-0 max-w-full rounded-xl border bg-[#F8F1E4]/70 px-3.5 sm:px-4 py-3 text-sm text-[#14182B] placeholder:text-[#4A5168] transition-colors focus:bg-[#FDF9F1] focus:outline-none focus:ring-2 focus:ring-[#1D3A8A]";
 
   const getFieldClass = (field: keyof FormValues) =>
     `${inputBase} ${
-      errors[field] ? "border-red-500 focus:ring-red-400" : "border-[#E6DEC8]"
+      errors[field] ? "border-[#B3202E] focus:ring-[#B3202E]" : "border-[#D4A24A]/40"
     }`;
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#E6DEC8] bg-white p-5 sm:p-8 lg:p-10 shadow-sm"
+      className="rounded-2xl border border-[#D4A24A]/40 border-t-4 border-t-[#D4A24A] bg-[#FDF9F1] p-5 sm:p-8 lg:p-10 shadow-[0_20px_55px_rgba(13,24,56,0.09)]"
       aria-label="Star Cab's Booking Enquiry Form"
     >
-      <div className="mb-6 pb-5 border-b border-[#E6DEC8]">
-        <h3 className="font-heading text-2xl font-semibold text-[#252525]">
+      <div className="mb-6 pb-5 border-b border-[#D4A24A]/30">
+        <h3 className="font-serif text-2xl font-medium text-[#14182B]">
           Booking Enquiry Form
         </h3>
-        <p className="mt-1.5 text-sm text-[#5F6368]">
+        <p className="mt-1.5 text-sm text-[#4A5168]">
           Complete your journey details to generate a structured WhatsApp enquiry
           directly to {BUSINESS.name} ({BUSINESS.whatsappDisplay}).
         </p>
@@ -427,7 +427,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-travelType"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Trip Type <span className="text-red-600">*</span>
+            Trip Type <span className="text-[#B3202E]">*</span>
           </label>
           <select
             id="booking-travelType"
@@ -447,7 +447,7 @@ function BookingEnquiryFormInner({
             ))}
           </select>
           {errors.travelType && (
-            <p id="error-travelType" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-travelType" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.travelType}
             </p>
@@ -460,7 +460,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-passengers"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Number of Passengers <span className="text-red-600">*</span>
+            Number of Passengers <span className="text-[#B3202E]">*</span>
           </label>
           <input
             id="booking-passengers"
@@ -477,7 +477,7 @@ function BookingEnquiryFormInner({
             className={getFieldClass("passengers")}
           />
           {errors.passengers && (
-            <p id="error-passengers" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-passengers" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.passengers}
             </p>
@@ -490,7 +490,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-vehicleCategory"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Vehicle Category <span className="text-red-600">*</span>
+            Vehicle Category <span className="text-[#B3202E]">*</span>
           </label>
           <select
             id="booking-vehicleCategory"
@@ -512,7 +512,7 @@ function BookingEnquiryFormInner({
             ))}
           </select>
           {errors.vehicleCategory && (
-            <p id="error-vehicleCategory" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-vehicleCategory" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.vehicleCategory}
             </p>
@@ -525,7 +525,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-preferredVehicle"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Preferred Vehicle <span className="text-red-600">*</span>
+            Preferred Vehicle <span className="text-[#B3202E]">*</span>
           </label>
           <input
             id="booking-preferredVehicle"
@@ -549,7 +549,7 @@ function BookingEnquiryFormInner({
             ))}
           </datalist>
           {errors.preferredVehicle && (
-            <p id="error-preferredVehicle" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-preferredVehicle" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.preferredVehicle}
             </p>
@@ -562,7 +562,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-pickupLocation"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Pickup Location <span className="text-red-600">*</span>
+            Pickup Location <span className="text-[#B3202E]">*</span>
           </label>
           <input
             id="booking-pickupLocation"
@@ -580,7 +580,7 @@ function BookingEnquiryFormInner({
             className={getFieldClass("pickupLocation")}
           />
           {errors.pickupLocation && (
-            <p id="error-pickupLocation" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-pickupLocation" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.pickupLocation}
             </p>
@@ -593,7 +593,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-dropLocation"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Drop Location <span className="text-red-600">*</span>
+            Drop Location <span className="text-[#B3202E]">*</span>
           </label>
           <input
             id="booking-dropLocation"
@@ -611,7 +611,7 @@ function BookingEnquiryFormInner({
             className={getFieldClass("dropLocation")}
           />
           {errors.dropLocation && (
-            <p id="error-dropLocation" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-dropLocation" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.dropLocation}
             </p>
@@ -624,7 +624,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-pickupDate"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Pickup Date <span className="text-red-600">*</span>
+            Pickup Date <span className="text-[#B3202E]">*</span>
           </label>
           <input
             id="booking-pickupDate"
@@ -638,7 +638,7 @@ function BookingEnquiryFormInner({
             className={getFieldClass("pickupDate")}
           />
           {errors.pickupDate && (
-            <p id="error-pickupDate" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-pickupDate" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.pickupDate}
             </p>
@@ -651,7 +651,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-pickupTime"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Pickup Time <span className="text-red-600">*</span>
+            Pickup Time <span className="text-[#B3202E]">*</span>
           </label>
           <input
             id="booking-pickupTime"
@@ -665,7 +665,7 @@ function BookingEnquiryFormInner({
             className={getFieldClass("pickupTime")}
           />
           {errors.pickupTime && (
-            <p id="error-pickupTime" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-pickupTime" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.pickupTime}
             </p>
@@ -680,7 +680,7 @@ function BookingEnquiryFormInner({
                 htmlFor="booking-returnDate"
                 className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
               >
-                Return Date <span className="text-red-600">*</span>
+                Return Date <span className="text-[#B3202E]">*</span>
               </label>
               <input
                 id="booking-returnDate"
@@ -695,7 +695,7 @@ function BookingEnquiryFormInner({
                 className={getFieldClass("returnDate")}
               />
               {errors.returnDate && (
-                <p id="error-returnDate" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+                <p id="error-returnDate" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {errors.returnDate}
                 </p>
@@ -707,7 +707,7 @@ function BookingEnquiryFormInner({
                 htmlFor="booking-returnTime"
                 className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
               >
-                Return Time <span className="text-red-600">*</span>
+                Return Time <span className="text-[#B3202E]">*</span>
               </label>
               <input
                 id="booking-returnTime"
@@ -721,7 +721,7 @@ function BookingEnquiryFormInner({
                 className={getFieldClass("returnTime")}
               />
               {errors.returnTime && (
-                <p id="error-returnTime" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+                <p id="error-returnTime" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {errors.returnTime}
                 </p>
@@ -736,7 +736,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-fullName"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Customer Name <span className="text-red-600">*</span>
+            Customer Name <span className="text-[#B3202E]">*</span>
           </label>
           <input
             id="booking-fullName"
@@ -753,7 +753,7 @@ function BookingEnquiryFormInner({
             className={getFieldClass("fullName")}
           />
           {errors.fullName && (
-            <p id="error-fullName" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-fullName" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.fullName}
             </p>
@@ -766,7 +766,7 @@ function BookingEnquiryFormInner({
             htmlFor="booking-mobileNumber"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#252525] mb-2"
           >
-            Mobile Number <span className="text-red-600">*</span>
+            Mobile Number <span className="text-[#B3202E]">*</span>
           </label>
           <input
             id="booking-mobileNumber"
@@ -783,7 +783,7 @@ function BookingEnquiryFormInner({
             className={getFieldClass("mobileNumber")}
           />
           {errors.mobileNumber && (
-            <p id="error-mobileNumber" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-mobileNumber" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.mobileNumber}
             </p>
@@ -812,7 +812,7 @@ function BookingEnquiryFormInner({
             className={getFieldClass("email")}
           />
           {errors.email && (
-            <p id="error-email" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+            <p id="error-email" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-[#B3202E]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {errors.email}
             </p>
@@ -855,12 +855,12 @@ function BookingEnquiryFormInner({
       </div>
 
       {/* Availability Disclaimer */}
-      <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#C5A059]/40 bg-[#C5A059]/10 p-4">
+      <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#D4A24A]/45 bg-[#F1E4CB]/60 p-4">
         <ShieldCheck
-          className="h-5 w-5 text-[#9C7836] shrink-0 mt-0.5"
+          className="h-5 w-5 text-[#85580F] shrink-0 mt-0.5"
           aria-hidden="true"
         />
-        <p className="text-xs leading-relaxed text-[#5F6368]">
+        <p className="text-xs leading-relaxed text-[#4A5168]">
           All bookings are subject to vehicle availability and direct
           confirmation by {BUSINESS.name}. Submitting this form opens a
           pre-filled WhatsApp enquiry to {BUSINESS.whatsappDisplay} and does not
@@ -914,7 +914,7 @@ function BookingEnquiryFormInner({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#C5A059] px-7 py-4 text-sm font-semibold text-[#252525] transition-all hover:bg-[#9C7836] hover:text-white disabled:opacity-60 cursor-pointer"
+          className="btn-gold-shine inline-flex flex-1 items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-semibold disabled:opacity-60 cursor-pointer"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>
@@ -933,9 +933,9 @@ function BookingEnquiryFormInner({
               lead_type: "phone_call_initiated",
             })
           }
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E6DEC8] bg-[#FAF8F3] px-6 py-4 text-sm font-semibold text-[#252525] hover:border-[#C5A059] transition-colors"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0D1838]/35 bg-transparent px-6 py-4 text-sm font-semibold text-[#0D1838] hover:bg-[#0D1838] hover:text-[#F8F1E4] transition-colors"
         >
-          <Phone className="h-4 w-4 text-[#C5A059]" aria-hidden="true" />
+          <Phone className="h-4 w-4 text-[#85580F]" aria-hidden="true" />
           <span>Call {BUSINESS.phoneDisplay}</span>
         </a>
       </div>
