@@ -168,6 +168,7 @@
 
 .marquee-container:hover .animate-marquee,
 .marquee-container:hover .animate-marquee-slow,
+.marquee-container:focus-within .animate-marquee-slow,
 .marquee-container:active .animate-marquee-slow {
   animation-play-state: paused;
 }

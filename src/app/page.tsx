@@ -10,6 +10,7 @@ import { LuxuryShowcaseSection } from "@/components/sections/LuxuryShowcaseSecti
 import { WeddingEventSection } from "@/components/sections/WeddingEventSection";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
 import { GoogleReviewsMarquee } from "@/components/sections/GoogleReviewsMarquee";
+import { CustomerReviewsMarquee } from "@/components/sections/CustomerReviewsMarquee";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalBookingCtaSection } from "@/components/sections/FinalBookingCtaSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -45,6 +46,7 @@ export default function HomePage() {
       {/* 9. Customer Testimonials & Google Reviews (hidden until verified reviews are provided) */}
       <TestimonialsCarousel />
       <GoogleReviewsMarquee />
+      <CustomerReviewsMarquee />
       {/* 10. Frequently Asked Questions */}
       <FaqSection />
       {/* 11. Final Booking CTA */}
