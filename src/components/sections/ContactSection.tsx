@@ -13,7 +13,7 @@ export function ContactSection() {
   return (
     <section
       id="booking"
-      className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525] border-t border-[#E6DEC8]"
+      className="py-20 lg:py-28 bg-gradient-to-b from-[#E5EBF2]/55 via-[#F2F5F9] to-[#E5EBF2]/70 text-[#252525] border-t border-[#D9C5AC]/60"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading

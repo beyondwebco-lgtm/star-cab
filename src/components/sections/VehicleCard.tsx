@@ -29,6 +29,17 @@ export function VehicleCard({
     vehicle.name + (vehicle.seatingCapacity ? ` (${vehicle.seatingCapacity})` : "")
   )}&category=${encodeURIComponent(vehicle.categoryLabel)}`;
 
+  const categoryBackdropMap: Record<string, string> = {
+    sedans: "bg-gradient-to-b from-[#EEF3F8] to-[#E5EBF2]",
+    suvs: "bg-gradient-to-b from-[#EDF2F7] to-[#E0E8F1]",
+    luxury: "bg-gradient-to-b from-[#FAF5EB] to-[#F5EFE6]",
+    tempo: "bg-gradient-to-b from-[#F4EFE6] to-[#EAE0D0]",
+    buses: "bg-gradient-to-b from-[#EBF0F6] to-[#DCE4EE]",
+  };
+
+  const studioBackdrop =
+    vehicle.imageBgClass || categoryBackdropMap[vehicle.categoryId] || "bg-[#FAF8F3]";
+
   return (
     <motion.article
       initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
@@ -39,13 +50,11 @@ export function VehicleCard({
         delay: Math.min(index * 0.05, 0.25),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group flex flex-col shrink-0 w-[82vw] sm:w-auto snap-start overflow-hidden rounded-xl border border-[#E6DEC8] bg-white text-[#252525] transition-all duration-300 hover:border-[#C5A059] hover:shadow-[0_18px_45px_rgba(37,37,37,0.07)]"
+      className="group flex flex-col shrink-0 w-[82vw] sm:w-auto snap-start overflow-hidden rounded-xl border border-[#D9C5AC]/80 bg-white text-[#252525] transition-all duration-300 hover:border-[#C5A059] hover:shadow-[0_18px_45px_rgba(20,43,66,0.09)]"
     >
       {/* Image Container */}
       <div
-        className={`relative aspect-[4/3] w-full overflow-hidden ${
-          vehicle.imageBgClass ? vehicle.imageBgClass : "bg-[#FAF8F3]"
-        }`}
+        className={`relative aspect-[4/3] w-full overflow-hidden ${studioBackdrop}`}
       >
         <Image
           src={vehicle.image}

@@ -36,7 +36,7 @@ export function FleetCatalogueSection({
   );
 
   return (
-    <section id="fleet" className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525] border-t border-[#E6DEC8]">
+    <section id="fleet" className="py-20 lg:py-28 bg-[#FFFFFF] text-[#252525]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

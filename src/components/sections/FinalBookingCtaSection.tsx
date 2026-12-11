@@ -11,17 +11,17 @@ export function FinalBookingCtaSection() {
   return (
     <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-[#E6DEC8] bg-[#FAF8F3] p-8 sm:p-12 lg:p-14 text-center shadow-sm">
+        <div className="rounded-3xl border border-[#C5A059]/35 bg-gradient-to-br from-[#142B42] via-[#193552] to-[#112438] p-8 sm:p-12 lg:p-14 text-center text-white shadow-[0_24px_60px_rgba(20,43,66,0.16)]">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A059]">
             Ready When You Are
           </p>
-          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#252525]">
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white">
             Reserve Your Next{" "}
-            <span className="font-serif font-normal italic text-[#C5A059]">
+            <span className="italic font-normal text-[#C5A059]">
               Journey Today.
             </span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#5F6368]">
+          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#E5EBF2]/85">
             From airport transfers and local errands in Alwal &amp; Secunderabad
             to luxury wedding cars and 50-seater group coaches, our team is
             ready to assist.
@@ -50,9 +50,9 @@ export function FinalBookingCtaSection() {
                 contact_method: "whatsapp",
                 lead_type: "whatsapp_enquiry_initiated",
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E6DEC8] bg-white px-7 py-3.5 text-sm font-semibold text-[#252525] hover:border-[#C5A059] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white hover:border-[#C5A059] hover:bg-white/15 transition-colors"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
               <span>WhatsApp Enquiry</span>
             </TrackedAnchor>
 
@@ -64,7 +64,7 @@ export function FinalBookingCtaSection() {
                 contact_method: "phone",
                 lead_type: "phone_call_initiated",
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E6DEC8] bg-white px-7 py-3.5 text-sm font-semibold text-[#252525] hover:border-[#C5A059] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white hover:border-[#C5A059] hover:bg-white/15 transition-colors"
             >
               <Phone className="h-4 w-4 text-[#C5A059]" aria-hidden="true" />
               <span>Call {BUSINESS.primaryPhoneDisplay}</span>

@@ -29,7 +29,7 @@ export function TestimonialsCarousel({
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525]">
+    <section className="py-20 lg:py-28 bg-[#E5EBF2] text-[#252525] border-t border-[#D9C5AC]/50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading

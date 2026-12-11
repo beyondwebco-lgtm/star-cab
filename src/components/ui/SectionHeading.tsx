@@ -18,11 +18,14 @@ export function SectionHeading({
   accentWord,
   description,
   align = "left",
+  theme = "light",
 }: SectionHeadingProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const alignClass =
     align === "center" ? "text-center mx-auto items-center" : "text-left items-start";
+
+  const isDark = theme === "dark";
 
   return (
     <motion.div
@@ -42,23 +45,39 @@ export function SectionHeading({
             className="h-[1px] w-8 origin-left bg-[#C5A059]"
             aria-hidden="true"
           />
-          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#9C7836]">
+          <span
+            className={`text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.26em] ${
+              isDark ? "text-[#C5A059]" : "text-[#9C7836]"
+            }`}
+          >
             {eyebrow}
           </span>
         </div>
       )}
 
-      <h2 className="font-serif text-3xl min-[380px]:text-4xl font-medium tracking-tight sm:text-5xl lg:text-[52px] leading-[1.1] text-[#252525]">
+      <h2
+        className={`font-serif text-3xl min-[380px]:text-4xl font-medium tracking-tight sm:text-5xl lg:text-[52px] leading-[1.1] ${
+          isDark ? "text-white" : "text-[#252525]"
+        }`}
+      >
         {title}{" "}
         {accentWord && (
-          <span className="italic font-normal text-[#9C7836]">
+          <span
+            className={`italic font-normal ${
+              isDark ? "text-[#C5A059]" : "text-[#9C7836]"
+            }`}
+          >
             {accentWord}
           </span>
         )}
       </h2>
 
       {description && (
-        <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#5F6368] font-normal">
+        <p
+          className={`mt-5 text-base sm:text-lg leading-relaxed font-normal ${
+            isDark ? "text-[#E5EBF2]/85" : "text-[#5F6368]"
+          }`}
+        >
           {description}
         </p>
       )}

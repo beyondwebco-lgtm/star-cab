@@ -12,7 +12,7 @@ export function LuxuryShowcaseSection() {
   const luxuryVehicles = VEHICLES.filter((v) => v.categoryId === "luxury");
 
   return (
-    <section className="relative py-20 lg:py-28 bg-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8] overflow-hidden">
+    <section className="relative py-20 lg:py-28 bg-gradient-to-b from-[#FAF8F3] via-[#F5EFE6] to-[#FAF8F3] text-[#252525] border-t border-[#D9C5AC]/60 overflow-hidden">
       <div
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-80 w-[700px] rounded-full bg-[#C5A059]/8 blur-[130px]"
         aria-hidden="true"

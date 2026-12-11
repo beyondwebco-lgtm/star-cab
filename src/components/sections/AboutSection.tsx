@@ -14,7 +14,7 @@ interface AboutSectionProps {
 
 export function AboutSection({ compact = false }: AboutSectionProps) {
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#252525]">
+    <section className="py-20 lg:py-28 bg-gradient-to-br from-[#F5EFE6] via-[#F7F1E7] to-[#EBDFCC] text-[#252525] border-b border-[#D9C5AC]/70">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
           {/* Left Editorial Narrative */}
@@ -53,7 +53,7 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
 
             <Reveal
               delay={0.2}
-              className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5 pt-8 border-t border-[#E6DEC8]"
+              className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5 pt-8 border-t border-[#D9C5AC]"
             >
               <div className="flex items-start gap-3">
                 <Calendar
@@ -120,7 +120,7 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
             <Reveal delay={0.15}>
               <div className="relative">
                 {/* Primary Automotive Cabin / Chauffeur Photo */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E6DEC8] bg-[#FAF8F3] shadow-sm">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#D9C5AC] bg-white shadow-sm">
                   <Image
                     src="/images/interior-luxury.webp"
                     alt="Executive chauffeur-driven luxury vehicle interior at Star Cab's Hyderabad"
@@ -131,7 +131,7 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
                 </div>
 
                 {/* Founder Portrait & Editorial Quote Card */}
-                <div className="mt-5 sm:-mt-12 sm:ml-6 relative z-10 rounded-2xl border border-[#E6DEC8] bg-white p-5 sm:p-6 shadow-[0_18px_45px_rgba(37,37,37,0.08)]">
+                <div className="mt-5 sm:-mt-12 sm:ml-6 relative z-10 rounded-2xl border border-[#D9C5AC] bg-white p-5 sm:p-6 shadow-[0_18px_45px_rgba(20,43,66,0.08)]">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-5">
                     <div className="relative h-24 w-24 sm:h-28 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-[#E6DEC8] bg-[#FAF8F3]">
                       <Image

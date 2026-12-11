@@ -92,7 +92,7 @@ export function ServicesSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8]">
+    <section className="py-20 lg:py-28 bg-gradient-to-b from-[#FFFFFF] via-[#E5EBF2]/45 to-[#FFFFFF] text-[#252525] border-t border-[#E6DEC8]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

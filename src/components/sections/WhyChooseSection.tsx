@@ -114,13 +114,18 @@ export function WhyChooseSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525] border-t border-[#E6DEC8]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative py-20 lg:py-28 bg-gradient-to-br from-[#142B42] via-[#193552] to-[#112438] text-white overflow-hidden">
+      <div
+        className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#C5A059]/12 blur-[130px]"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="The Star Cab's Standard"
           title="Why Choose"
           accentWord="Star Cab's?"
           description="Built on punctuality, authentic service, and a versatile fleet engineered for every scale of travel."
+          theme="dark"
         />
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -136,10 +141,10 @@ export function WhyChooseSection() {
                   duration: 0.5,
                   delay: Math.min(idx * 0.05, 0.35),
                 }}
-                className="rounded-2xl border border-[#E6DEC8] bg-white p-6 transition-all hover:border-[#C5A059] hover:shadow-sm"
+                className="rounded-2xl border border-[#C5A059]/25 bg-white/[0.05] p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#C5A059]/65 hover:bg-white/[0.08]"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F3] text-[#C5A059]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C5A059]/40 bg-[#142B42] text-[#C5A059]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   {reason.metric && (
@@ -152,10 +157,10 @@ export function WhyChooseSection() {
                   )}
                 </div>
 
-                <h3 className="font-heading text-base font-semibold text-[#252525]">
+                <h3 className="font-serif text-lg font-medium text-white">
                   {reason.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5F6368]">
+                <p className="mt-2 text-sm leading-relaxed text-[#E5EBF2]/80">
                   {reason.description}
                 </p>
               </motion.div>

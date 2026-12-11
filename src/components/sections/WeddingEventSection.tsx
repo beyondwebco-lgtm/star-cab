@@ -19,7 +19,7 @@ const WEDDING_MARQUES = [
 
 export function WeddingEventSection() {
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF8F3] text-[#252525] border-t border-[#E6DEC8]">
+    <section className="py-20 lg:py-28 bg-gradient-to-br from-[#F5EFE6] via-[#EFE5D5] to-[#E5D6BE] text-[#252525] border-t border-[#D9C5AC]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-center">
           <div className="lg:col-span-6">
