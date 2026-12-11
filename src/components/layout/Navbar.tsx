@@ -84,10 +84,10 @@ export function Navbar() {
               />
             </div>
             <div className="hidden min-[420px]:flex lg:hidden xl:flex flex-col">
-              <span className="font-heading text-base xl:text-lg font-semibold tracking-tight text-[#10243A] leading-tight">
+              <span className="font-serif text-lg xl:text-xl font-bold tracking-tight text-[#10243A] leading-tight">
                 Star Cab&apos;s
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563EB]">
                 Est. 2016 · Hyderabad
               </span>
             </div>
@@ -96,7 +96,7 @@ export function Navbar() {
           {/* Desktop Single-Line Navigation */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex items-center lg:gap-5 xl:gap-7"
+            className="hidden lg:flex items-center lg:gap-5 xl:gap-7 font-serif"
           >
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
@@ -104,9 +104,9 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative py-2 text-[13px] xl:text-sm font-medium tracking-wide transition-colors duration-200 whitespace-nowrap ${
+                  className={`relative py-2 text-sm xl:text-[15px] font-bold tracking-wide transition-colors duration-200 whitespace-nowrap ${
                     active
-                      ? "text-[#10243A] font-semibold"
+                      ? "text-[#10243A]"
                       : "text-[#1E293B] hover:text-[#2563EB]"
                   }`}
                 >
@@ -134,7 +134,7 @@ export function Navbar() {
                   lead_type: "phone_call_initiated",
                 })
               }
-              className="flex items-center gap-2 rounded-full border border-slate-200 xl:border-0 px-3 py-2 xl:p-0 text-sm font-semibold text-[#10243A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] whitespace-nowrap"
+              className="flex items-center gap-2 rounded-full border border-slate-200 xl:border-0 px-3 py-2 xl:p-0 font-serif text-sm xl:text-[15px] font-bold text-[#10243A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] whitespace-nowrap"
               aria-label={`Call Star Cab's at ${BUSINESS.phoneDisplay}`}
               title={`Call ${BUSINESS.phoneDisplay}`}
             >
@@ -150,7 +150,7 @@ export function Navbar() {
                     button_location: "navbar_desktop",
                   })
                 }
-                className="btn-gold-shine inline-flex items-center justify-center rounded-full px-5 xl:px-6 py-2.5 text-[13px] xl:text-sm font-semibold shadow-xs whitespace-nowrap"
+                className="btn-gold-shine inline-flex items-center justify-center rounded-full px-5 xl:px-6 py-2.5 font-serif text-sm xl:text-[15px] font-bold shadow-xs whitespace-nowrap"
               >
                 Book Now
               </Link>
@@ -200,7 +200,7 @@ export function Navbar() {
             transition={{ duration: 0.22 }}
             className="fixed inset-0 z-40 bg-[#FFFFFF] backdrop-blur-xl lg:hidden pt-24 pb-28 px-6 overflow-y-auto text-[#1E293B]"
           >
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-1 font-serif">
               {NAV_LINKS.map((link, idx) => {
                 const active = isActive(link.href);
                 return (
@@ -213,8 +213,8 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setOpenForPath(null)}
-                      className={`flex items-center justify-between border-b border-slate-200 py-4 text-lg font-medium ${
-                        active ? "text-[#2563EB] font-semibold" : "text-[#1E293B]"
+                      className={`flex items-center justify-between border-b border-slate-200 py-4 text-xl font-bold ${
+                        active ? "text-[#2563EB]" : "text-[#10243A]"
                       }`}
                     >
                       <span>{link.label}</span>
