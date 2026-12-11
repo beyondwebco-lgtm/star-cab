@@ -55,21 +55,21 @@ export function PageHero({
 
         <div className="flex items-center gap-3 mb-4">
           <span className="h-[2px] w-7 bg-[#C5A059]" aria-hidden="true" />
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#2563EB]">
+          <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#2563EB]">
             {eyebrow}
           </span>
         </div>
 
-        <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-[#10243A] max-w-4xl leading-[1.08]">
+        <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#10243A] max-w-4xl leading-[1.08]">
           {title}{" "}
           {accentWord && (
-            <span className="font-serif font-normal italic text-[#2563EB]">
+            <span className="inline-block rounded-lg bg-[#DBEAFE] px-2.5 py-0.5 font-serif font-bold text-[#10243A]">
               {accentWord}
             </span>
           )}
         </h1>
 
-        <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#1E293B]">
+        <p className="mt-5 max-w-2xl text-base sm:text-lg lg:text-xl font-medium leading-relaxed text-[#1E293B]">
           {description}
         </p>
       </div>

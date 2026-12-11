@@ -411,10 +411,10 @@ function BookingEnquiryFormInner({
       aria-label="Star Cab's Booking Enquiry Form"
     >
       <div className="mb-6 pb-5 border-b border-slate-200">
-        <h3 className="font-serif text-2xl font-medium text-[#10243A]">
+        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#10243A]">
           Booking Enquiry Form
         </h3>
-        <p className="mt-1.5 text-sm text-[#334155]">
+        <p className="mt-1.5 text-sm sm:text-base font-medium text-[#1E293B]">
           Complete your journey details to generate a structured WhatsApp enquiry
           directly to {BUSINESS.name} ({BUSINESS.whatsappDisplay}).
         </p>
@@ -914,9 +914,9 @@ function BookingEnquiryFormInner({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="btn-gold-shine inline-flex flex-1 min-h-[50px] items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-[#10243A] disabled:opacity-60 cursor-pointer"
+          className="btn-gold-shine inline-flex flex-1 min-h-[52px] items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold text-[#10243A] disabled:opacity-60 cursor-pointer"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
           <span>
             {isSubmitting
               ? "Preparing WhatsApp Quote..."
@@ -933,7 +933,7 @@ function BookingEnquiryFormInner({
               lead_type: "phone_call_initiated",
             })
           }
-          className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#10243A] bg-[#FFFFFF] px-6 py-3.5 text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-[#10243A] bg-[#FFFFFF] px-6 py-3.5 text-base font-bold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
         >
           <Phone className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
           <span>Call {BUSINESS.phoneDisplay}</span>

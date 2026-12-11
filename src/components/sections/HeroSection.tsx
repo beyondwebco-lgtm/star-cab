@@ -214,20 +214,20 @@ export function HeroSection() {
           <div className="lg:col-span-5">
             <div className="mb-5 flex items-center gap-3">
               <span className="h-[2px] w-8 bg-[#C5A059]" aria-hidden="true" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#2563EB]">
+              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#2563EB]">
                 Alwal · Secunderabad · Hyderabad
               </span>
             </div>
 
-            <h1 className="font-serif text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-tight text-[#10243A] leading-[1.08]">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight text-[#10243A] leading-[1.08]">
               Every Journey.{" "}
-              <span className="block italic font-normal text-[#2563EB] mt-1">
+              <span className="inline-block rounded-lg bg-[#DBEAFE] px-3 py-1 font-bold text-[#10243A] mt-2">
                 A Class Apart.
               </span>
             </h1>
 
             {/* Animated Active Vehicle Metadata */}
-            <div className="mt-5 sm:mt-7 min-h-[104px] sm:min-h-[120px] border-l-2 border-[#C5A059] pl-4 sm:pl-5">
+            <div className="mt-6 sm:mt-8 min-h-[110px] sm:min-h-[128px] border-l-4 border-[#C5A059] pl-4 sm:pl-5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentSlide.id}
@@ -237,18 +237,18 @@ export function HeroSection() {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+                    <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#2563EB]">
                       {currentSlide.category}
                     </span>
-                    <span className="text-[#C5A059]">•</span>
-                    <span className="text-[11px] font-medium text-[#334155]">
+                    <span className="text-[#C5A059] font-bold">•</span>
+                    <span className="text-xs sm:text-sm font-semibold text-[#10243A]">
                       {currentSlide.seating}
                     </span>
                   </div>
-                  <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-medium text-[#10243A]">
+                  <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#10243A]">
                     {currentSlide.name}
                   </h2>
-                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#1E293B]">
+                  <p className="mt-2 text-base sm:text-lg font-medium leading-relaxed text-[#1E293B]">
                     {currentSlide.description}
                   </p>
                 </motion.div>
@@ -260,15 +260,15 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={handleBookYourRide}
-                className="btn-gold-shine inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 text-sm font-semibold shadow-sm cursor-pointer"
+                className="btn-gold-shine inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 text-base font-bold shadow-sm cursor-pointer"
               >
-                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                <CalendarCheck className="h-5 w-5" aria-hidden="true" />
                 <span>Book Your Ride</span>
               </button>
 
               <Link
                 href="/fleet"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#10243A] bg-[#FFFFFF] px-7 py-4 text-sm font-semibold text-[#10243A] transition-all duration-300 hover:bg-[#10243A] hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#10243A] bg-[#FFFFFF] px-7 py-4 text-base font-bold text-[#10243A] transition-all duration-300 hover:bg-[#10243A] hover:text-white"
               >
                 <span>Explore Fleet</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -398,7 +398,7 @@ export function HeroSection() {
             return (
               <div
                 key={item.label}
-                className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#10243A]"
+                className="flex items-center gap-3 text-sm sm:text-base font-bold text-[#10243A]"
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF] text-[#2563EB]">
                   <Icon className="h-4 w-4" aria-hidden="true" />

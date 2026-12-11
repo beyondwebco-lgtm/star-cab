@@ -32,7 +32,7 @@ export function FaqSection() {
                   aria-controls={`faq-panel-${faq.id}`}
                   className="flex w-full items-center justify-between gap-4 text-left py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
                 >
-                  <span className="font-heading text-base sm:text-lg font-semibold text-[#10243A]">
+                  <span className="font-heading text-base sm:text-lg font-bold text-[#10243A]">
                     {faq.question}
                   </span>
                   <span
@@ -60,7 +60,7 @@ export function FaqSection() {
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-3 pb-1 text-sm sm:text-base leading-relaxed text-[#334155]">
+                      <p className="pt-3 pb-1 text-base leading-relaxed font-medium text-[#1E293B]">
                         {faq.answer}
                       </p>
                     </motion.div>

@@ -25,7 +25,7 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
               accentWord="Defined by Comfort."
             />
 
-            <Reveal delay={0.1} className="mt-7 space-y-5 text-base sm:text-lg leading-relaxed text-[#1E293B]">
+            <Reveal delay={0.1} className="mt-7 space-y-5 text-base sm:text-lg lg:text-xl font-medium leading-relaxed text-[#1E293B]">
               <p>
                 Established on{" "}
                 <strong className="font-semibold text-[#10243A]">
@@ -143,11 +143,11 @@ export function AboutSection({ compact = false }: AboutSectionProps) {
                       />
                     </div>
                     <div>
-                      <p className="font-serif text-base sm:text-lg italic text-[#10243A] leading-relaxed">
+                      <p className="font-serif text-lg sm:text-xl font-semibold italic text-[#10243A] leading-relaxed">
                         &ldquo;Every trip deserves punctuality, clean comfort,
                         and a vehicle suited to the occasion.&rdquo;
                       </p>
-                      <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#2563EB]">
+                      <p className="mt-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#2563EB]">
                         {BUSINESS.founder} — Founder, Est. 2016
                       </p>
                     </div>

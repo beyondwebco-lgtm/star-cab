@@ -75,7 +75,7 @@ function SampleReviewCard({ review }: { review: SampleReview }) {
           ))}
         </div>
 
-        <p className="text-sm sm:text-[15px] leading-relaxed text-[#1E293B]">
+        <p className="text-base leading-relaxed font-medium text-[#1E293B]">
           &ldquo;{review.text}&rdquo;
         </p>
       </div>

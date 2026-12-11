@@ -180,10 +180,10 @@ export function WhyChooseSection() {
                   )}
                 </div>
 
-                <h3 className="font-serif text-lg font-medium text-[#FFFFFF]">
+                <h3 className="font-serif text-xl font-bold text-[#FFFFFF]">
                   {reason.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#F1F5F9]">
+                <p className="mt-2.5 text-sm sm:text-base font-medium leading-relaxed text-[#F1F5F9]">
                   {reason.description}
                 </p>
               </motion.div>

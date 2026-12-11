@@ -121,10 +121,10 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
                       className="h-5 w-5 text-[#2563EB] mb-3"
                       aria-hidden="true"
                     />
-                    <h3 className="font-heading text-base font-semibold text-[#10243A]">
+                    <h3 className="font-heading text-lg font-bold text-[#10243A]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                    <p className="mt-2 text-sm sm:text-base font-medium leading-relaxed text-[#1E293B]">
                       {item.detail}
                     </p>
                   </div>
@@ -223,10 +223,10 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A059]">
               Direct Enquiry
             </p>
-            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-semibold text-[#FFFFFF]">
+            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#FFFFFF]">
               Request Availability &amp; Tariff
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#F1F5F9]">
+            <p className="mt-3 text-base sm:text-lg font-medium text-[#F1F5F9]">
               Submit your journey details to generate a structured WhatsApp
               enquiry directly to {BUSINESS.name}, or call{" "}
               <TrackedAnchor
@@ -278,10 +278,10 @@ export function LandingPageTemplate({ config }: LandingPageTemplateProps) {
                 key={faq.question}
                 className="rounded-2xl border border-slate-200 bg-[#F1F5F9] p-6"
               >
-                <h3 className="font-heading text-base sm:text-lg font-semibold text-[#10243A]">
+                <h3 className="font-heading text-base sm:text-lg font-bold text-[#10243A]">
                   {faq.question}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
+                <p className="mt-2.5 text-sm sm:text-base font-medium leading-relaxed text-[#1E293B]">
                   {faq.answer}
                 </p>
               </div>

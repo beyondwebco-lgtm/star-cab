@@ -46,7 +46,7 @@ export function SectionHeading({
             aria-hidden="true"
           />
           <span
-            className={`text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.26em] ${
+            className={`text-xs sm:text-sm font-bold uppercase tracking-[0.2em] sm:tracking-[0.24em] ${
               isDark ? "text-[#C5A059]" : "text-[#2563EB]"
             }`}
           >
@@ -56,15 +56,17 @@ export function SectionHeading({
       )}
 
       <h2
-        className={`font-serif text-3xl min-[380px]:text-4xl font-medium tracking-tight sm:text-5xl lg:text-[52px] leading-[1.1] ${
+        className={`font-serif text-3xl min-[380px]:text-4xl font-bold tracking-tight sm:text-5xl lg:text-[56px] leading-[1.1] ${
           isDark ? "text-[#FFFFFF]" : "text-[#10243A]"
         }`}
       >
         {title}{" "}
         {accentWord && (
           <span
-            className={`italic font-normal ${
-              isDark ? "text-[#C5A059]" : "text-[#2563EB]"
+            className={`font-bold ${
+              isDark
+                ? "text-[#C5A059]"
+                : "inline-block rounded-lg bg-[#DBEAFE] px-2.5 py-0.5 text-[#10243A]"
             }`}
           >
             {accentWord}
@@ -74,7 +76,7 @@ export function SectionHeading({
 
       {description && (
         <p
-          className={`mt-5 text-base sm:text-lg leading-relaxed font-normal ${
+          className={`mt-5 text-base sm:text-lg lg:text-xl leading-relaxed font-medium ${
             isDark ? "text-[#F1F5F9]" : "text-[#1E293B]"
           }`}
         >

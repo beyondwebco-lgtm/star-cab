@@ -89,7 +89,7 @@ export function VehicleCard({
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3
-          className={`font-serif text-xl sm:text-[22px] font-medium tracking-tight ${
+          className={`font-serif text-xl sm:text-2xl font-bold tracking-tight ${
             darkSurface ? "text-[#FFFFFF]" : "text-[#10243A]"
           }`}
         >
@@ -97,7 +97,7 @@ export function VehicleCard({
         </h3>
 
         <p
-          className={`mt-2.5 text-sm leading-relaxed flex-1 ${
+          className={`mt-2.5 text-sm sm:text-base font-medium leading-relaxed flex-1 ${
             darkSurface ? "text-[#F1F5F9]" : "text-[#1E293B]"
           }`}
         >
@@ -111,7 +111,7 @@ export function VehicleCard({
           }`}
         >
           <p
-            className={`text-xs font-semibold ${
+            className={`text-xs sm:text-sm font-bold ${
               darkSurface ? "text-[#C5A059]" : "text-[#2563EB]"
             }`}
           >
@@ -142,7 +142,7 @@ export function VehicleCard({
                 button_location: "vehicle_card",
               });
             }}
-            className="btn-gold-shine inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold"
+            className="btn-gold-shine inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold"
           >
             <span>Enquire Now</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -168,7 +168,7 @@ export function VehicleCard({
                 lead_type: "whatsapp_enquiry_initiated",
               });
             }}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all duration-200 ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-3 text-xs sm:text-sm font-bold transition-all duration-200 ${
               darkSurface
                 ? "border-[#C5A059]/60 bg-[#10243A] text-[#FFFFFF] hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#10243A]"
                 : "border-[#10243A] bg-transparent text-[#10243A] hover:bg-[#10243A] hover:text-white"

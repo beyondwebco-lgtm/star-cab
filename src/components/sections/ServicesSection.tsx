@@ -153,11 +153,11 @@ export function ServicesSection() {
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-[#10243A] leading-tight">
+                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#10243A] leading-tight">
                     {pillar.title}
                   </h3>
 
-                  <p className="mt-4 text-base leading-relaxed text-[#1E293B]">
+                  <p className="mt-4 text-base sm:text-lg font-medium leading-relaxed text-[#1E293B]">
                     {pillar.description}
                   </p>
 
@@ -200,7 +200,7 @@ export function ServicesSection() {
                   href={enquiryHref}
                   className="group flex items-center justify-between border-b border-slate-200 py-3.5 text-sm transition-colors hover:border-[#2563EB]"
                 >
-                  <span className="font-medium text-[#10243A] group-hover:text-[#2563EB] transition-colors">
+                  <span className="text-base font-bold text-[#10243A] group-hover:text-[#2563EB] transition-colors">
                     {service.title}
                   </span>
                   <ArrowUpRight

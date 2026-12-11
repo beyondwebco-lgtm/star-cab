@@ -30,11 +30,11 @@ export function ContactSection() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#2563EB]">
                 Head Office · Established 2016
               </p>
-              <h3 className="mt-2 font-serif text-2xl font-medium text-[#10243A]">
+              <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#10243A]">
                 {BUSINESS.name}
               </h3>
 
-              <div className="mt-6 space-y-4 text-sm text-[#1E293B]">
+              <div className="mt-6 space-y-4 text-sm sm:text-base font-medium text-[#1E293B]">
                 <div className="flex items-start gap-3">
                   <User
                     className="h-4 w-4 text-[#2563EB] shrink-0 mt-1"

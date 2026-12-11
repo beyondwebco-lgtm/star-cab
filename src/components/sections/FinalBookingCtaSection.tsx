@@ -12,16 +12,16 @@ export function FinalBookingCtaSection() {
     <section className="py-16 lg:py-24 bg-[#10243A] text-[#FFFFFF] border-t border-[#1E3A5F]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-[#C5A059]/50 bg-[#132B45] p-8 sm:p-12 lg:p-14 text-center text-[#FFFFFF] shadow-[0_24px_60px_rgba(16,36,58,0.4)]">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A059]">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#C5A059]">
             Ready When You Are
           </p>
-          <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#FFFFFF]">
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FFFFFF]">
             Reserve Your Next{" "}
-            <span className="italic font-normal text-[#C5A059]">
+            <span className="font-bold text-[#C5A059]">
               Journey Today.
             </span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#F1F5F9]">
+          <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-[#F1F5F9]">
             From airport transfers and local errands in Alwal &amp; Secunderabad
             to luxury wedding cars and 50-seater group coaches, our team is
             ready to assist.
