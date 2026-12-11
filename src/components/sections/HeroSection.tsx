@@ -32,17 +32,46 @@ interface HeroSlide {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
+    id: "hero-crysta",
+    name: "Toyota Innova Crysta (7+1)",
+    category: "SUVs & MPVs",
+    seating: "6+1 & 7+1 Seater",
+    description:
+      "Spacious executive MPV built for effortless RGIA airport transfers, family tours, and long-distance comfort across India.",
+    src: "/images/fleet-innova-crysta.webp",
+    alt: "White Toyota Innova Crysta 7+1 seater MPV at an Indian hotel portico",
+    travelTypeHint: "Outstation",
+    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
+    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
+    imageFit: "cover",
+  },
+  {
+    id: "hero-dzire",
+    name: "Maruti Suzuki Dzire",
+    category: "Sedan Cars",
+    seating: "4+1 Seater",
+    description:
+      "India's most trusted executive sedan for daily Hyderabad city rides, Alwal & Secunderabad commutes, and airport pickups.",
+    src: "/images/fleet-dzire.webp",
+    alt: "White Indian-spec Maruti Suzuki Dzire sedan for Hyderabad cab rentals",
+    travelTypeHint: "Local Rental",
+    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F1F5F9] to-[#EFF6FF]",
+    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#DBEAFE]",
+    imageFit: "cover",
+  },
+  {
     id: "hero-mercedes",
     name: "Mercedes-Benz",
     category: "Luxury Cars",
     seating: "Chauffeur Standard",
     description:
       "Timeless chauffeur-driven poise tailored for milestone celebrations, diplomatic guests, and executive travel.",
-    src: "/images/luxury-mercedes.webp",
+    src: "/images/hero-1.webp",
     alt: "Mercedes-Benz luxury sedan available through Star Cab's Hyderabad",
     travelTypeHint: "Local Rental",
     sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
     stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
+    imageFit: "cover",
   },
   {
     id: "hero-bmw",
@@ -56,46 +85,21 @@ const HERO_SLIDES: HeroSlide[] = [
     travelTypeHint: "Round Trip",
     sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F1F5F9] to-[#EFF6FF]",
     stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#DBEAFE]",
+    imageFit: "cover",
   },
   {
-    id: "hero-bentley",
-    name: "Bentley",
-    category: "Luxury Cars",
-    seating: "Ultra-Luxury",
+    id: "hero-luxury-bus",
+    name: "50-Seater Luxury Bus",
+    category: "Luxury Buses",
+    seating: "40 & 50 Seater",
     description:
-      "Bespoke grand touring presence reserved for extraordinary wedding entries and red-carpet arrivals.",
-    src: "/images/luxury-bentley.webp",
-    alt: "Bentley ultra-luxury grand tourer available in Hyderabad",
-    travelTypeHint: "Round Trip",
+      "Spacious air-conditioned touring coaches ideal for Indian wedding convoys, corporate outings, and pilgrimage tours.",
+    src: "/images/fleet-luxury-bus.webp",
+    alt: "Luxury touring bus available for group travel in Hyderabad and Telangana",
+    travelTypeHint: "Outstation",
     sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
     stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
-  },
-  {
-    id: "hero-fortuner",
-    name: "Toyota Fortuner",
-    category: "SUVs & MPVs",
-    seating: "Executive SUV",
-    description:
-      "Commanding full-size SUV offering road presence and comfort for VIP travel, events, and Telangana highways.",
-    src: "/images/fleet-fortuner.webp",
-    alt: "Toyota Fortuner SUV for corporate and wedding travel in Hyderabad",
-    travelTypeHint: "Outstation",
-    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F1F5F9] to-[#EFF6FF]",
-    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#DBEAFE]",
     imageFit: "contain",
-  },
-  {
-    id: "hero-crysta",
-    name: "Toyota Innova Crysta (7+1)",
-    category: "SUVs & MPVs",
-    seating: "6+1 & 7+1 Seater",
-    description:
-      "Spacious executive MPV built for effortless RGIA airport transfers, family tours, and long-distance comfort.",
-    src: "/images/fleet-innova-crysta.webp",
-    alt: "Toyota Innova Crysta 7+1 seater MPV in Hyderabad",
-    travelTypeHint: "Outstation",
-    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
-    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
   },
 ];
 
@@ -309,7 +313,11 @@ export function HeroSection() {
                       fill
                       priority={activeSlide === 0}
                       sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-contain p-3 sm:p-6"
+                      className={
+                        currentSlide.imageFit === "contain"
+                          ? "object-contain p-3 sm:p-5"
+                          : "object-cover object-center"
+                      }
                     />
                   </motion.div>
                 </AnimatePresence>
