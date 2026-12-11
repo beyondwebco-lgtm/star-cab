@@ -58,7 +58,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
   });
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F8F1E4] text-[#14182B]">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#1E293B]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Visual Showcase"
@@ -85,7 +85,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
                 className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   active
                     ? "btn-gold-shine font-semibold"
-                    : "border border-[#D4A24A]/40 bg-[#FDF9F1] text-[#14182B] hover:border-[#D4A24A] hover:text-[#85580F]"
+                    : "border border-slate-200 bg-[#F1F5F9] text-[#10243A] hover:border-[#2563EB] hover:text-[#2563EB]"
                 }`}
               >
                 {category}
@@ -105,7 +105,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.25) }}
-              className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-[#D4A24A]/40 bg-[#FDF9F1] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D3A8A]"
+              className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 bg-[#F1F5F9] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               aria-label={`Open ${item.title} in lightbox`}
             >
               <div
@@ -123,15 +123,15 @@ export function GallerySection({ limit }: GallerySectionProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-white/95 via-white/25 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
 
-                <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#E6DEC8] bg-white/90 text-[#252525] opacity-0 transition-opacity duration-300 group-hover:opacity-100 backdrop-blur-md">
+                <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-[#10243A] opacity-0 transition-opacity duration-300 group-hover:opacity-100 backdrop-blur-md">
                   <Expand className="h-4 w-4" aria-hidden="true" />
                 </div>
 
                 <div className="absolute bottom-4 left-4 right-4">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9C7836]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2563EB]">
                     {item.category}
                   </span>
-                  <p className="mt-0.5 font-heading text-sm font-semibold text-[#252525]">
+                  <p className="mt-0.5 font-heading text-sm font-semibold text-[#10243A]">
                     {item.title}
                   </p>
                 </div>
@@ -140,7 +140,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
           ))}
         </div>
 
-        <p className="mt-8 text-xs text-[#737780]">
+        <p className="mt-8 text-xs text-[#334155]">
           * Images displayed are representative automotive photography and are
           not represented as specific company-owned license plates. Contact Star
           Cab&apos;s for actual vehicle photographs prior to confirmation.
@@ -154,7 +154,7 @@ export function GallerySection({ limit }: GallerySectionProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1838]/90 p-3 sm:p-4 pb-20 sm:pb-4 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#10243A]/90 p-3 sm:p-4 pb-20 sm:pb-4 backdrop-blur-xl"
             role="dialog"
             aria-modal="true"
             aria-label={lightboxItem.title}
@@ -164,9 +164,9 @@ export function GallerySection({ limit }: GallerySectionProps) {
               className="relative w-full max-w-5xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mb-3 flex items-center justify-between text-[#F8F1E4]">
+              <div className="mb-3 flex items-center justify-between text-[#FFFFFF]">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4A24A]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
                     {lightboxItem.category}
                   </span>
                   <h3 className="font-serif text-lg font-medium">
@@ -177,13 +177,13 @@ export function GallerySection({ limit }: GallerySectionProps) {
                   type="button"
                   onClick={() => setLightboxItem(null)}
                   aria-label="Close lightbox"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4A24A]/45 bg-[#13224D] text-[#F8F1E4] hover:border-[#D4A24A]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A059]/60 bg-[#132B45] text-[#FFFFFF] hover:border-[#C5A059]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="relative aspect-[16/10] max-h-[65svh] sm:max-h-[75svh] w-full overflow-hidden rounded-2xl border border-[#D4A24A]/45 bg-[#13224D]">
+              <div className="relative aspect-[16/10] max-h-[65svh] sm:max-h-[75svh] w-full overflow-hidden rounded-2xl border border-[#1E3A5F] bg-[#132B45]">
                 <Image
                   src={lightboxItem.src}
                   alt={lightboxItem.alt}

@@ -59,7 +59,7 @@ function SampleReviewCard({ review }: { review: SampleReview }) {
   return (
     <article
       tabIndex={0}
-      className="flex flex-col justify-between w-[84vw] max-w-[320px] sm:w-[340px] sm:max-w-none lg:w-[380px] min-h-[220px] shrink-0 snap-start rounded-2xl border border-[#D4A24A]/45 bg-[#FDF9F1] p-6 shadow-[0_16px_38px_rgba(13,24,56,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4A24A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D3A8A]"
+      className="flex flex-col justify-between w-[84vw] max-w-[320px] sm:w-[340px] sm:max-w-none lg:w-[380px] min-h-[220px] shrink-0 snap-start rounded-2xl border border-slate-200 bg-[#F1F5F9] p-6 shadow-[0_12px_32px_rgba(16,36,58,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
     >
       <div>
         <div
@@ -69,22 +69,22 @@ function SampleReviewCard({ review }: { review: SampleReview }) {
           {Array.from({ length: review.rating }).map((_, idx) => (
             <Star
               key={idx}
-              className="h-4 w-4 fill-[#D4A24A] text-[#D4A24A]"
+              className="h-4 w-4 fill-[#C5A059] text-[#C5A059]"
               aria-hidden="true"
             />
           ))}
         </div>
 
-        <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A5168]">
+        <p className="text-sm sm:text-[15px] leading-relaxed text-[#1E293B]">
           &ldquo;{review.text}&rdquo;
         </p>
       </div>
 
-      <div className="mt-6 pt-4 border-t border-[#D4A24A]/30 flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D4A24A]/50 bg-[#0D1838] font-heading text-xs font-semibold text-[#D4A24A]">
+      <div className="mt-6 pt-4 border-t border-slate-200 flex items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A059]/60 bg-[#10243A] font-heading text-xs font-semibold text-[#FFFFFF]">
           {review.initials}
         </span>
-        <p className="font-heading text-sm font-semibold text-[#14182B]">
+        <p className="font-heading text-sm font-semibold text-[#10243A]">
           {review.name}
         </p>
       </div>
@@ -95,7 +95,7 @@ function SampleReviewCard({ review }: { review: SampleReview }) {
 export function CustomerReviewsMarquee() {
   return (
     <section
-      className="py-20 lg:py-28 bg-[#F8F1E4] text-[#14182B] border-b border-[#D4A24A]/35 overflow-hidden"
+      className="py-20 lg:py-28 bg-[#FFFFFF] text-[#1E293B] border-b border-slate-200 overflow-hidden"
       aria-label="Customer Testimonials"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -288,7 +288,7 @@ export const VEHICLES: Vehicle[] = [
     imageAlt:
       "Representative image of a 21+1 seater SML Ultra Luxury Bus for group travel in Hyderabad",
     imageFit: "contain",
-    imageBgClass: "bg-[#F1E4CB]",
+    imageBgClass: "bg-[#F1F5F9]",
     summary:
       "Compact 21+1 ultra-luxury coach crafted for wedding guest shuttles and corporate delegations.",
     highlightTag: "21+1 Seater",
@@ -303,7 +303,7 @@ export const VEHICLES: Vehicle[] = [
     imageAlt:
       "Representative image of a 27+1 seater SML Ultra Luxury Bus in Secunderabad",
     imageFit: "contain",
-    imageBgClass: "bg-[#F1E4CB]",
+    imageBgClass: "bg-[#F1F5F9]",
     summary:
       "Comfortable 27+1 executive coach suited for mid-sized group tours, events, and institutional trips.",
     highlightTag: "27+1 Seater",

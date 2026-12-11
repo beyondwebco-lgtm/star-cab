@@ -31,10 +31,10 @@ export default function PrivacyPolicyPage() {
         ]}
       />
 
-      <section className="py-16 lg:py-24 bg-[#F8F1E4] text-[#14182B]">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8 text-sm sm:text-base leading-relaxed text-[#4A5168]">
+      <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#1E293B]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8 text-sm sm:text-base leading-relaxed text-[#1E293B]">
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               1. Overview
             </h2>
             <p>
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               2. Enquiry Data &amp; WhatsApp Redirection
             </h2>
             <p>
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               3. Purpose of Information
             </h2>
             <p>
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               4. Analytics, Advertising Attribution &amp; Consent Controls
             </h2>
             <p>
@@ -89,7 +89,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               5. Third-Party Services
             </h2>
             <p>
@@ -101,7 +101,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               6. Contact Us
             </h2>
             <p>
@@ -109,7 +109,7 @@ export default function PrivacyPolicyPage() {
               details, please call {BUSINESS.name} at{" "}
               <a
                 href={BUSINESS.primaryPhoneHref}
-                className="font-semibold text-[#14182B] underline decoration-[#D4A24A]"
+                className="font-semibold text-[#10243A] underline decoration-[#2563EB] hover:text-[#2563EB]"
               >
                 {BUSINESS.primaryPhoneDisplay}
               </a>

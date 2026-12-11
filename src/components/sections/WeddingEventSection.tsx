@@ -19,7 +19,7 @@ const WEDDING_MARQUES = [
 
 export function WeddingEventSection() {
   return (
-    <section className="py-20 lg:py-28 bg-[#F1E4CB] text-[#14182B] border-b border-[#D4A24A]/35">
+    <section className="py-20 lg:py-28 bg-[#F1F5F9] text-[#1E293B] border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-center">
           <div className="lg:col-span-6">
@@ -31,16 +31,16 @@ export function WeddingEventSection() {
             />
 
             <Reveal delay={0.15} className="mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#85580F] mb-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2563EB] mb-4">
                 Signature Wedding &amp; Event Marques
               </p>
               <div className="flex flex-wrap gap-2.5">
                 {WEDDING_MARQUES.map((marque) => (
                   <span
                     key={marque}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#D4A24A]/45 bg-[#FDF9F1] px-4 py-2 text-sm font-medium text-[#14182B] shadow-xs"
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-[#FFFFFF] px-4 py-2 text-sm font-medium text-[#10243A] shadow-xs"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#85580F]" aria-hidden="true" />
+                    <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" aria-hidden="true" />
                     {marque}
                   </span>
                 ))}
@@ -60,7 +60,7 @@ export function WeddingEventSection() {
 
               <Link
                 href="/fleet/luxury-cars"
-                className="inline-flex items-center gap-2 rounded-full border border-[#0D1838]/35 bg-transparent px-6 py-3.5 text-sm font-semibold text-[#0D1838] hover:bg-[#0D1838] hover:text-[#F8F1E4] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-[#10243A] bg-[#FFFFFF] px-6 py-3.5 text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
               >
                 <span>Explore Luxury Fleet</span>
               </Link>
@@ -69,7 +69,7 @@ export function WeddingEventSection() {
 
           <div className="lg:col-span-6">
             <Reveal delay={0.1}>
-              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#D4A24A]/45 bg-[#FDF9F1] shadow-[0_20px_50px_rgba(13,24,56,0.1)]">
+              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200 bg-[#FFFFFF] shadow-[0_20px_50px_rgba(16,36,58,0.1)]">
                 <Image
                   src="/images/wedding-luxury.webp"
                   alt="Luxury wedding car exterior outside a grand venue"

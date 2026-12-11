@@ -31,10 +31,10 @@ export default function TermsPage() {
         ]}
       />
 
-      <section className="py-16 lg:py-24 bg-[#F8F1E4] text-[#14182B]">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8 text-sm sm:text-base leading-relaxed text-[#4A5168]">
+      <section className="py-16 lg:py-24 bg-[#FFFFFF] text-[#1E293B]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8 text-sm sm:text-base leading-relaxed text-[#1E293B]">
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               1. Booking Enquiries &amp; Confirmation
             </h2>
             <p>
@@ -46,7 +46,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               2. Pricing &amp; Tariffs
             </h2>
             <p>
@@ -59,7 +59,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               3. Self-Drive Rental Requirements
             </h2>
             <p>
@@ -72,7 +72,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               4. Luxury &amp; Event Vehicles
             </h2>
             <p>
@@ -84,7 +84,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               5. Representative Imagery
             </h2>
             <p>
@@ -96,7 +96,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               6. Cancellations &amp; Schedule Changes
             </h2>
             <p>
@@ -110,7 +110,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#14182B] mb-3">
+            <h2 className="font-heading text-xl font-semibold text-[#10243A] mb-3">
               7. Contact &amp; Office Details
             </h2>
             <p>
@@ -118,7 +118,7 @@ export default function TermsPage() {
               Phone:{" "}
               <a
                 href={BUSINESS.primaryPhoneHref}
-                className="font-semibold text-[#14182B] underline decoration-[#D4A24A]"
+                className="font-semibold text-[#10243A] underline decoration-[#2563EB] hover:text-[#2563EB]"
               >
                 {BUSINESS.primaryPhoneDisplay}
               </a>

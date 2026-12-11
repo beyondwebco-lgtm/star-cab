@@ -42,12 +42,12 @@ export function SectionHeading({
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="h-[1px] w-8 origin-left bg-[#D4A24A]"
+            className="h-[2px] w-8 origin-left bg-[#C5A059]"
             aria-hidden="true"
           />
           <span
             className={`text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.26em] ${
-              isDark ? "text-[#D4A24A]" : "text-[#85580F]"
+              isDark ? "text-[#C5A059]" : "text-[#2563EB]"
             }`}
           >
             {eyebrow}
@@ -57,14 +57,14 @@ export function SectionHeading({
 
       <h2
         className={`font-serif text-3xl min-[380px]:text-4xl font-medium tracking-tight sm:text-5xl lg:text-[52px] leading-[1.1] ${
-          isDark ? "text-[#F8F1E4]" : "text-[#14182B]"
+          isDark ? "text-[#FFFFFF]" : "text-[#10243A]"
         }`}
       >
         {title}{" "}
         {accentWord && (
           <span
             className={`italic font-normal ${
-              isDark ? "text-[#D4A24A]" : "text-[#85580F]"
+              isDark ? "text-[#C5A059]" : "text-[#2563EB]"
             }`}
           >
             {accentWord}
@@ -75,7 +75,7 @@ export function SectionHeading({
       {description && (
         <p
           className={`mt-5 text-base sm:text-lg leading-relaxed font-normal ${
-            isDark ? "text-[#F8F1E4]/80" : "text-[#4A5168]"
+            isDark ? "text-[#F1F5F9]" : "text-[#1E293B]"
           }`}
         >
           {description}

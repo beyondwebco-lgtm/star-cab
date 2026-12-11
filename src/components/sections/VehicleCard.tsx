@@ -31,8 +31,8 @@ export function VehicleCard({
   )}&category=${encodeURIComponent(vehicle.categoryLabel)}`;
 
   const studioBackdrop = darkSurface
-    ? "bg-gradient-to-b from-[#182B5C] to-[#111E42]"
-    : vehicle.imageBgClass || "bg-gradient-to-b from-[#F8F1E4] to-[#F1E4CB]";
+    ? "bg-gradient-to-b from-[#173352] to-[#10243A]"
+    : vehicle.imageBgClass || "bg-[#F1F5F9]";
 
   return (
     <motion.article
@@ -44,10 +44,10 @@ export function VehicleCard({
         delay: Math.min(index * 0.08, 0.4),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group flex flex-col w-full overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A059] ${
+      className={`group flex flex-col w-full overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB] ${
         darkSurface
-          ? "border-[#C5A059]/40 bg-[#142B42] text-[#FFFFFF] shadow-[0_18px_40px_rgba(5,10,28,0.4)] hover:shadow-[0_20px_48px_rgba(197,160,89,0.22)]"
-          : "border-[#C5A059]/45 bg-[#FFFFFF] text-[#252525] shadow-[0_16px_38px_rgba(20,43,66,0.08)] hover:shadow-[0_20px_48px_rgba(197,160,89,0.2)]"
+          ? "border-[#1E3A5F] bg-[#132B45] text-[#FFFFFF] shadow-[0_18px_40px_rgba(16,36,58,0.4)] hover:shadow-[0_20px_48px_rgba(37,99,235,0.22)]"
+          : "border-slate-200 bg-[#FFFFFF] text-[#1E293B] shadow-[0_12px_32px_rgba(16,36,58,0.06)] hover:shadow-[0_18px_40px_rgba(37,99,235,0.12)]"
       }`}
     >
       {/* Image Container */}
@@ -71,15 +71,15 @@ export function VehicleCard({
           <span
             className={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md ${
               darkSurface
-                ? "border-[#D4A24A]/45 bg-[#0D1838]/90 text-[#D4A24A]"
-                : "border-[#D4A24A]/45 bg-[#FDF9F1]/95 text-[#85580F]"
+                ? "border-[#C5A059]/50 bg-[#10243A]/90 text-[#C5A059]"
+                : "border-slate-200 bg-[#FFFFFF]/95 text-[#10243A]"
             }`}
           >
             {vehicle.categoryLabel}
           </span>
           {vehicle.seatingCapacity && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#D4A24A]/45 bg-[#0D1838] px-3 py-1 text-[11px] font-semibold text-[#D4A24A] backdrop-blur-md">
-              <Users className="h-3 w-3 text-[#D4A24A]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#10243A] bg-[#10243A] px-3 py-1 text-[11px] font-semibold text-[#FFFFFF]">
+              <Users className="h-3 w-3 text-[#C5A059]" aria-hidden="true" />
               {vehicle.seatingCapacity}
             </span>
           )}
@@ -90,7 +90,7 @@ export function VehicleCard({
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3
           className={`font-serif text-xl sm:text-[22px] font-medium tracking-tight ${
-            darkSurface ? "text-[#FFFFFF]" : "text-[#142B42]"
+            darkSurface ? "text-[#FFFFFF]" : "text-[#10243A]"
           }`}
         >
           {vehicle.name}
@@ -98,7 +98,7 @@ export function VehicleCard({
 
         <p
           className={`mt-2.5 text-sm leading-relaxed flex-1 ${
-            darkSurface ? "text-[#E5EBF2]" : "text-[#252525]"
+            darkSurface ? "text-[#F1F5F9]" : "text-[#1E293B]"
           }`}
         >
           {vehicle.summary}
@@ -107,12 +107,12 @@ export function VehicleCard({
         {/* Pricing Notice */}
         <div
           className={`mt-4 pt-4 border-t ${
-            darkSurface ? "border-[#C5A059]/30" : "border-[#C5A059]/30"
+            darkSurface ? "border-[#1E3A5F]" : "border-slate-200"
           }`}
         >
           <p
             className={`text-xs font-semibold ${
-              darkSurface ? "text-[#F5EFE6]" : "text-[#9C7836]"
+              darkSurface ? "text-[#C5A059]" : "text-[#2563EB]"
             }`}
           >
             Contact for Pricing &amp; Availability
@@ -170,8 +170,8 @@ export function VehicleCard({
             }}
             className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all duration-200 ${
               darkSurface
-                ? "border-[#D4A24A]/45 bg-[#0D1838]/60 text-[#F8F1E4] hover:border-[#D4A24A] hover:bg-[#D4A24A] hover:text-[#0D1838]"
-                : "border-[#0D1838]/35 bg-transparent text-[#0D1838] hover:bg-[#0D1838] hover:text-[#F8F1E4]"
+                ? "border-[#C5A059]/60 bg-[#10243A] text-[#FFFFFF] hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#10243A]"
+                : "border-[#10243A] bg-transparent text-[#10243A] hover:bg-[#10243A] hover:text-white"
             }`}
           >
             <MessageCircle className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />

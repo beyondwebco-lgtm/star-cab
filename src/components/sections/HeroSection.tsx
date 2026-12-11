@@ -41,8 +41,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/luxury-mercedes.webp",
     alt: "Mercedes-Benz luxury sedan available through Star Cab's Hyderabad",
     travelTypeHint: "Local Rental",
-    sectionBgClass: "bg-gradient-to-br from-[#F8F1E4] via-[#F4E9D4] to-[#F1E4CB]",
-    stageBgClass: "bg-gradient-to-b from-[#FDF9F1] via-[#F1E4CB] to-[#E6D4B3]",
+    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
+    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
   },
   {
     id: "hero-bmw",
@@ -54,8 +54,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/luxury-bmw.webp",
     alt: "BMW luxury car available for chauffeur-driven travel in Hyderabad",
     travelTypeHint: "Round Trip",
-    sectionBgClass: "bg-gradient-to-br from-[#F8F1E4] via-[#EFE7D9] to-[#E7DFD2]",
-    stageBgClass: "bg-gradient-to-b from-[#F8F1E4] via-[#EAE5DC] to-[#D9DFEA]",
+    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F1F5F9] to-[#EFF6FF]",
+    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#DBEAFE]",
   },
   {
     id: "hero-bentley",
@@ -67,8 +67,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/luxury-bentley.webp",
     alt: "Bentley ultra-luxury grand tourer available in Hyderabad",
     travelTypeHint: "Round Trip",
-    sectionBgClass: "bg-gradient-to-br from-[#F8F1E4] via-[#F1E4CB] to-[#E8D6B5]",
-    stageBgClass: "bg-gradient-to-b from-[#FDF9F1] via-[#F1E4CB] to-[#DFCAA4]",
+    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
+    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
   },
   {
     id: "hero-fortuner",
@@ -80,8 +80,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/fleet-fortuner.webp",
     alt: "Toyota Fortuner SUV for corporate and wedding travel in Hyderabad",
     travelTypeHint: "Outstation",
-    sectionBgClass: "bg-gradient-to-br from-[#F8F1E4] via-[#ECE7DC] to-[#E2E4EC]",
-    stageBgClass: "bg-gradient-to-b from-[#F8F1E4] via-[#EFEAE0] to-[#DCE2EE]",
+    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F1F5F9] to-[#EFF6FF]",
+    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#DBEAFE]",
     imageFit: "contain",
   },
   {
@@ -94,8 +94,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: "/images/fleet-innova-crysta.webp",
     alt: "Toyota Innova Crysta 7+1 seater MPV in Hyderabad",
     travelTypeHint: "Outstation",
-    sectionBgClass: "bg-gradient-to-br from-[#F8F1E4] via-[#F5EAD5] to-[#F1E4CB]",
-    stageBgClass: "bg-gradient-to-b from-[#FDF9F1] via-[#F8F1E4] to-[#F1E4CB]",
+    sectionBgClass: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9]",
+    stageBgClass: "bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]",
   },
 ];
 
@@ -199,12 +199,12 @@ export function HeroSection() {
 
   return (
     <section
-      className={`relative text-[#252525] pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-18 border-b border-[#C5A059]/35 overflow-hidden transition-colors duration-700 ${currentSlide.sectionBgClass}`}
+      className={`relative text-[#1E293B] pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-18 border-b border-slate-200 overflow-hidden transition-colors duration-700 ${currentSlide.sectionBgClass}`}
       aria-label="Featured Vehicle Showcase"
     >
       {/* Soft Royal Blue Glow Behind Slider */}
       <div
-        className="pointer-events-none absolute top-12 right-4 h-[460px] w-[460px] rounded-full bg-[#1D3A8A]/14 blur-[140px]"
+        className="pointer-events-none absolute top-12 right-4 h-[460px] w-[460px] rounded-full bg-[#2563EB]/10 blur-[140px]"
         aria-hidden="true"
       />
 
@@ -213,15 +213,15 @@ export function HeroSection() {
           {/* Left: Editorial Luxury Copy & Animated Vehicle Details */}
           <div className="lg:col-span-5">
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#D4A24A]" aria-hidden="true" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#85580F]">
+              <span className="h-[2px] w-8 bg-[#C5A059]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#2563EB]">
                 Alwal · Secunderabad · Hyderabad
               </span>
             </div>
 
-            <h1 className="font-serif text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-tight text-[#252525] leading-[1.08]">
+            <h1 className="font-serif text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-tight text-[#10243A] leading-[1.08]">
               Every Journey.{" "}
-              <span className="block italic font-normal text-[#9C7836] mt-1">
+              <span className="block italic font-normal text-[#2563EB] mt-1">
                 A Class Apart.
               </span>
             </h1>
@@ -237,18 +237,18 @@ export function HeroSection() {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#85580F]">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
                       {currentSlide.category}
                     </span>
-                    <span className="text-[#D4A24A]">•</span>
-                    <span className="text-[11px] font-medium text-[#4A5168]">
+                    <span className="text-[#C5A059]">•</span>
+                    <span className="text-[11px] font-medium text-[#334155]">
                       {currentSlide.seating}
                     </span>
                   </div>
-                  <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-medium text-[#14182B]">
+                  <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-medium text-[#10243A]">
                     {currentSlide.name}
                   </h2>
-                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#4A5168]">
+                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#1E293B]">
                     {currentSlide.description}
                   </p>
                 </motion.div>
@@ -268,7 +268,7 @@ export function HeroSection() {
 
               <Link
                 href="/fleet"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0D1838]/35 bg-transparent px-7 py-4 text-sm font-semibold text-[#0D1838] transition-all duration-300 hover:bg-[#0D1838] hover:text-[#F8F1E4]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#10243A] bg-[#FFFFFF] px-7 py-4 text-sm font-semibold text-[#10243A] transition-all duration-300 hover:bg-[#10243A] hover:text-white"
               >
                 <span>Explore Fleet</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -286,7 +286,7 @@ export function HeroSection() {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <div className="relative overflow-hidden rounded-2xl border border-[#D4A24A]/45 bg-[#FDF9F1] shadow-[0_28px_70px_rgba(13,24,56,0.12)]">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#FFFFFF] shadow-[0_24px_60px_rgba(16,36,58,0.1)]">
               <div
                 className={`relative aspect-[16/11] w-full overflow-hidden transition-colors duration-700 ${currentSlide.stageBgClass}`}
               >
@@ -316,18 +316,18 @@ export function HeroSection() {
 
                 {/* Subtle Studio Floor Shadow Underneath Vehicle */}
                 <div
-                  className="pointer-events-none absolute inset-x-10 bottom-3 h-7 rounded-[100%] bg-[#0D1838]/20 blur-xl"
+                  className="pointer-events-none absolute inset-x-10 bottom-3 h-7 rounded-[100%] bg-[#10243A]/15 blur-xl"
                   aria-hidden="true"
                 />
 
                 {/* Editorial Slide Counter Badge */}
-                <div className="absolute top-4 right-4 z-10 rounded-full border border-[#D4A24A]/45 bg-[#0D1838]/90 px-3.5 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#F8F1E4] backdrop-blur-md">
-                  <span className="text-[#D4A24A]">{formattedIndex}</span>
-                  <span className="mx-1.5 text-[#D4A24A]/60">/</span>
+                <div className="absolute top-4 right-4 z-10 rounded-full border border-[#C5A059]/60 bg-[#10243A] px-3.5 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#FFFFFF]">
+                  <span className="text-[#C5A059]">{formattedIndex}</span>
+                  <span className="mx-1.5 text-slate-400">/</span>
                   <span>{formattedTotal}</span>
                 </div>
 
-                {/* Prev / Next Gold Arrows */}
+                {/* Prev / Next Arrows */}
                 <button
                   type="button"
                   onClick={() => {
@@ -335,7 +335,7 @@ export function HeroSection() {
                     goToPrev();
                   }}
                   aria-label="Previous featured vehicle"
-                  className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#D4A24A]/60 bg-[#FDF9F1]/95 text-[#85580F] shadow-md backdrop-blur-md transition-all hover:border-[#D4A24A] hover:bg-[#D4A24A] hover:text-[#0D1838] cursor-pointer"
+                  className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF]/95 text-[#10243A] shadow-md backdrop-blur-md transition-all hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -347,14 +347,14 @@ export function HeroSection() {
                     goToNext();
                   }}
                   aria-label="Next featured vehicle"
-                  className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#D4A24A]/60 bg-[#FDF9F1]/95 text-[#85580F] shadow-md backdrop-blur-md transition-all hover:border-[#D4A24A] hover:bg-[#D4A24A] hover:text-[#0D1838] cursor-pointer"
+                  className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF]/95 text-[#10243A] shadow-md backdrop-blur-md transition-all hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              {/* Bottom Gold Pagination Bar */}
-              <div className="flex items-center justify-between gap-4 border-t border-[#D4A24A]/35 bg-[#FDF9F1] px-5 py-3.5">
+              {/* Bottom Pagination Bar */}
+              <div className="flex items-center justify-between gap-4 border-t border-slate-200 bg-[#FFFFFF] px-5 py-3.5">
                 <div
                   className="flex items-center gap-2"
                   role="tablist"
@@ -375,15 +375,15 @@ export function HeroSection() {
                         }}
                         className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                           active
-                            ? "w-8 bg-[#D4A24A]"
-                            : "w-2 bg-[#D4A24A]/35 hover:bg-[#D4A24A]/70"
+                            ? "w-8 bg-[#2563EB]"
+                            : "w-2 bg-slate-300 hover:bg-[#2563EB]/60"
                         }`}
                       />
                     );
                   })}
                 </div>
 
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0D1838]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#10243A]">
                   {currentSlide.name}
                 </span>
               </div>
@@ -392,15 +392,15 @@ export function HeroSection() {
         </div>
 
         {/* Minimal Trust Strip */}
-        <div className="mt-12 pt-8 border-t border-[#D4A24A]/35 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-12 pt-8 border-t border-slate-200 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {TRUST_INDICATORS.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
-                className="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#14182B]"
+                className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#10243A]"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4A24A]/40 bg-[#FDF9F1] text-[#85580F]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF] text-[#2563EB]">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>{item.label}</span>

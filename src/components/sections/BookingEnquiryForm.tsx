@@ -396,25 +396,25 @@ function BookingEnquiryFormInner({
   };
 
   const inputBase =
-    "w-full min-w-0 max-w-full min-h-[48px] rounded-xl border bg-[#FFFFFF] px-3.5 sm:px-4 py-3 text-base sm:text-sm text-[#252525] placeholder:text-[#5F6368] transition-colors focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#142B42]";
+    "w-full min-w-0 max-w-full min-h-[48px] rounded-xl border bg-[#FFFFFF] px-3.5 sm:px-4 py-3 text-base sm:text-sm text-[#1E293B] placeholder:text-[#64748B] transition-colors focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#2563EB]";
 
   const getFieldClass = (field: keyof FormValues) =>
     `${inputBase} ${
-      errors[field] ? "border-[#B3202E] focus:ring-[#B3202E]" : "border-[#C5A059]/45"
+      errors[field] ? "border-[#B3202E] focus:ring-[#B3202E]" : "border-slate-300"
     }`;
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#C5A059]/40 border-t-4 border-t-[#C5A059] bg-[#FFFFFF] p-5 sm:p-8 lg:p-10 text-[#252525] shadow-[0_20px_55px_rgba(13,24,56,0.18)]"
+      className="rounded-2xl border border-slate-200 border-t-4 border-t-[#C5A059] bg-[#FFFFFF] p-5 sm:p-8 lg:p-10 text-[#1E293B] shadow-[0_20px_55px_rgba(16,36,58,0.18)]"
       aria-label="Star Cab's Booking Enquiry Form"
     >
-      <div className="mb-6 pb-5 border-b border-[#E5EBF2]">
-        <h3 className="font-serif text-2xl font-medium text-[#142B42]">
+      <div className="mb-6 pb-5 border-b border-slate-200">
+        <h3 className="font-serif text-2xl font-medium text-[#10243A]">
           Booking Enquiry Form
         </h3>
-        <p className="mt-1.5 text-sm text-[#4A5168]">
+        <p className="mt-1.5 text-sm text-[#334155]">
           Complete your journey details to generate a structured WhatsApp enquiry
           directly to {BUSINESS.name} ({BUSINESS.whatsappDisplay}).
         </p>
@@ -855,12 +855,12 @@ function BookingEnquiryFormInner({
       </div>
 
       {/* Availability Disclaimer */}
-      <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#D4A24A]/45 bg-[#F1E4CB]/60 p-4">
+      <div className="mt-6 flex items-start gap-3 rounded-xl border border-slate-200 bg-[#F1F5F9] p-4">
         <ShieldCheck
-          className="h-5 w-5 text-[#85580F] shrink-0 mt-0.5"
+          className="h-5 w-5 text-[#2563EB] shrink-0 mt-0.5"
           aria-hidden="true"
         />
-        <p className="text-xs leading-relaxed text-[#4A5168]">
+        <p className="text-xs leading-relaxed text-[#1E293B]">
           All bookings are subject to vehicle availability and direct
           confirmation by {BUSINESS.name}. Submitting this form opens a
           pre-filled WhatsApp enquiry to {BUSINESS.whatsappDisplay} and does not
@@ -914,7 +914,7 @@ function BookingEnquiryFormInner({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="btn-gold-shine inline-flex flex-1 min-h-[50px] items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-[#142B42] disabled:opacity-60 cursor-pointer"
+          className="btn-gold-shine inline-flex flex-1 min-h-[50px] items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-[#10243A] disabled:opacity-60 cursor-pointer"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>
@@ -933,9 +933,9 @@ function BookingEnquiryFormInner({
               lead_type: "phone_call_initiated",
             })
           }
-          className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#142B42]/35 bg-transparent px-6 py-3.5 text-sm font-semibold text-[#142B42] hover:bg-[#142B42] hover:text-white transition-colors"
+          className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#10243A] bg-[#FFFFFF] px-6 py-3.5 text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
         >
-          <Phone className="h-4 w-4 text-[#9C7836]" aria-hidden="true" />
+          <Phone className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
           <span>Call {BUSINESS.phoneDisplay}</span>
         </a>
       </div>
