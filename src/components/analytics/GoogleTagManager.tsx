@@ -8,27 +8,11 @@ import { trackEvent } from "@/lib/analytics";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 
 const GTM_ID_PATTERN = /^GTM-[A-Z0-9]+$/i;
-const GA4_ID_PATTERN = /^G-[A-Z0-9]+$/i;
-const ADS_ID_PATTERN = /^AW-[0-9]+$/i;
 const DEFAULT_GTM_ID = "GTM-MJQ4ZB39";
-const DEFAULT_GA4_ID = "G-HRW49G268H";
-const DEFAULT_GOOGLE_ADS_ID = "AW-8939319495";
 
 function getValidatedGtmId(): string | null {
   const raw = process.env.NEXT_PUBLIC_GTM_ID?.trim() || DEFAULT_GTM_ID;
   if (!raw || !GTM_ID_PATTERN.test(raw)) return null;
-  return raw.toUpperCase();
-}
-
-function getValidatedGa4Id(): string | null {
-  const raw = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID?.trim() || DEFAULT_GA4_ID;
-  if (!raw || !GA4_ID_PATTERN.test(raw)) return null;
-  return raw.toUpperCase();
-}
-
-function getValidatedAdsId(): string | null {
-  const raw = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || DEFAULT_GOOGLE_ADS_ID;
-  if (!raw || !ADS_ID_PATTERN.test(raw)) return null;
   return raw.toUpperCase();
 }
 
@@ -63,10 +47,9 @@ function RouteAndAttributionTrackerInner() {
 
 export function GoogleTagManagerHead() {
   const gtmId = getValidatedGtmId();
-  const ga4Id = getValidatedGa4Id();
-  const adsId = getValidatedAdsId();
 
-  // Initialize dataLayer and Google Consent Mode v2 default BEFORE GTM/gtag loads.
+  // Initialize dataLayer and Google Consent Mode v2 default BEFORE GTM loads.
+  // GTM-MJQ4ZB39 is the single tracking management layer for GA4 and Google Ads.
   const consentInitScript = `
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
@@ -87,9 +70,6 @@ export function GoogleTagManagerHead() {
         ad_personalization: adPers,
         wait_for_update: 500
       });
-      window.gtag('js', new Date());
-      ${ga4Id ? `window.gtag('config', '${ga4Id}', { send_page_view: false });` : ""}
-      ${adsId ? `window.gtag('config', '${adsId}');` : ""}
     })();
   `;
 
@@ -98,14 +78,6 @@ export function GoogleTagManagerHead() {
       <Script id="starcabs-consent-init" strategy="afterInteractive">
         {consentInitScript}
       </Script>
-
-      {ga4Id && (
-        <Script
-          id="starcabs-gtag-loader"
-          src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-          strategy="afterInteractive"
-        />
-      )}
 
       {gtmId && (
         <Script

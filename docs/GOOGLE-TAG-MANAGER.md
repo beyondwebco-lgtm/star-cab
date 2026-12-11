@@ -1,11 +1,11 @@
 # Star Cab's — Google Tag Manager (GTM) Configuration
 
-## 1. Website Implementation
+## 1. Website Implementation (Single GTM Layer)
 - **Container Loader:** `src/components/analytics/GoogleTagManager.tsx`
-- **GTM Container ID:** `GTM-MJQ4ZB39` (`NEXT_PUBLIC_GTM_ID`)
-- **GA4 Measurement ID:** `G-HRW49G268H` (`NEXT_PUBLIC_GA4_MEASUREMENT_ID`, configured with `send_page_view: false`)
-- **Google Ads Tag ID:** `AW-8939319495` (`NEXT_PUBLIC_GOOGLE_ADS_ID`)
-- **Consent Mode v2:** Initialized via `starcabs-consent-init` BEFORE GTM/gtag loads (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` default to `denied` until user consent is granted via `ConsentBanner`).
+- **GTM Container ID:** `GTM-MJQ4ZB39` (`NEXT_PUBLIC_GTM_ID`) — **single tracking management layer** (no direct `gtag.js` loader on the site, preventing duplicate GA4/Google Ads tags).
+- **GA4 Measurement ID (Configured inside GTM):** `G-HRW49G268H` (`send_page_view: false`)
+- **Google Ads Tag ID (Verify & Configure inside GTM):** `AW-8939319495`
+- **Consent Mode v2:** Initialized via `starcabs-consent-init` BEFORE GTM loads (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` default to `denied` until user consent is granted via `ConsentBanner`).
 
 ## 2. GTM Configuration Matrix
 
