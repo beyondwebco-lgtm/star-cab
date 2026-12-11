@@ -1,12 +1,19 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { SERVICES } from "@/data/services";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+
+interface PillarSlide {
+  src: string;
+  alt: string;
+  label: string;
+  capacity: string;
+}
 
 interface FeaturedServicePillar {
   eyebrow: string;
@@ -14,6 +21,7 @@ interface FeaturedServicePillar {
   description: string;
   image: string;
   imageAlt: string;
+  slides?: PillarSlide[];
   href: string;
   enquiryHref: string;
   ctaLabel: string;
@@ -82,11 +90,131 @@ const SERVICE_PILLARS: FeaturedServicePillar[] = [
       "Travel together without splitting groups. Choose 12+1 and 16+1 Tempo Travellers, 21+1 and 27+1 SML Ultra Luxury Buses, or 40 and 50-seater touring coaches.",
     image: "/images/fleet-luxury-bus.webp",
     imageAlt: "40 and 50-seater luxury touring bus for group travel in Hyderabad",
+    slides: [
+      {
+        src: "/images/fleet-luxury-bus.webp",
+        alt: "40 and 50-seater luxury touring bus for group travel in Hyderabad",
+        label: "Luxury Touring Bus",
+        capacity: "40 & 50 Seater",
+      },
+      {
+        src: "/images/fleet-sml-bus.webp",
+        alt: "SML Ultra Luxury Bus 21+1 and 27+1 seater for corporate and wedding travel",
+        label: "SML Ultra Luxury Bus",
+        capacity: "21+1 & 27+1 Seater",
+      },
+      {
+        src: "/images/fleet-tempo.webp",
+        alt: "Tempo Traveller 12+1 and 16+1 seater for family tours and outings",
+        label: "Tempo Traveller",
+        capacity: "12+1 & 16+1 Seater",
+      },
+    ],
     href: "/bus-rental-hyderabad",
     enquiryHref: "/#quick-booking?category=Luxury+Buses&travelType=Outstation",
     ctaLabel: "Explore Group Coaches",
   },
 ];
+
+function BusGallerySlider({ slides }: { slides: PillarSlide[] }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const current = slides[activeIndex];
+
+  const goPrev = () =>
+    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  const goNext = () =>
+    setActiveIndex((prev) => (prev + 1) % slides.length);
+
+  return (
+    <div
+      className="overflow-hidden rounded-2xl border border-slate-200 bg-[#FFFFFF] shadow-[0_18px_40px_rgba(16,36,58,0.08)]"
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartX.current === null) return;
+        const delta = e.changedTouches[0].clientX - touchStartX.current;
+        if (delta > 40) goPrev();
+        if (delta < -40) goNext();
+        touchStartX.current = null;
+      }}
+    >
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1F5F9]">
+        <Image
+          key={current.src}
+          src={current.src}
+          alt={current.alt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 48vw"
+          className="object-contain p-3 sm:p-4 transition-all duration-300"
+        />
+
+        {/* Slide Counter */}
+        <div className="absolute top-3 right-3 z-10 rounded-full border border-[#C5A059]/60 bg-[#10243A] px-3 py-1 text-xs font-bold text-[#FFFFFF]">
+          <span className="text-[#C5A059]">{activeIndex + 1}</span>
+          <span className="mx-1 text-slate-400">/</span>
+          <span>{slides.length}</span>
+        </div>
+
+        {/* Left & Right Scroll Buttons */}
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label="Previous bus option"
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF]/95 text-[#10243A] shadow-md transition-all hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer"
+        >
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label="Next bus option"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-[#FFFFFF]/95 text-[#10243A] shadow-md transition-all hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer"
+        >
+          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+
+      {/* Neat Bus Option Selector Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-slate-200 bg-[#FFFFFF] px-4 py-3">
+        <div>
+          <p className="font-serif text-sm sm:text-base font-bold text-[#10243A]">
+            {current.label}
+          </p>
+          <p className="text-xs font-semibold text-[#2563EB]">
+            {current.capacity}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2" role="tablist" aria-label="Select bus photo">
+          {slides.map((slide, idx) => {
+            const active = idx === activeIndex;
+            return (
+              <button
+                key={slide.label}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Show ${slide.label}`}
+                onClick={() => setActiveIndex(idx)}
+                className={`rounded-full px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[#10243A] text-[#FFFFFF]"
+                    : "bg-[#F1F5F9] text-[#1E293B] hover:bg-[#DBEAFE] hover:text-[#10243A]"
+                }`}
+              >
+                {idx + 1}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function ServicesSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -134,15 +262,19 @@ export function ServicesSection() {
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                   className={isReversed ? "lg:col-span-6 lg:order-2" : "lg:col-span-6"}
                 >
-                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#F1F5F9] shadow-[0_18px_40px_rgba(16,36,58,0.08)]">
-                    <Image
-                      src={pillar.image}
-                      alt={pillar.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 48vw"
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    />
-                  </div>
+                  {pillar.slides ? (
+                    <BusGallerySlider slides={pillar.slides} />
+                  ) : (
+                    <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#F1F5F9] shadow-[0_18px_40px_rgba(16,36,58,0.08)]">
+                      <Image
+                        src={pillar.image}
+                        alt={pillar.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 48vw"
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+                  )}
                 </motion.div>
 
                 <div className={isReversed ? "lg:col-span-6 lg:order-1" : "lg:col-span-6"}>
