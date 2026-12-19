@@ -12,6 +12,7 @@ const CORE_ROUTES = [
   "/fleet/tempo-travellers",
   "/fleet/buses",
   "/services",
+  "/wedding-transportation-hyderabad",
   "/self-drive",
   "/gallery",
   "/contact",
@@ -29,7 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return allRoutes.map((route) => {
     const isHome = route === "";
     const isFleet = route.startsWith("/fleet");
-    const isLanding = landingRoutes.includes(route);
+    const isLanding =
+      landingRoutes.includes(route) ||
+      route === "/wedding-transportation-hyderabad";
     const isLegal =
       route === "/privacy-policy" || route === "/terms-and-conditions";
 

@@ -7,10 +7,11 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Self-Drive Cars in Alwal & Hyderabad | Star Cab's Self-Drive Rentals",
+  title: "Self Drive Cars in Alwal & Hyderabad | Flexible Daily Rates",
   description:
-    "Enquire for self-drive car rentals in Alwal, Secunderabad, and Hyderabad with Star Cab's. Confirm vehicle eligibility, documentation, deposits, and rental terms directly.",
+    "Rent well-maintained hatchbacks, sedans & SUVs in Alwal, Bolarum, Kompally & Secunderabad. Easy pickup, flexible plans & transparent pricing. Check availability.",
   path: "/self-drive",
+  absoluteTitle: true,
 });
 
 export default function SelfDrivePage() {

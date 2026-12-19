@@ -17,6 +17,7 @@ export const metadata: Metadata = buildMetadata({
   path: `/${config.slug}`,
   keywords: config.keywords,
   ogImage: config.ogImage,
+  absoluteTitle: true,
 });
 
 export default function TempoTravellerRentalHyderabadPage() {

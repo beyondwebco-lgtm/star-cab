@@ -17,10 +17,11 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Star Cab's | Car Rentals, Luxury Travel & Bus Rentals in Alwal, Hyderabad",
+  title: "Star Cabs Hyderabad | 24/7 Cab, Airport & Traveller Booking",
   description:
-    "Established in 2016 in Alwal, Hyderabad. Star Cab's offers sedans, SUVs, BMW, Audi, Jaguar, Mercedes-Benz, Bentley, self-drive cars, Tempo Travellers, and 50-seater luxury buses.",
+    "Book reliable cabs, airport transfers, outstation rides & Tempo Travellers in Alwal, Bolarum & across Hyderabad. Clean AC vehicles & 24/7 dispatch. Call +91 98665 96584.",
   path: "/",
+  absoluteTitle: true,
 });
 
 export default function HomePage() {

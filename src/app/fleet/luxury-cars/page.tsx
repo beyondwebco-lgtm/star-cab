@@ -3,10 +3,11 @@ import { FleetCategoryPageView } from "@/components/sections/FleetCategoryPageVi
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Luxury Car Rentals in Hyderabad | BMW, Audi, Jaguar, Mercedes-Benz & Bentley",
+  title: "Luxury Car Rental Hyderabad | Madhapur, Jubilee Hills & More",
   description:
-    "Hire BMW, Audi, Jaguar XF, Jaguar XJL, Mercedes-Benz, and Bentley luxury cars in Hyderabad for weddings, VIP delegations, and corporate arrivals with Star Cab's.",
+    "Book premium sedans & luxury SUVs for VIP transfers, corporate events & weddings in Madhapur, Hitech City, Gachibowli & Jubilee Hills. Reserve with Star Cabs.",
   path: "/fleet/luxury-cars",
+  absoluteTitle: true,
 });
 
 export default function LuxuryCarsPage() {

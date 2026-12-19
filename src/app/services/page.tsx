@@ -7,10 +7,11 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Travel & Rental Services in Hyderabad | Weddings, Airport, Outstation & Corporate",
+  title: "Cab, Bus & Tempo Traveller Services in Hyderabad | Star Cabs",
   description:
-    "Explore Star Cab's services in Alwal & Hyderabad: local car rentals, outstation trips, airport transfers, corporate travel, weddings, self-drive, Tempo Travellers & luxury buses.",
+    "Explore Star Cabs' full transport services: 24/7 airport taxis, corporate rentals, wedding transportation, outstation cabs & mini-buses across Hyderabad & Secunderabad.",
   path: "/services",
+  absoluteTitle: true,
 });
 
 export default function ServicesPage() {

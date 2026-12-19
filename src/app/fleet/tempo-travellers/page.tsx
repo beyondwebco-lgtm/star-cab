@@ -3,10 +3,11 @@ import { FleetCategoryPageView } from "@/components/sections/FleetCategoryPageVi
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Tempo Traveller Rentals in Secunderabad & Hyderabad | 12+1 & 16+1 Seaters",
+  title: "Tempo Traveller Fleet | 10 to 26 Seater Luxury Coaches",
   description:
-    "Book 12+1 and 16+1 seater Tempo Travellers in Alwal, Secunderabad, and Hyderabad for family tours, pilgrimages, corporate trips, and group travel.",
+    "Compare Star Cabs' Tempo Traveller fleet in Hyderabad—view seating layouts, AC/luggage specs & photos for 10, 12, 17 & 20 seater vans before you book.",
   path: "/fleet/tempo-travellers",
+  absoluteTitle: true,
 });
 
 export default function TempoTravellersPage() {

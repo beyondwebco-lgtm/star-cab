@@ -7,6 +7,7 @@ interface PageMetadataOptions {
   path: string;
   keywords?: string[];
   ogImage?: string;
+  absoluteTitle?: boolean;
 }
 
 export function buildMetadata({
@@ -15,6 +16,7 @@ export function buildMetadata({
   path,
   keywords = [],
   ogImage = "/images/hero-1.jpg",
+  absoluteTitle = false,
 }: PageMetadataOptions): Metadata {
   const defaultKeywords = [
     "Car rentals in Alwal",
@@ -33,7 +35,7 @@ export function buildMetadata({
   const canonical = new URL(path, BUSINESS.siteUrl).toString();
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords: Array.from(new Set([...defaultKeywords, ...keywords])),
     alternates: { canonical },

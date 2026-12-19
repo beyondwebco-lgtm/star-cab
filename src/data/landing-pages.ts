@@ -121,9 +121,9 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
   "outstation-cabs-hyderabad": {
     slug: "outstation-cabs-hyderabad",
     breadcrumbLabel: "Outstation Cabs Hyderabad",
-    metaTitle: "Outstation Cabs from Hyderabad | Sedans, SUVs & Group Coaches",
+    metaTitle: "Outstation Cabs from Hyderabad | One-Way & Round Trip Taxi",
     metaDescription:
-      "Hire outstation cabs from Hyderabad and Secunderabad with Star Cab's. Highway-ready sedans, Toyota Innova Crysta, Tempo Travellers & 21+1 to 50-seater buses for Telangana and interstate trips.",
+      "Safe, punctual outstation cab booking from Hyderabad to Tirupati, Vijayawada, Warangal, Srisailam & more. AC sedans, SUVs & Tempo Travellers at clear rates.",
     keywords: [
       "Outstation cabs Hyderabad",
       "Hyderabad outstation car rental",
@@ -211,9 +211,9 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
   "car-rental-hyderabad": {
     slug: "car-rental-hyderabad",
     breadcrumbLabel: "Car Rental Hyderabad",
-    metaTitle: "Car Rental in Hyderabad | Chauffeur-Driven, Luxury & Self-Drive",
+    metaTitle: "Car Rental in Hyderabad with Driver | Local & Hourly Cabs",
     metaDescription:
-      "Complete car rental solutions in Hyderabad by Star Cab's (Est. 2016). Sedans, SUVs, luxury cars (BMW, Audi, Mercedes-Benz, Jaguar, Bentley), and self-drive cars on verification.",
+      "Need a chauffeur-driven sedan or 7-seater SUV in Hyderabad? Star Cabs offers hourly packages, corporate rides & point-to-point pickups across all major corridors.",
     keywords: [
       "Car rental Hyderabad",
       "Car rentals in Hyderabad",
@@ -389,9 +389,9 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
   "tempo-traveller-rental-hyderabad": {
     slug: "tempo-traveller-rental-hyderabad",
     breadcrumbLabel: "Tempo Traveller Rental Hyderabad",
-    metaTitle: "Tempo Traveller Rental in Hyderabad | 12+1 & 16+1 Seater",
+    metaTitle: "Tempo Traveller Rental Hyderabad | 12, 17 & 20 Seater AC",
     metaDescription:
-      "Book 12+1 and 16+1 seater Tempo Travellers in Hyderabad and Secunderabad with Star Cab's. Ideal for family tours, pilgrimages, wedding guest transport, and corporate offsites.",
+      "Affordable Tempo Traveller hire in Hyderabad for weddings, group tours & outstation trips. Verified drivers, pushback seats & transparent per-km rates. Book online!",
     keywords: [
       "Tempo Traveller rental Hyderabad",
       "12+1 Tempo Traveller Hyderabad",
